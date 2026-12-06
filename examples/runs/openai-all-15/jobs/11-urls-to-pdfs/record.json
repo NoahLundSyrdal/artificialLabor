@@ -1,0 +1,82 @@
+{
+  "id": "11-urls-to-pdfs",
+  "url": null,
+  "job": {
+    "title": "URLS to PDFS",
+    "status": "awarded",
+    "pricing": "fixed",
+    "budget_min": 66.0,
+    "budget_max": 66.0,
+    "currency": "GBP",
+    "summary": "The client wants 125 URLs converted into clean, readable PDFs using the desktop view. The individual PDFs should be named after their product titles, delivered in an organized folder, and combined into one master PDF.",
+    "requirements": [
+      "Entry-level experience",
+      "Use desktop view, not mobile view",
+      "Format PDFs with proper headers, text that fits, and visible product details",
+      "Export high-quality PDFs with a responsive layout and no clipped text",
+      "Name individual PDF files based on product titles"
+    ],
+    "deliverables": [
+      "125 individual PDFs, one per URL",
+      "One master PDF containing all 125 PDFs",
+      "Organized folder delivery"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.88,
+      "output_determinism": 0.61,
+      "tool_availability": 0.5,
+      "verification_ease": 0.59,
+      "scope_boundedness": 0.87
+    },
+    "blockers": [
+      "End-to-end capture requires outbound access to the target sites and a headless browser with desktop rendering and PDF export. Neither capability is confirmed in the stated Python runtime.",
+      "The agent can automate structural checks but cannot independently perform the visual portion of the required 10-PDF spot check without rendered previews it can inspect or a human reviewer."
+    ],
+    "risks": [
+      "The supplied URL list may contain placeholders. A sample run can validate the pipeline, but final delivery requires real, accessible product URLs.",
+      "The requirement for 125 PDFs conflicts with the instruction to skip blocked or missing pages and to log and continue after a failed timeout retry. Confirm whether replacements or a partial delivery are acceptable.",
+      "A 1920×1080 desktop viewport does not guarantee that the A4 print layout will preserve navigation, prices, specifications, or readable text. Print styles, lazy-loaded images, and collapsed sections may require site-specific fixes.",
+      "A PDF larger than 10 KB can still contain a consent screen, error page, or incomplete product details. Duplicate product titles also require a consistent filename suffix."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 5.0,
+    "estimated_llm_tokens": 42000,
+    "reasoning": "The agent can start with sample URLs and automate naming, manifest and error-report generation, PDF merging in input order, and structural QA. Acceptable end-to-end delivery is conditional on confirming headless browser access, testing representative live URLs, and arranging visual review. Automated checks can validate file counts, page order, and extracted text, but cannot establish that the printed pages are unclipped and readable. The token estimate covers a pilot, rendering and naming fixes, a batch run with retries, and final QA. The £66 fixed budget is tight if the URLs span several site templates."
+  },
+  "score": 0.677,
+  "economics": {
+    "budget_low_usd": 83.82,
+    "budget_high_usd": 83.82,
+    "revenue_usd": 83.82,
+    "cost_usd": 0.8736,
+    "margin": 0.9896,
+    "bid_usd": 83.82,
+    "bid_local": "66 GBP",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded.",
+      "Blocker: End-to-end capture requires outbound access to the target sites and a headless browser with desktop rendering and PDF export. Neither capability is confirmed in the stated Python runtime.",
+      "Blocker: The agent can automate structural checks but cannot independently perform the visual portion of the required 10-PDF spot check without rendered previews it can inspect or a human reviewer."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2109,
+    "output_tokens": 679,
+    "cost_usd": 0.011008
+  },
+  "error": null
+}

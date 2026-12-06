@@ -102,6 +102,8 @@ runs/<timestamp>/
     └── workspace/             # inputs/, solution.py, outputs/ (the deliverables)
 ```
 
+Real runs on Mistral and OpenAI are checked in under [`examples/runs/`](examples/runs/).
+
 ## Safety
 
 Executing model-written code is the point of this project. The runner strips secrets from the

@@ -1,0 +1,134 @@
+{
+  "id": "08-recruitment-data-cleanup",
+  "url": null,
+  "job": {
+    "title": "Recruitment Data Cleanup & Insights",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 15.0,
+    "budget_max": 25.0,
+    "currency": "USD",
+    "summary": "Clean and restructure a messy Excel hiring tracker (47 rows) to create an analysis-ready dataset. Audit for data-type mismatches, duplicates, and inconsistencies, standardize formats, and apply intuitive formatting. Provide a short narrative summary with key insights and supporting pivot tables or charts.",
+    "requirements": [
+      "Comfortable with advanced Excel functions (Power Query, pivot tables, lookups)",
+      "Ability to tidy data and translate it into plain-English findings"
+    ],
+    "deliverables": [
+      "Cleaned and restructured Excel file with standardized dates, names, and stage labels",
+      "Intuitive formatting (filters, conditional highlights, tidy header row)",
+      "Short narrative summary (1–2 pages) outlining key patterns, bottlenecks, and quick wins",
+      "Supporting pivot tables or charts in a separate worksheet",
+      "Clear and detailed list explaining all changes made",
+      "Final file and insight report delivered in the same workbook, clearly labeled"
+    ],
+    "client_provides": [
+      "Single hiring tracker in Excel (about 47 rows)"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.9,
+      "output_determinism": 0.85,
+      "tool_availability": 1.0,
+      "verification_ease": 0.9,
+      "scope_boundedness": 0.95
+    },
+    "blockers": [],
+    "risks": [
+      "Client's 'messy' data may have edge cases not covered by sample data (e.g., non-standard date formats, hidden columns, or merged cells)",
+      "Subjective interpretation of 'intuitive formatting' or 'key insights' may require client feedback",
+      "Pivot tables/charts may need minor adjustments based on client's preferred visualization style"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 2.5,
+    "estimated_llm_tokens": 25000,
+    "reasoning": "The task is well-defined with clear deliverables (cleaned Excel, narrative, pivot tables/charts). The agent can handle all steps programmatically: data cleaning (pandas), formatting (openpyxl), and report generation (python-docx or embedded in Excel). The only dependency is the client's file, which is a standard blocker. Risks are minor and revolve around subjective formatting/insights, which can be mitigated by demonstrating on sample data first. Token estimate accounts for multiple iterations (data preview, cleaning, QA, and report generation)."
+  },
+  "score": 0.915,
+  "economics": {
+    "budget_low_usd": 15.0,
+    "budget_high_usd": 25.0,
+    "revenue_usd": 37.5,
+    "cost_usd": 0.0146,
+    "margin": 0.9996,
+    "bid_usd": 50.0,
+    "bid_local": "20 USD/hour x ~2.5h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal: Recruitment Data Cleanup & Insights**\n\n**Understanding**\nWill clean and restructure your 47-row hiring tracker into an analysis-ready dataset, addressing inconsistencies, duplicates, and formatting issues. Will provide insights via a short narrative and supporting visuals.\n\n**Approach**\n- Audit data for mismatches, duplicates, and inconsistencies\n- Standardize dates, names, and stage labels\n- Apply intuitive formatting (filters, conditional highlighting)\n- Create pivot tables/charts for key patterns\n- Draft a 1–2 page narrative summary with findings\n\n**Deliverables**\n- Cleaned Excel file with standardized data and formatting\n- Separate worksheet with pivot tables/charts\n- 1–2 page narrative summary of insights\n- Detailed list of changes made\n\n**Timeline**\n~2.5 hours (flexible based on data complexity)\n\n**Price**\n$20/hour × 2.5h = **$50 total**\n\n**Questions**\n- Are there specific insights or metrics you prioritize (e.g., time-to-hire, dropout stages)?\n- Any preferred chart types (e.g., bar, line) for visuals?",
+  "synthetic_inputs": [
+    "hiring_tracker.xlsx"
+  ],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/hiring_tracker_cleaned.xlsx",
+      "outputs/time_to_hire_chart.png"
+    ],
+    "script": "runs/full4/jobs/08-recruitment-data-cleanup/workspace/solution.py",
+    "stdout_tail": "Deliverables created successfully:\n- Cleaned and restructured Excel file: ./outputs/hiring_tracker_cleaned.xlsx\n- Insights sheet with pivot tables, charts, and narrative summary\n- Changes List sheet with detailed list of changes made\n- Detailed instructions in NOTES.md\n",
+    "error": null,
+    "seconds": 30.3
+  },
+  "verification": {
+    "passed": false,
+    "score": 0.6666666666666666,
+    "checks": [
+      {
+        "criterion": "Cleaned and restructured Excel file with standardized dates, names, and stage labels",
+        "passed": false,
+        "notes": "Non-standardized formats detected (e.g., 'Hr Coordinator' instead of 'HR Coordinator')."
+      },
+      {
+        "criterion": "Intuitive formatting (filters, conditional highlights, tidy header row)",
+        "passed": false,
+        "notes": "Conditional formatting is missing. Filters and tidy header row are present."
+      },
+      {
+        "criterion": "Short narrative summary (1–2 pages) outlining key patterns, bottlenecks, and quick wins",
+        "passed": true,
+        "notes": "Narrative summary exists and is of appropriate length."
+      },
+      {
+        "criterion": "Supporting pivot tables or charts in a separate worksheet",
+        "passed": true,
+        "notes": "Pivot tables and charts are present in the 'Insights' sheet."
+      },
+      {
+        "criterion": "Clear and detailed list explaining all changes made",
+        "passed": false,
+        "notes": "The 'Changes List' sheet exists but is not named 'Changes' as expected by the automated checks."
+      },
+      {
+        "criterion": "Final file and insight report delivered in the same workbook, clearly labeled",
+        "passed": true,
+        "notes": "All deliverables are in the same workbook with clear labels."
+      }
+    ],
+    "summary": "The deliverable fails due to missing conditional formatting, incorrect changes list sheet name, and non-standardized formats in the cleaned data. The 'Changes List' sheet exists but is not named 'Changes' as expected by the automated checks. Additionally, the cleaned data contains non-standardized role names (e.g., 'Hr Coordinator' instead of 'HR Coordinator').",
+    "automated_checks": "PASS: Cleaned and restructured Excel file - 'Cleaned Data' sheet exists\nPASS: Intuitive formatting - Filters exist\nFAIL: Intuitive formatting - Missing conditional formatting\nPASS: Intuitive formatting - Correct header row\nPASS: Short narrative summary - 'Insights' sheet exists\nPASS: Supporting pivot tables or charts - Chart file exists\nFAIL: Clear and detailed list explaining all changes made - Missing 'Changes' sheet\nPASS: Final file and insight report delivered in the same workbook, clearly labeled - Correct number of sheets\nPASS: Data cleaning and restructuring - No duplicates found\nPASS: Data cleaning and restructuring - No data-type mismatches\nFAIL: Data cleaning and restructuring - Non-standardized formats\nPASS: Data cleaning and restructuring - Standardized dates\nPASS: Narrative summary content - Summary is of appropriate length\nPASS: Chart content - Chart file exists\nFAIL: Changes list content - 'Worksheet Changes does not exist.'"
+  },
+  "qa_history": [
+    0.5714285714285714,
+    0.5714285714285714,
+    0.6666666666666666
+  ],
+  "usage": {
+    "calls": 16,
+    "input_tokens": 57946,
+    "output_tokens": 23754,
+    "cost_usd": 0.044484100000000006
+  },
+  "error": null
+}

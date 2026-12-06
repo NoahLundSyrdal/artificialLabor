@@ -1,0 +1,91 @@
+{
+  "id": "09-word-docs-to-excel-workbook",
+  "url": null,
+  "job": {
+    "title": "Word Docs to Excel Workbook",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 5.0,
+    "budget_max": 30.0,
+    "currency": "USD",
+    "summary": "Convert a series of existing Word documents into a single, well-structured Excel workbook with multiple sheets, data validation, simple formulas, and professional formatting. The workbook should be user-friendly for non-Excel users.",
+    "requirements": [
+      "Convert Word documents to Excel workbook",
+      "Handle text fields, numeric inputs, and date entries with proper data validation",
+      "Organize workbook into multiple sheets matching logical sections of Word docs",
+      "Include simple formulas (subtotals, averages, automatic date-difference calculations)",
+      "No advanced features like macros",
+      "Clear cell protection",
+      "Tab naming that mirrors document headings",
+      "Professionally formatted tables",
+      "Mirror wording, headings, and instructional text from originals"
+    ],
+    "deliverables": [
+      "A single .xlsx file"
+    ],
+    "client_provides": [
+      "Existing Word documents"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.95,
+      "output_determinism": 0.9,
+      "tool_availability": 1.0,
+      "verification_ease": 0.95,
+      "scope_boundedness": 0.95
+    },
+    "blockers": [],
+    "risks": [
+      "Client may expect exact mirroring of Word formatting (e.g., fonts, spacing) which is not fully reproducible in Excel",
+      "Edge cases in data validation (e.g., custom SSN format) may require client clarification",
+      "Sheet protection may need client-specific password (default can be provided)"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 25000,
+    "reasoning": "The task is highly structured with explicit sheet layouts, field types, validation rules, and formulas. All requirements are programmatically implementable using python-docx (to parse the markdown/Word content), openpyxl (for Excel creation with formatting, validation, and formulas), and standard libraries. The only dependency is the client's input file (employee_onboarding_form.md), which is provided. Verification is straightforward via openpyxl checks. Risks are minor and manageable with defaults or client feedback."
+  },
+  "score": 0.947,
+  "economics": {
+    "budget_low_usd": 5.0,
+    "budget_high_usd": 30.0,
+    "revenue_usd": 5.0,
+    "cost_usd": 0.0146,
+    "margin": 0.9971,
+    "bid_usd": 17.5,
+    "bid_local": "17.5 USD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal**\n\n**Understanding**\nWill convert your Word docs into a clean, structured Excel workbook with multiple sheets, data validation, and simple formulas. Prioritize usability for non-Excel users.\n\n**Approach**\n- Extract data from Word docs, organize into logical sheets\n- Apply data validation for text, numbers, and dates\n- Add simple formulas (subtotals, averages, date differences)\n- Professionally format tables, mirror headings/instructions\n- Protect cells, name tabs per document sections\n- Default sheet protection password: `Excel2024` (changeable)\n\n**Deliverables**\n- Single `.xlsx` file\n\n**Timeline**\n4 hours (delivered within 24 hours of receiving files)\n\n**Price**\n$17.50 USD\n\n**Questions**\n1. Should exact Word formatting (fonts, spacing) be replicated, or is standard Excel formatting acceptable?\n2. Any custom data validation rules (e.g., SSN format)?\n3. Preferred sheet protection password?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "failed",
+    "reason": "",
+    "attempts": 4,
+    "outputs": [
+      "outputs/employee_onboarding.xlsx"
+    ],
+    "script": "runs/full4/jobs/09-word-docs-to-excel-workbook/workspace/solution.py",
+    "stdout_tail": "",
+    "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/repos/artificialLabor/runs/full4/jobs/09-word-docs-to-excel-workbook/workspace/solution.py\", line 145, in <module>\n    wb.save(output_path)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/workbook/workbook.py\", line 386, in save\n    save_workbook(self, filename)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 294, in save_workbook\n    writer.save()\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 275, in save\n    self.write_data()\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 84, in write_data\n    stylesheet = write_stylesheet(self.workbook)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/styles/stylesheet.py\", line 267, in write_stylesheet\n    xf.protection = wb._protections[style.protectionId]\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/descriptors/base.py\", line 46, in __set__\n    raise TypeError(msg)\nTypeError: <class 'openpyxl.styles.cell_style.CellStyle'>.protection should be <class 'openpyxl.styles.protection.Protection'> but value is <class 'bool'>\n",
+    "seconds": 33.2
+  },
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 7,
+    "input_tokens": 28862,
+    "output_tokens": 7352,
+    "cost_usd": 0.0165396
+  },
+  "error": null
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="650" viewBox="0 0 980 650">
+<rect width="980" height="650" fill="#f4f3ed"/>
+<g font-family="sans-serif" fill="#173e46"><text x="36" y="48" font-size="28">Event Atlas  /  Relational model</text>
+<text x="36" y="78">Each connector runs from a parent key (one) to a referencing field (many).</text>
+<rect x="32" y="100" width="235" height="114" rx="8" fill="white" stroke="#82a19a"/>
+<text x="46" y="127" font-size="19" font-weight="bold">event_types</text>
+<text x="46" y="154" font-size="15">PK   id</text>
+<text x="46" y="176" font-size="15">UQ   type_name</text>
+<text x="46" y="198" font-size="15">description</text>
+<rect x="32" y="270" width="235" height="136" rx="8" fill="white" stroke="#82a19a"/>
+<text x="46" y="297" font-size="19" font-weight="bold">celestial_bodies</text>
+<text x="46" y="324" font-size="15">PK   id</text>
+<text x="46" y="346" font-size="15">UQ   body_name</text>
+<text x="46" y="368" font-size="15">symbol</text>
+<text x="46" y="390" font-size="15">orbital_period_days</text>
+<rect x="350" y="428" width="235" height="158" rx="8" fill="white" stroke="#82a19a"/>
+<text x="364" y="455" font-size="19" font-weight="bold">zodiac_signs</text>
+<text x="364" y="482" font-size="15">PK   id</text>
+<text x="364" y="504" font-size="15">UQ   sign_name</text>
+<text x="364" y="526" font-size="15">element</text>
+<text x="364" y="548" font-size="15">modality</text>
+<text x="364" y="570" font-size="15">FK   ruling_planet_id</text>
+<rect x="690" y="155" width="255" height="246" rx="8" fill="white" stroke="#82a19a"/>
+<text x="704" y="182" font-size="19" font-weight="bold">events</text>
+<text x="704" y="209" font-size="15">PK   id</text>
+<text x="704" y="231" font-size="15">FK   event_type_id • required</text>
+<text x="704" y="253" font-size="15">event_date • required</text>
+<text x="704" y="275" font-size="15">event_time</text>
+<text x="704" y="297" font-size="15">FK   celestial_body_id</text>
+<text x="704" y="319" font-size="15">FK   zodiac_sign_id</text>
+<text x="704" y="341" font-size="15">description</text>
+<text x="704" y="363" font-size="15">significance</text>
+<text x="704" y="385" font-size="15">visibility</text>
+<polyline points="267,150 305,150 305,227 690,227" fill="none" stroke="#18807b" stroke-width="2"/>
+<polyline points="267,320 320,320 320,293 690,293" fill="none" stroke="#18807b" stroke-width="2"/>
+<polyline points="267,320 290,320 290,566 350,566" fill="none" stroke="#18807b" stroke-width="2"/>
+<polyline points="585,478 637,478 637,315 690,315" fill="none" stroke="#18807b" stroke-width="2"/>
+<text x="36" y="625">PK  primary key     ·     UQ  unique name     ·     FK  foreign key     ·     Optional associations may be NULL.</text></g></svg>

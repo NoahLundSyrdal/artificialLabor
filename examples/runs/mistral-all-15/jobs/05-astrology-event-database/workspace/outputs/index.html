@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology Event Database</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, select, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Astrology Event Database</h1>
+
+    <div id="crud-form">
+        <h2>Add/Edit Event</h2>
+        <form id="event-form">
+            <input type="hidden" id="event-id" name="event-id">
+            <div class="form-group">
+                <label for="event-type">Event Type:</label>
+                <select id="event-type" name="event-type" required>
+                    <option value="">Select Event Type</option>
+                    <option value="1">Solar Eclipse</option>
+<option value="2">Lunar Eclipse</option>
+<option value="3">Mercury Retrograde</option>
+<option value="4">Mercury Direct</option>
+<option value="5">Venus Ingress</option>
+<option value="6">Mars Ingress</option>
+<option value="7">Jupiter Ingress</option>
+<option value="8">Saturn Retrograde</option>
+<option value="9">Venus Retrograde</option>
+<option value="10">Venus Direct</option>
+<option value="11">Mars Retrograde</option>
+<option value="12">Neptune Retrograde</option>
+<option value="13">Pluto Ingress</option>
+<option value="14">New Moon</option>
+<option value="15">Full Moon</option>
+<option value="16">Jupiter Retrograde</option>
+<option value="17">Uranus Retrograde</option>
+<option value="18">Spring Equinox</option>
+<option value="19">Summer Solstice</option>
+<option value="20">Autumn Equinox</option>
+<option value="21">Winter Solstice</option>
+<option value="22">Saturn Direct</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="event-date">Event Date:</label>
+                <input type="date" id="event-date" name="event-date" required>
+            </div>
+            <div class="form-group">
+                <label for="event-time">Event Time:</label>
+                <input type="time" id="event-time" name="event-time">
+            </div>
+            <div class="form-group">
+                <label for="celestial-body">Celestial Body:</label>
+                <select id="celestial-body" name="celestial-body" required>
+                    <option value="">Select Celestial Body</option>
+                    <option value="1">Sun</option>
+<option value="2">Moon</option>
+<option value="3">Mercury</option>
+<option value="4">Venus</option>
+<option value="5">Mars</option>
+<option value="6">Jupiter</option>
+<option value="7">Saturn</option>
+<option value="8">Neptune</option>
+<option value="9">Pluto</option>
+<option value="10">Uranus</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="zodiac-sign">Zodiac Sign:</label>
+                <select id="zodiac-sign" name="zodiac-sign" required>
+                    <option value="">Select Zodiac Sign</option>
+                    <option value="1">Aries</option>
+<option value="2">Libra</option>
+<option value="3">Gemini</option>
+<option value="4">Pisces</option>
+<option value="5">Virgo</option>
+<option value="6">Leo</option>
+<option value="7">Aquarius</option>
+<option value="8">Capricorn</option>
+<option value="9">Taurus</option>
+<option value="10">Cancer</option>
+<option value="11">Sagittarius</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="significance">Significance:</label>
+                <input type="text" id="significance" name="significance">
+            </div>
+            <div class="form-group">
+                <label for="visibility">Visibility:</label>
+                <input type="text" id="visibility" name="visibility">
+            </div>
+            <button type="submit">Save Event</button>
+            <button type="button" id="delete-btn">Delete Event</button>
+        </form>
+    </div>
+
+    <div id="search-console">
+        <h2>Search Events</h2>
+        <form id="search-form">
+            <div class="form-group">
+                <label for="search-event-type">Event Type:</label>
+                <select id="search-event-type" name="search-event-type">
+                    <option value="">All Event Types</option>
+                    <option value="1">Solar Eclipse</option>
+<option value="2">Lunar Eclipse</option>
+<option value="3">Mercury Retrograde</option>
+<option value="4">Mercury Direct</option>
+<option value="5">Venus Ingress</option>
+<option value="6">Mars Ingress</option>
+<option value="7">Jupiter Ingress</option>
+<option value="8">Saturn Retrograde</option>
+<option value="9">Venus Retrograde</option>
+<option value="10">Venus Direct</option>
+<option value="11">Mars Retrograde</option>
+<option value="12">Neptune Retrograde</option>
+<option value="13">Pluto Ingress</option>
+<option value="14">New Moon</option>
+<option value="15">Full Moon</option>
+<option value="16">Jupiter Retrograde</option>
+<option value="17">Uranus Retrograde</option>
+<option value="18">Spring Equinox</option>
+<option value="19">Summer Solstice</option>
+<option value="20">Autumn Equinox</option>
+<option value="21">Winter Solstice</option>
+<option value="22">Saturn Direct</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="start-date">Start Date:</label>
+                <input type="date" id="start-date" name="start-date">
+            </div>
+            <div class="form-group">
+                <label for="end-date">End Date:</label>
+                <input type="date" id="end-date" name="end-date">
+            </div>
+            <button type="submit">Search</button>
+        </form>
+        <div id="search-results">
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>Event Type</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Celestial Body</th>
+                        <th>Zodiac Sign</th>
+                        <th>Description</th>
+                        <th>Significance</th>
+                        <th>Visibility</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body">
+                    <!-- Results will be displayed here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for form handling and search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const eventForm = document.getElementById('event-form');
+            const deleteBtn = document.getElementById('delete-btn');
+            const searchForm = document.getElementById('search-form');
+            const resultsBody = document.getElementById('results-body');
+
+            // Load events into the table
+            function loadEvents() {
+                fetch('events.php?action=get')
+                    .then(response => response.json())
+                    .then(data => {
+                        resultsBody.innerHTML = '';
+                        data.forEach(event => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${event.type_name}</td>
+                                <td>${event.event_date}</td>
+                                <td>${event.event_time || ''}</td>
+                                <td>${event.body_name}</td>
+                                <td>${event.sign_name}</td>
+                                <td>${event.description}</td>
+                                <td>${event.significance}</td>
+                                <td>${event.visibility}</td>
+                            `;
+                            row.addEventListener('click', () => {
+                                document.getElementById('event-id').value = event.id;
+                                document.getElementById('event-type').value = event.event_type_id;
+                                document.getElementById('event-date').value = event.event_date;
+                                document.getElementById('event-time').value = event.event_time || '';
+                                document.getElementById('celestial-body').value = event.celestial_body_id;
+                                document.getElementById('zodiac-sign').value = event.zodiac_sign_id;
+                                document.getElementById('description').value = event.description;
+                                document.getElementById('significance').value = event.significance;
+                                document.getElementById('visibility').value = event.visibility;
+                            });
+                            resultsBody.appendChild(row);
+                        });
+                    });
+            }
+
+            // Handle form submission
+            eventForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(eventForm);
+                const action = document.getElementById('event-id').value ? 'update' : 'create';
+                fetch('events.php?action=' + action, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Event saved successfully!');
+                        eventForm.reset();
+                        loadEvents();
+                    } else {
+                        alert('Error saving event: ' + data.message);
+                    }
+                });
+            });
+
+            // Handle delete button
+            deleteBtn.addEventListener('click', function() {
+                const eventId = document.getElementById('event-id').value;
+                if (eventId) {
+                    if (confirm('Are you sure you want to delete this event?')) {
+                        fetch('events.php?action=delete&id=' + eventId)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    alert('Event deleted successfully!');
+                                    eventForm.reset();
+                                    loadEvents();
+                                } else {
+                                    alert('Error deleting event: ' + data.message);
+                                }
+                            });
+                    }
+                } else {
+                    alert('Please select an event to delete.');
+                }
+            });
+
+            // Handle search form
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(searchForm);
+                const params = new URLSearchParams(formData);
+                fetch('events.php?action=search&' + params.toString())
+                    .then(response => response.json())
+                    .then(data => {
+                        resultsBody.innerHTML = '';
+                        data.forEach(event => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${event.type_name}</td>
+                                <td>${event.event_date}</td>
+                                <td>${event.event_time || ''}</td>
+                                <td>${event.body_name}</td>
+                                <td>${event.sign_name}</td>
+                                <td>${event.description}</td>
+                                <td>${event.significance}</td>
+                                <td>${event.visibility}</td>
+                            `;
+                            row.addEventListener('click', () => {
+                                document.getElementById('event-id').value = event.id;
+                                document.getElementById('event-type').value = event.event_type_id;
+                                document.getElementById('event-date').value = event.event_date;
+                                document.getElementById('event-time').value = event.event_time || '';
+                                document.getElementById('celestial-body').value = event.celestial_body_id;
+                                document.getElementById('zodiac-sign').value = event.zodiac_sign_id;
+                                document.getElementById('description').value = event.description;
+                                document.getElementById('significance').value = event.significance;
+                                document.getElementById('visibility').value = event.visibility;
+                            });
+                            resultsBody.appendChild(row);
+                        });
+                    });
+            });
+
+            // Initial load
+            loadEvents();
+        });
+    </script>
+</body>
+</html>

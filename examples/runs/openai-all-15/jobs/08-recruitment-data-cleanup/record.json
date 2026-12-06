@@ -1,0 +1,208 @@
+{
+  "id": "08-recruitment-data-cleanup",
+  "url": null,
+  "job": {
+    "title": "Recruitment Data Cleanup & Insights",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 15.0,
+    "budget_max": 25.0,
+    "currency": "USD",
+    "summary": "The client wants a single Excel hiring tracker of about 47 rows cleaned, standardized, and formatted so the hiring team can scan it easily and use it for analysis. They also want a short, plain-English analysis of key patterns, bottlenecks, and quick wins, supported by pivot tables or charts in the same workbook.",
+    "requirements": [
+      "Audit the entire sheet and flag and correct data-type mismatches, duplicate or missing values, and inconsistent naming conventions.",
+      "Standardize dates, candidate details, names, hiring-stage fields, and stage labels. Propose any improved field layout before implementing it.",
+      "Apply filters, conditional highlights, and a tidy header row to make the tracker easy to scan and navigate.",
+      "Ensure there are no validation errors when the data is pasted into a fresh workbook.",
+      "Be comfortable with advanced Excel tools and functions, including Power Query, pivot tables, and lookups, and explain findings in plain English."
+    ],
+    "deliverables": [
+      "One clearly labeled Excel workbook containing the cleaned, analysis-ready hiring tracker and the insight report.",
+      "A 1–2 page narrative summary of key patterns, bottlenecks, and quick wins.",
+      "Supporting pivot tables or charts on a separate worksheet in the same workbook.",
+      "A clear, detailed list of all changes made."
+    ],
+    "client_provides": [
+      "A single Excel hiring tracker with about 47 rows."
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.85,
+      "output_determinism": 0.74,
+      "tool_availability": 0.93,
+      "verification_ease": 0.82,
+      "scope_boundedness": 0.92
+    },
+    "blockers": [],
+    "risks": [
+      "Similar names may represent different candidates, and missing details may not be recoverable. Flag uncertain matches and blanks rather than merging records or guessing values.",
+      "If stage history or transition dates are absent, the analysis can show where candidates currently cluster but cannot establish time-in-stage bottlenecks.",
+      "The fresh-workbook paste test needs a defined paste method. Python can verify stored types and validation rules, but not Excel's interactive paste behavior.",
+      "Charts meet the stated deliverable. If the client separately requires native refreshable PivotTables or Power Query, confirm that before accepting."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 27000,
+    "reasoning": "Deliverable end-to-end under the stated scope. The agent can prototype the workbook on realistic sample data now, then inspect the actual tracker, propose any layout changes before applying them, and finalize the cleaned tracker, charts, 1–2 page insight summary, and change log once the source arrives. Programmatic QA can reconcile row counts, check date types and stage labels, and confirm that chart totals match the tracker. The token estimate covers a prototype round, a source-data cleanup and reporting round, and a QA and revision pass."
+  },
+  "score": 0.843,
+  "economics": {
+    "budget_low_usd": 15.0,
+    "budget_high_usd": 25.0,
+    "revenue_usd": 60.0,
+    "cost_usd": 0.5616,
+    "margin": 0.9906,
+    "bid_usd": 80.0,
+    "bid_local": "20 USD/hour x ~4h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "### Understanding\nYou need your 47-row Excel hiring tracker cleaned up so the team can scan it quickly and see where candidates are concentrated in the pipeline.\n\n### Approach\n- Audit all rows for type mismatches, duplicates, missing values, and inconsistent naming. I’ll flag ambiguous matches and unresolved blanks rather than merging records or guessing.\n- Propose any layout changes for approval, then standardize dates, candidate details, and stage labels. I’ll add clear headers, filters, and targeted conditional highlights.\n- Check data types and validation rules, then test pasting into a fresh Excel workbook using your team’s usual method.\n- Use pivots or charts to show stage counts and quick wins. If transition dates are missing, I’ll distinguish where candidates are clustered from confirmed time-in-stage bottlenecks.\n\n### Deliverables\nOne clearly labeled Excel workbook with the cleaned tracker, a separate worksheet for supporting pivots or charts, a 1–2 page plain-English summary, and a detailed change log.\n\n### Timeline\nApproximately 4 hours, assuming prompt feedback on any proposed layout changes.\n\n### Price\n**$20/hour**, estimated **$80 total**.\n\n### Questions for the client\nHow does your team normally paste the tracker into a fresh workbook: values only or standard paste?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/Hiring Tracker.xlsx",
+      "outputs/NOTES.md"
+    ],
+    "script": "runs/oai/jobs/08-recruitment-data-cleanup/workspace/solution.py",
+    "stdout_tail": "Delivered outputs/Hiring Tracker.xlsx and outputs/NOTES.md. Source rows: 0; retained: 0.\n",
+    "error": null,
+    "seconds": 96.8
+  },
+  "verification": {
+    "passed": false,
+    "score": 0.38095238095238093,
+    "checks": [
+      {
+        "criterion": "One clearly labeled Excel workbook",
+        "passed": true,
+        "notes": "Hiring Tracker.xlsx contains five clearly labeled worksheets. NOTES.md is an allowed handover note."
+      },
+      {
+        "criterion": "Source workbook available for the whole-sheet audit",
+        "passed": false,
+        "notes": "No client input workbook was supplied."
+      },
+      {
+        "criterion": "Analysis-ready field layout and unique headers",
+        "passed": true,
+        "notes": "The template has 14 unique headers covering candidate details, stages, dates, and review fields."
+      },
+      {
+        "criterion": "Cleaned application records delivered",
+        "passed": false,
+        "notes": "The tracker has headers and a formula template row, but no application records."
+      },
+      {
+        "criterion": "Source-to-cleaned row counts reconcile",
+        "passed": false,
+        "notes": "The reported zero rows reflect missing input, not reconciliation against the client's tracker."
+      },
+      {
+        "criterion": "Candidate field values trace to the source or documented corrections",
+        "passed": false,
+        "notes": "The Source row field is present, but there are no populated records or corrections to trace."
+      },
+      {
+        "criterion": "Duplicate applications identified and resolved",
+        "passed": false,
+        "notes": "The script contains duplicate-handling logic, but no client records were checked."
+      },
+      {
+        "criterion": "Candidate details, names, stages, and missing values standardized",
+        "passed": false,
+        "notes": "The workbook defines rules and stage labels, but no source values were standardized or flagged."
+      },
+      {
+        "criterion": "Dates standardized as native Excel dates and checked for chronology",
+        "passed": false,
+        "notes": "Date formatting and validation rules are present, but no populated dates or sequences were verified."
+      },
+      {
+        "criterion": "Improved field layout proposed before source migration",
+        "passed": true,
+        "notes": "The Layout proposal sheet documents the proposed fields and handling rules. No source migration occurred."
+      },
+      {
+        "criterion": "Navigable filters cover the tracker",
+        "passed": true,
+        "notes": "The filterable Excel table covers the full delivered template range, A1:N2."
+      },
+      {
+        "criterion": "Tidy, formatted header row",
+        "passed": true,
+        "notes": "The tracker has a styled header and frozen panes."
+      },
+      {
+        "criterion": "Conditional highlights are configured",
+        "passed": true,
+        "notes": "Rules cover the Stage and Review status columns below the header."
+      },
+      {
+        "criterion": "Populated data can be pasted into a fresh workbook without validation errors",
+        "passed": false,
+        "notes": "Validation rules exist, but there were no application rows to paste or test."
+      },
+      {
+        "criterion": "Derived hiring intervals agree with underlying dates",
+        "passed": false,
+        "notes": "A days-to-hire formula is present, but no date pairs were available to verify its results."
+      },
+      {
+        "criterion": "Short narrative included in the workbook",
+        "passed": true,
+        "notes": "Hiring brief is a 183-word narrative configured to print on one page. This meets the format criterion, not the findings criterion."
+      },
+      {
+        "criterion": "Plain-English findings on key patterns, bottlenecks, and quick wins",
+        "passed": false,
+        "notes": "The brief gives general guidance and correctly states that no client-specific findings can be drawn."
+      },
+      {
+        "criterion": "Pivot tables or charts on a separate worksheet",
+        "passed": true,
+        "notes": "Evidence contains one Excel chart. Its inputs are blank, so it does not yet support findings."
+      },
+      {
+        "criterion": "Supporting category totals reconcile to tracker records",
+        "passed": false,
+        "notes": "There are no populated category totals or tracker records to compare."
+      },
+      {
+        "criterion": "Clear, detailed list of changes made",
+        "passed": false,
+        "notes": "The Change log documents only that no source was supplied; no record-level changes were made."
+      },
+      {
+        "criterion": "Documented whole-source data quality audit",
+        "passed": false,
+        "notes": "No source sheet was available to audit for type mismatches, duplicates, missing values, or inconsistent naming."
+      }
+    ],
+    "summary": "The workbook is a formatted intake template, not a completed recruitment cleanup. No source tracker was supplied, and no candidate records or findings were invented. The layout proposal and formatting are usable, but the cleaned tracker, source-backed analysis, and detailed change log are missing. Obtain the original tracker and confirm the proposed layout before migrating the data.",
+    "automated_checks": "PASS: Single clearly labeled Excel workbook - Hiring Tracker.xlsx; sheets=['Hiring brief', 'Tracker', 'Evidence', 'Change log', 'Layout proposal']\nFAIL: Source available for whole-sheet audit - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nPASS: Analysis-ready tracker fields and unique headers - Tracker row 1: ['Source row', 'Candidate ID', 'Candidate name', 'Email', 'Role', 'Source', 'Applied date', 'Stage', 'Stage entered', 'Hire date', 'Recruiter', 'Notes', 'Days to hire', 'Review status']; missing=[]\nFAIL: Cleaned application data present - ValueError: tracker has headers/template rows but no application records\nFAIL: Source-to-cleaned count reconciliation - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nFAIL: Candidate field values trace to source or documented corrections - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nFAIL: Duplicate applications resolved - ValueError: tracker has headers/template rows but no application records\nFAIL: Candidate details, naming, stages and missing-value handling - ValueError: tracker has headers/template rows but no application records\nFAIL: Standardized native dates and chronology - ValueError: tracker has headers/template rows but no application records\nPASS: Improved layout proposed before migration - proposal sheets: ['Layout proposal']; populated migration requires recorded prior approval\nPASS: Navigable full-range filters - Tracker!A1:N2\nPASS: Formatted tidy header row - Tracker header row 1, 1 formatted tables\nPASS: Conditional highlights cover tracker data area - conditional highlighting ranges: ['N2:N1048576', 'H2:H1048576']\nFAIL: Fresh-workbook value paste and validation constraints - ValueError: tracker has headers/template rows but no application records\nFAIL: Derived hiring intervals agree with underlying dates - ValueError: no records to verify derived values\nPASS: Short in-workbook narrative summary - 183 words on ['Hiring brief'] (length proxy; Excel pagination depends on print settings)\nFAIL: Plain-English patterns, bottlenecks and quick wins from real data - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nPASS: Supporting pivot tables or charts on a separate worksheet - separate-sheet Excel objects: [('Evidence', 0, 1)] (pivot tables, charts)\nFAIL: Supporting category totals reconcile to tracker - ValueError: tracker has headers/template rows but no application records\nFAIL: Detailed in-workbook list of changes - change record on ['Change log']: 25 words\nFAIL: Documented whole-source data quality audit - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records"
+  },
+  "qa_history": [
+    0.38095238095238093,
+    0.38095238095238093,
+    0.38095238095238093
+  ],
+  "usage": {
+    "calls": 14,
+    "input_tokens": 81423,
+    "output_tokens": 54999,
+    "cost_usd": 2.5226640000000002
+  },
+  "error": null
+}

@@ -1,0 +1,120 @@
+{
+  "id": "14-pdf-text-data-entry",
+  "url": null,
+  "job": {
+    "title": "PDF Text Data Entry",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 12500.0,
+    "budget_max": 37500.0,
+    "currency": "INR",
+    "summary": "The client needs PDF files converted into accurate, error-free plain text. The task involves transcribing content from PDFs into clean, unformatted TXT files, ensuring word-for-word accuracy. Speed and precision are prioritized over layout skills.",
+    "requirements": [
+      "Meticulous attention to detail",
+      "Prompt turnaround"
+    ],
+    "deliverables": [
+      "One plain-text (.txt) file for every PDF provided, matching the source content word-for-word"
+    ],
+    "client_provides": [
+      "A collection of PDF files"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.95,
+      "output_determinism": 0.9,
+      "tool_availability": 1.0,
+      "verification_ease": 0.85,
+      "scope_boundedness": 0.9
+    },
+    "blockers": [],
+    "risks": [
+      "PDFs may contain scanned images or non-selectable text, requiring OCR (pdfplumber may not suffice)",
+      "Complex layouts (tables, multi-column) may degrade accuracy without manual review",
+      "Client may expect 100% accuracy, which is hard to guarantee programmatically for all PDFs"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 10.0,
+    "estimated_llm_tokens": 50000,
+    "reasoning": "The task is well-defined (word-for-word transcription to TXT) and bounded (one TXT per PDF). Tools like pdfplumber can extract text from most PDFs, but OCR may be needed for image-based PDFs. Verification is straightforward (diff tools or manual spot-checks). The agent can start with sample PDFs, but client files are required for final delivery. Token estimate accounts for multiple extraction attempts, QA, and potential OCR retries. Human hours assume 100-200 pages of text-heavy PDFs."
+  },
+  "score": 0.92,
+  "economics": {
+    "budget_low_usd": 150.0,
+    "budget_high_usd": 450.0,
+    "revenue_usd": 150.0,
+    "cost_usd": 0.0292,
+    "margin": 0.9998,
+    "bid_usd": 300.0,
+    "bid_local": "25000 INR",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal**\n\n**Understanding**\nPDF-to-text conversion with 100% accuracy. Prioritize speed and precision, handling potential OCR needs for scanned/non-selectable text.\n\n**Approach**\n- Use `pdfplumber` for selectable text, `pytesseract` + `opencv` for scanned images\n- Manual review for complex layouts (tables, multi-columns)\n- Validate output against source for word-for-word accuracy\n- Flag unreadable content for client clarification\n\n**Deliverables**\n- One `.txt` file per PDF, unformatted, matching source content\n\n**Timeline**\n10 hours (flexible based on PDF complexity/volume)\n\n**Price**\n25,000 INR (fixed)\n\n**Questions**\n- Are PDFs primarily text-based or scanned?\n- Any known layout complexities (e.g., tables, multi-columns)?\n- Acceptable error threshold (e.g., 99.5% accuracy)?",
+  "synthetic_inputs": [
+    "invoice_1.pdf",
+    "invoice_2.pdf",
+    "invoice_3.pdf"
+  ],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/invoice_1.txt",
+      "outputs/invoice_2.txt",
+      "outputs/invoice_3.txt"
+    ],
+    "script": "runs/full4/jobs/14-pdf-text-data-entry/workspace/solution.py",
+    "stdout_tail": "Converted invoice_1.pdf to invoice_1.txt\nConverted invoice_3.pdf to invoice_3.txt\nConverted invoice_2.pdf to invoice_2.txt\nSuccessfully converted 3 PDF files to text files.\n",
+    "error": null,
+    "seconds": 2.6
+  },
+  "verification": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "criterion": "One plain-text (.txt) file for every PDF provided",
+        "passed": true,
+        "notes": "3 PDFs provided, 3 .txt files delivered. Automated checks confirm count match."
+      },
+      {
+        "criterion": "Text files match source content word-for-word",
+        "passed": true,
+        "notes": "Automated checks confirm exact text match for all files (invoice_1.txt, invoice_2.txt, invoice_3.txt)."
+      },
+      {
+        "criterion": "Files are in plain-text (.txt) format",
+        "passed": true,
+        "notes": "Automated checks confirm all output files are plain text."
+      },
+      {
+        "criterion": "No made-up or synthetic data in deliverables",
+        "passed": true,
+        "notes": "Deliverables are direct transcriptions of the provided PDFs, with no additions or alterations."
+      }
+    ],
+    "summary": "All deliverables meet the criteria: one plain-text (.txt) file per PDF, matching source content word-for-word. Automated checks confirm accuracy.",
+    "automated_checks": "PASS: Output text matches input text for file invoice_1.pdf - invoice_1.txt\nPASS: Output file is a plain text file - invoice_1.txt\nPASS: Output text matches input text for file invoice_3.pdf - invoice_3.txt\nPASS: Output file is a plain text file - invoice_3.txt\nPASS: Output text matches input text for file invoice_2.pdf - invoice_2.txt\nPASS: Output file is a plain text file - invoice_2.txt"
+  },
+  "qa_history": [
+    1.0
+  ],
+  "usage": {
+    "calls": 9,
+    "input_tokens": 11935,
+    "output_tokens": 3822,
+    "cost_usd": 0.0086056
+  },
+  "error": null
+}

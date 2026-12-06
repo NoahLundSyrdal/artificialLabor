@@ -1,0 +1,124 @@
+{
+  "id": "07-excel-csv-prefix-sort-dedupe",
+  "url": null,
+  "job": {
+    "title": "Excel Sheet Modification. Simple task for someone who knows excel",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 10.0,
+    "budget_max": 30.0,
+    "currency": "USD",
+    "summary": "The client needs a CSV file modified by prefixing every value in Column A with an '@' symbol, removing duplicate rows, and re-sorting the entire sheet so that the shortest text in Column A appears first. Special characters in other columns must remain untouched.",
+    "requirements": [
+      "Knowledge of Excel or CSV manipulation",
+      "Ability to add '@' prefix to Column A values",
+      "Remove duplicate rows",
+      "Sort rows by length of Column A (shortest to longest)",
+      "Preserve alignment of all other columns with their rows",
+      "Leave special characters in other columns untouched"
+    ],
+    "deliverables": [
+      "A single, cleaned CSV file with '@' added to Column A, duplicates eliminated, and rows ordered from shortest to longest based on Column A"
+    ],
+    "client_provides": [
+      "CSV file (to be provided)"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 1.0,
+      "output_determinism": 1.0,
+      "tool_availability": 1.0,
+      "verification_ease": 1.0,
+      "scope_boundedness": 1.0
+    },
+    "blockers": [],
+    "risks": [],
+    "needs_client_files": false,
+    "estimated_human_hours": 0.25,
+    "estimated_llm_tokens": 8000,
+    "reasoning": "The task is fully deterministic and programmatically verifiable. The agent can use pandas to: (1) read the CSV, (2) prefix Column A with '@', (3) drop duplicates, (4) sort by the length of Column A, and (5) export the result. Verification is straightforward via script checks (e.g., assert all values in Column A start with '@', assert len(df) == 11, assert df['handle'].str.len().is_monotonic_increasing). The client has already provided the file, so no blockers exist. Token estimate accounts for one execution round trip (~5k-15k) plus minor retries for QA."
+  },
+  "score": 1.0,
+  "economics": {
+    "budget_low_usd": 10.0,
+    "budget_high_usd": 30.0,
+    "revenue_usd": 10.0,
+    "cost_usd": 0.0047,
+    "margin": 0.9995,
+    "bid_usd": 20.0,
+    "bid_local": "20 USD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal**\n\n### Understanding\nNeed to modify a CSV by:\n- Adding `@` prefix to all values in Column A\n- Removing duplicate rows\n- Sorting rows by Column A text length (shortest to longest)\n- Preserving other columns' data and special characters\n\n### Approach\n- Use Excel/CSV tools (Python/Pandas or Excel formulas) to:\n  - Prepend `@` to Column A\n  - Drop duplicate rows\n  - Sort by `LEN(Column A)` ascending\n- Validate alignment of other columns post-modification\n\n### Deliverables\n- Single cleaned CSV file with all changes applied\n\n### Timeline\n- **0.25 hours** (immediate start, delivery within 1 hour of file receipt)\n\n### Price\n- **$20 USD** (fixed)\n\n### Questions\n- Are there header rows to preserve?\n- Should empty cells in Column A be treated as duplicates?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/handles_cleaned.csv"
+    ],
+    "script": "runs/full4/jobs/07-excel-csv-prefix-sort-dedupe/workspace/solution.py",
+    "stdout_tail": "Processed 13 rows, removed 2 duplicates, and sorted by length of Column A.\nOutput written to outputs/handles_cleaned.csv\nProcessing complete. Output file and NOTES.md have been generated.\n",
+    "error": null,
+    "seconds": 4.8
+  },
+  "verification": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "criterion": "Deliverable: A single, cleaned CSV file with '@' added to Column A, duplicates eliminated, and rows ordered from shortest to longest based on Column A",
+        "passed": true,
+        "notes": "File 'handles_cleaned.csv' exists and meets all structural requirements."
+      },
+      {
+        "criterion": "Every value in column A starts with exactly one '@'",
+        "passed": true,
+        "notes": "Automated check confirms all handles in Column A are prefixed with '@'."
+      },
+      {
+        "criterion": "No duplicate rows remain (13 input rows contain 2 exact duplicates -> 11 rows)",
+        "passed": true,
+        "notes": "Automated check confirms 11 unique rows in output."
+      },
+      {
+        "criterion": "Rows are ordered by length of column A, shortest first",
+        "passed": true,
+        "notes": "Automated check confirms correct sort order."
+      },
+      {
+        "criterion": "All other columns stay aligned with their row and special characters are untouched",
+        "passed": true,
+        "notes": "Automated check confirms alignment and preservation of special characters."
+      },
+      {
+        "criterion": "Same column structure and header as the input",
+        "passed": true,
+        "notes": "Automated check confirms headers and column structure match input."
+      }
+    ],
+    "summary": "All deliverables and verification criteria are met. The cleaned CSV file is correct, and the automated checks confirm full compliance.",
+    "automated_checks": "PASS: Every value in column A starts with exactly one '@' - All handles start with '@'\nPASS: No duplicate rows remain (13 input rows contain 2 exact duplicates -> 11 rows) - Correct row count after removing duplicates\nPASS: Rows are ordered by length of column A, shortest first - Correct sort order\nPASS: All other columns stay aligned with their row and special characters are untouched - All columns aligned correctly\nPASS: Same column structure and header as the input - Headers match"
+  },
+  "qa_history": [
+    1.0
+  ],
+  "usage": {
+    "calls": 6,
+    "input_tokens": 7419,
+    "output_tokens": 2975,
+    "cost_usd": 0.0066719
+  },
+  "error": null
+}

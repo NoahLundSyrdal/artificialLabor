@@ -1,0 +1,79 @@
+{
+  "id": "15-golf-playable-hours-research",
+  "url": null,
+  "job": {
+    "title": "Fixed-Bid Research Project: Estimate Annual Golf Playable Hours Using Historical Weather Data (Chicago + Additional Cities)",
+    "status": "unknown",
+    "pricing": "fixed",
+    "budget_min": null,
+    "budget_max": null,
+    "currency": null,
+    "summary": "Fixed-bid research project to estimate annual golf playable hours for Chicago (2023–2025) using historical weather data (NOAA or commercial APIs), with documented assumptions and optimistic/base/conservative scenarios. Option to add additional cities under a defined incremental scope.",
+    "requirements": [
+      "Experience with weather or climate data analysis",
+      "Familiarity with NOAA or commercial weather APIs",
+      "Strong Excel skills",
+      "Ability to clearly document assumptions and methodology"
+    ],
+    "deliverables": [
+      "Weather data source recommendation summary",
+      "Documented methodology and assumptions",
+      "Annual weather aggregation table (2023–2025)",
+      "Annual golf playable hours table (by scenario)",
+      "Scenario comparison summary",
+      "Excel workbook (annual-only outputs)",
+      "1–2 page executive summary"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.85,
+      "output_determinism": 0.8,
+      "tool_availability": 0.95,
+      "verification_ease": 0.9,
+      "scope_boundedness": 0.9
+    },
+    "blockers": [],
+    "risks": [
+      "NOAA API rate limits or data availability issues may require fallback to commercial APIs or cached datasets",
+      "Ambiguity in 'golf playable hours' definition (e.g., temperature thresholds, precipitation, wind) may require client clarification",
+      "Scenario definitions (optimistic/base/conservative) may need iterative refinement"
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 12.0,
+    "estimated_llm_tokens": 40000,
+    "reasoning": "The task is well-defined with clear deliverables (tables, methodology, Excel workbook). The agent can fetch NOAA data programmatically (e.g., via `noaa-coop` or `pynoaa` libraries) or use cached datasets. Outputs are deterministic once assumptions are fixed. Tools (Python, pandas, openpyxl) are available. Verification is straightforward via script reruns. Scope is bounded to 2023–2025 for Chicago + optional cities. Risks include API limitations and ambiguous definitions, but these are addressable with documented assumptions. Token estimate accounts for data fetching, analysis, Excel generation, and QA iterations."
+  },
+  "score": 0.875,
+  "economics": {
+    "budget_low_usd": null,
+    "budget_high_usd": null,
+    "revenue_usd": null,
+    "cost_usd": 0.0234,
+    "margin": null,
+    "bid_usd": null,
+    "bid_local": null,
+    "viable": false,
+    "note": "No usable budget in the ad (or unknown currency)."
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "No usable budget in the ad (or unknown currency)."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2344,
+    "output_tokens": 605,
+    "cost_usd": 0.0021475999999999995
+  },
+  "error": null
+}

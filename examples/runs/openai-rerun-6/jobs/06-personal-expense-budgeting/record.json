@@ -1,0 +1,86 @@
+{
+  "id": "06-personal-expense-budgeting",
+  "url": null,
+  "job": {
+    "title": "Personal Expense Categorization & Budgeting",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 100.0,
+    "budget_max": 400.0,
+    "currency": "INR",
+    "summary": "The client wants someone to categorize new expenses in a Google Sheet every day and keep the sheet tidy and searchable. They also want weekly and monthly summaries, a running budget-vs-actual view by category, and a dashboard that flags overspending as it happens. All work should stay in the spreadsheet, with a short Loom video or written note explaining any added formulas.",
+    "requirements": [
+      "Start this week and update the Google Sheet once per day.",
+      "Tag each new entry as Food & Groceries, Transportation, Entertainment, or the catch-all All Expenses.",
+      "Keep the sheet tidy and searchable.",
+      "Do all work in the spreadsheet without third-party accounting software.",
+      "Describe your approach and any similar work you have done."
+    ],
+    "deliverables": [
+      "A Google Sheet with new expense entries categorized daily.",
+      "Weekly and monthly expense summaries.",
+      "A running budget-vs-actual view for each category.",
+      "A dashboard that highlights overspending as it happens.",
+      "A short Loom video or written note explaining any formulas added."
+    ],
+    "client_provides": [
+      "An existing Google Sheet populated with expense entries exported from the client's digital-receipt app."
+    ],
+    "recurring": true
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.82,
+      "output_determinism": 0.63,
+      "tool_availability": 0.38,
+      "verification_ease": 0.72,
+      "scope_boundedness": 0.24
+    },
+    "blockers": [
+      "The agent cannot access or edit the client's live Google Sheet.",
+      "The agent cannot reliably perform the required daily categorization and upkeep. A client-imported workbook can demonstrate the reporting but does not fulfill the recurring service."
+    ],
+    "risks": [
+      "Ambiguous receipt descriptions and mixed purchases may require client-approved categorization rules. Confirm whether 'All Expenses' is a fallback label, a grand total, or both.",
+      "Budget amounts, reporting period boundaries, and the treatment of refunds or duplicates need confirmation.",
+      "Overspending flags can recalculate when new rows are added and categorized, but daily categorization may delay when a flag appears.",
+      "Formulas, formatting, and dashboard behavior should be checked after import into Google Sheets; local workbook QA does not verify live behavior."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 5.0,
+    "estimated_llm_tokens": 27000,
+    "reasoning": "Not deliverable end-to-end as posted. The agent can start on realistic sample data and build an importable workbook with category rules, weekly and monthly summaries, budget comparisons, overspending flags, and a written formula guide. A client export is needed later to validate the layout and classification rules against real receipts, but it is not needed to start. Totals and alert thresholds are readily testable; ambiguous categories require review. The estimates cover initial setup and QA only, including an execution retry. A human operator would also need roughly 5–15 minutes per day at low transaction volume, with no defined end date."
+  },
+  "score": 0.578,
+  "economics": {
+    "budget_low_usd": 1.2,
+    "budget_high_usd": 4.8,
+    "revenue_usd": 6.0,
+    "cost_usd": 0.5616,
+    "margin": 0.9064,
+    "bid_usd": 15.0,
+    "bid_local": "250 INR/hour x ~5h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Feasibility 0.58 is below threshold 0.60.",
+      "Blocker: The agent cannot access or edit the client's live Google Sheet.",
+      "Blocker: The agent cannot reliably perform the required daily categorization and upkeep. A client-imported workbook can demonstrate the reporting but does not fulfill the recurring service."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1868,
+    "output_tokens": 726,
+    "cost_usd": 0.010996
+  },
+  "error": null
+}

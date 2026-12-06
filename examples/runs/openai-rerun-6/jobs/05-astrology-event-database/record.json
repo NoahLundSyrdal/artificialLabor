@@ -1,0 +1,190 @@
+{
+  "id": "05-astrology-event-database",
+  "url": null,
+  "job": {
+    "title": "Astrology Event Database & Interface",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 12500.0,
+    "budget_max": 37500.0,
+    "currency": "INR",
+    "summary": "The client wants a normalized, portable MySQL database for astrological events such as eclipses, planetary ingresses, and retrogrades. They also want a lightweight HTML interface for adding, editing, deleting, and searching events by type, with results in chronological order. The project includes database exports and instructions for moving the data to another database engine.",
+    "requirements": [
+      "Use a normalized schema with keys and indexes that imports cleanly into MySQL.",
+      "Serve the interface as plain HTML compatible with basic shared hosting. CSS and vanilla JavaScript are acceptable, as is a small PHP helper for form handling; avoid heavy frameworks.",
+      "Allow users to add, edit, and delete events with a date, time, event type, and brief notes.",
+      "Filter events by type using a drop-down and display matching rows in chronological order.",
+      "Return accurate search results without timeouts on a modest shared host."
+    ],
+    "deliverables": [
+      "Normalized database schema and a clear entity-relationship diagram",
+      "Plain HTML data-entry and search pages connected to the database",
+      "Import-ready .sql file",
+      "CSV dump",
+      "Brief notes on moving the data to another database engine",
+      "Any scripts used to seed sample data"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.89,
+      "output_determinism": 0.83,
+      "tool_availability": 0.74,
+      "verification_ease": 0.78,
+      "scope_boundedness": 0.88
+    },
+    "blockers": [],
+    "risks": [
+      "Static HTML cannot connect directly to MySQL. The proposed vanilla JavaScript interface needs a small PHP backend and shared hosting with a supported PHP version and PDO MySQL enabled.",
+      "The advertised Python environment does not guarantee a PHP runtime or a MySQL server. SQLite can support preliminary checks, but it cannot verify MySQL import behavior or the full PHP-to-MySQL CRUD path.",
+      "The supplied CSV still needs inspection for date and time formats, missing lookup values, and whether it contains all 30 expected seed events. Time-zone handling and the meaning of blank event times are unspecified.",
+      "Authentication and hosting performance targets are unspecified. Write endpoints should not be exposed publicly without access controls, and a 30-row seed test cannot establish a no-timeout guarantee for larger datasets."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 18.0,
+    "estimated_llm_tokens": 65000,
+    "reasoning": "Yes for a handoff-ready package, provided acceptance testing can run against an actual PHP and MySQL stack. The brief defines the schema, pages, exports, and acceptance checks well enough to start with sample data and rerun the import on the supplied CSV. The agent can produce the SQL, HTML and JavaScript pages, small PHP backend, ER diagram, seed script, CSV export, and migration notes. End-to-end QA should verify a fresh MySQL import, all 30 seed events, foreign-key enforcement, CRUD over HTTP, and combined filters with stable chronological ordering. Deployment to the client's host is not specified; if required, the client must perform it or provide an appropriate test environment. The token estimate includes separate implementation, data-validation, and integration rounds plus retries and final QA."
+  },
+  "score": 0.822,
+  "economics": {
+    "budget_low_usd": 150.0,
+    "budget_high_usd": 450.0,
+    "revenue_usd": 150.0,
+    "cost_usd": 1.352,
+    "margin": 0.991,
+    "bid_usd": 300.0,
+    "bid_local": "25000 INR",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "## Understanding\nYou need a portable MySQL database for eclipses, planetary ingresses, and retrogrades, with a lightweight interface to add, edit, delete, and filter events by type. Results will appear in chronological order.\n\n## Approach\n- Use separate event and event-type tables, with foreign keys and a composite index for type-filtered chronological queries.\n- Build plain HTML forms with a small PHP/PDO backend for validation and database access. No heavy frameworks.\n- Inspect the seed CSV for date and time formats, missing event types, and all 30 expected records.\n- Verify the SQL import, editing workflow, and search results in MySQL, and check that filtered searches use the intended index.\n\n## Deliverables\nNormalized schema and ER diagram; data-entry and search pages; import-ready `.sql` file; CSV export; seed scripts; and brief instructions for migrating to another database engine.\n\n## Timeline\nEstimated effort: **18 hours**, with scheduling dependent on CSV and hosting access.\n\n## Price\n**₹25,000 fixed**\n\n## Questions for the client\n- Does your shared host support PHP with PDO MySQL, and is there an existing login or hosting-level protection for the editing pages?\n- What time zone should events use, and should a blank time mean “unknown” or “all day”?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/db-config.example.php",
+      "outputs/erd.svg",
+      "outputs/events.pg.sql",
+      "outputs/events.sql",
+      "outputs/events.sqlite.sql",
+      "outputs/events_export.csv",
+      "outputs/migration_notes.md",
+      "outputs/public/api.php",
+      "outputs/public/atlas.js",
+      "outputs/public/index.html",
+      "outputs/public/search.html",
+      "outputs/public/style.css",
+      "outputs/seed.py"
+    ],
+    "script": "runs/oai2/jobs/05-astrology-event-database/workspace/solution.py",
+    "stdout_tail": "Built Event Atlas in outputs/: 30 events, 22 categories; data checks passed.\n",
+    "error": null,
+    "seconds": 115.6
+  },
+  "verification": {
+    "passed": false,
+    "score": 0.4666666667,
+    "checks": [
+      {
+        "criterion": "Normalized MySQL schema, keys, and indexes",
+        "passed": true,
+        "notes": "The DDL contains all four required tables and columns, four primary keys, the three event foreign keys plus the ruling-planet foreign key, and indexes led by each required column."
+      },
+      {
+        "criterion": "Entity-relationship diagram",
+        "passed": true,
+        "notes": "The delivered SVG is parseable and shows all four entities, their keys, and the four relationships."
+      },
+      {
+        "criterion": "CSV dump format and source fidelity",
+        "passed": true,
+        "notes": "The export has 30 unique event IDs and matches all 270 source field values. Unknown times are represented as blanks and remain distinct from midnight."
+      },
+      {
+        "criterion": "Reproducible seed script",
+        "passed": true,
+        "notes": "Running seed.py regenerated a matching MySQL snapshot and a source-equivalent CSV."
+      },
+      {
+        "criterion": "PostgreSQL and SQLite migration instructions",
+        "passed": true,
+        "notes": "The notes provide import commands, reference both delivered SQL snapshots, and explain how to preserve IDs, handle NULLs, and check integrity."
+      },
+      {
+        "criterion": "SQLite migration snapshot preserves source events",
+        "passed": true,
+        "notes": "The SQLite snapshot was executed and matched all 30 source events and all 270 field values."
+      },
+      {
+        "criterion": "Plain HTML pages and shared-host-compatible assets",
+        "passed": true,
+        "notes": "Both requested HTML pages are present with the specified form fields and filters, local CSS, vanilla JavaScript, and a configurable PHP/PDO MySQL helper. This verifies the delivery format, not live operation."
+      },
+      {
+        "criterion": "events.sql imports cleanly into a fresh MySQL database",
+        "passed": false,
+        "notes": "The requested file is present with MySQL DDL and seed statements, but a fresh native import was not verified because mysqld was unavailable."
+      },
+      {
+        "criterion": "All 30 seed events are queryable in MySQL with correct values",
+        "passed": false,
+        "notes": "The CSV and SQLite checks confirm data fidelity, but no native MySQL query results were obtained."
+      },
+      {
+        "criterion": "All 22 required event categories are available from the MySQL lookup",
+        "passed": false,
+        "notes": "The seed SQL lists all 22 categories, but the live MySQL lookup was not verified."
+      },
+      {
+        "criterion": "MySQL enforces the foreign-key constraints",
+        "passed": false,
+        "notes": "The constraints are declared in the InnoDB DDL. SQLite enforcement evidence does not establish MySQL enforcement."
+      },
+      {
+        "criterion": "Search returns without timeouts on a modest shared-host stack",
+        "passed": false,
+        "notes": "The code uses indexes and caps each query at 51 rows, but no response-time measurement was obtained on a representative PHP/MySQL stack."
+      },
+      {
+        "criterion": "The HTML category dropdown returns correctly filtered rows in chronological order",
+        "passed": false,
+        "notes": "The client and query code are present, but the connected HTML-to-MySQL search was not exercised."
+      },
+      {
+        "criterion": "The HTML date-range filter includes both endpoints and combines correctly with category",
+        "passed": false,
+        "notes": "The query implements inclusive bounds and combines the filters, but no end-to-end results verified that behavior."
+      },
+      {
+        "criterion": "The connected HTML interface supports creating, reading, editing, and deleting events",
+        "passed": false,
+        "notes": "The form and API handlers are present, but no live create, read, edit, or delete operation was verified against MySQL."
+      }
+    ],
+    "summary": "Not accepted as delivered: 7 of 15 criteria are verified. The requested artifacts are present, and the data fidelity and SQLite checks passed. The required native MySQL import and connected interface behavior remain unverified.",
+    "automated_checks": "PASS: Normalized MySQL schema, keys and indexes - all specified columns, four ID primary keys, four foreign keys and three required leading index columns in MySQL DDL\nPASS: Entity-relationship diagram - parseable SVG with four named entities, event FK labels and 4 connector/line elements\nPASS: CSV dump fidelity and format - 30 unique IDs, all 270 field values match the client CSV (unknown times distinct from midnight)\nPASS: Reproducible sample-data seed script - seed.py regenerated matching MySQL snapshot and source-equivalent CSV in scratch directory\nPASS: PostgreSQL and SQLite migration instructions - PostgreSQL and SQLite commands, referenced snapshots, NULL/CSV and integrity guidance present\nPASS: SQLite migration snapshot preserves source events - 30 unique IDs, all 270 field values match the client CSV (unknown times distinct from midnight)\nPASS: Plain HTML and shared-host-compatible assets - two standalone HTML pages, local assets, vanilla client and configurable PHP/PDO helper\nFAIL: Import-ready SQL in fresh native MySQL - runtime unavailable: mysqld\nFAIL: All MySQL seed events queryable with correct values - runtime unavailable: mysqld\nFAIL: Seed category lookup - runtime unavailable: mysqld\nFAIL: Foreign key constraints enforced - runtime unavailable: mysqld\nFAIL: Bounded search response on a local shared-host stack equivalent - runtime unavailable: mysqld\nFAIL: HTML category dropdown and chronological results - runtime unavailable: mysqld\nFAIL: Inclusive date range and category intersection - runtime unavailable: mysqld\nFAIL: Connected HTML create, read, edit and delete - runtime unavailable: mysqld\n\n[checks.py exited with 1]"
+  },
+  "qa_history": [
+    0.4666666667,
+    0.4666666667,
+    0.4666666667
+  ],
+  "usage": {
+    "calls": 12,
+    "input_tokens": 112842,
+    "output_tokens": 52525,
+    "cost_usd": 2.443786
+  },
+  "error": null
+}

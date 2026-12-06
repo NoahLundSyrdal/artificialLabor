@@ -1,0 +1,11 @@
+Invoice
+Date: 2026-04-14
+Invoice Number: INV-9785
+Customer: Customer 16
+Address: 487 Main St, Anytown, USA
+DescriptionnnQuantitynUnit PricenAmount
+Item 18nn5nn$84.65nn$423.25
+Item 20nn6nn$61.96nn$371.76
+Item 3nn1nn$69.51nn$69.51
+Total Amount: $864.52
+Thank you for your business!

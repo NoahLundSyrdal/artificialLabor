@@ -1,0 +1,142 @@
+{
+  "id": "09-word-docs-to-excel-workbook",
+  "url": null,
+  "job": {
+    "title": "Word Docs to Excel Workbook",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 5.0,
+    "budget_max": 30.0,
+    "currency": "USD",
+    "summary": "Convert a series of existing Word documents into a single, easy-to-fill Excel workbook with separate sheets for the documents' logical sections. Preserve the original wording, headings, and instructions while adding data validation, cell protection, and simple formulas. The listed project budget is $10–$30 USD, with a stated rate of $5–$15 per document depending on complexity.",
+    "requirements": [
+      "Support text, numeric, and date inputs on every sheet, with data validation where helpful.",
+      "Organize sheets by logical section and name tabs to mirror the Word document headings.",
+      "Include formulas for subtotals, averages, and automatic date differences that update as users enter data.",
+      "Use cell protection and professionally formatted tables so users can enter data without disrupting the layout.",
+      "Preserve the original wording, headings, and instructional text, and make the workbook easy for people unfamiliar with Excel to fill in.",
+      "Ensure all fields match the Word templates and all formulas calculate correctly before final approval."
+    ],
+    "deliverables": [
+      "A single multi-sheet .xlsx workbook, submitted as a draft for review and finalized after any requested tweaks."
+    ],
+    "client_provides": [
+      "Existing Word documents used as source templates."
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.87,
+      "output_determinism": 0.86,
+      "tool_availability": 0.94,
+      "verification_ease": 0.79,
+      "scope_boundedness": 0.9
+    },
+    "blockers": [],
+    "risks": [
+      "The generic ad calls for subtotals, averages, date differences, and all three input types on every sheet, but the detailed brief specifies different formulas and section-specific inputs. Use the detailed brief for the draft and flag the discrepancy rather than inventing fields or calculations.",
+      "The 401(k) formula expects a whole percentage such as 5 for 5%. Standard Excel percentage entry stores 5% as 0.05, so the entry instructions, formatting, and formula must agree.",
+      "Some validation rules are underspecified, especially phone, ZIP or postal code, and state codes for non-US addresses. Excel validation can also be bypassed by pasting.",
+      "Sheet protection prevents accidental edits; it does not protect the confidentiality of completed forms containing Social Security and bank account numbers.",
+      "The $30 ceiling is tight for eight sheets, formula and validation QA, and an unspecified number of review tweaks."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 3.0,
+    "estimated_llm_tokens": 28000,
+    "reasoning": "Technically deliverable end-to-end as a draft and revised .xlsx. The listed Markdown source can be compared against the generated workbook for wording and field coverage, and the detailed brief gives enough information to start immediately. openpyxl can build all eight sheets, preserve the required cell references, and apply formatting, validation, and protection. Reopening the workbook supports automated checks of formulas, validation ranges, and locked cells. openpyxl does not calculate formulas, so the agent should test expected results with synthetic inputs and use a compatible spreadsheet engine for runtime checks if available; otherwise, confirm recalculation and dropdown behavior during client review."
+  },
+  "score": 0.87,
+  "economics": {
+    "budget_low_usd": 5.0,
+    "budget_high_usd": 30.0,
+    "revenue_usd": 5.0,
+    "cost_usd": 0.5824,
+    "margin": 0.8835,
+    "bid_usd": 17.5,
+    "bid_local": "17.5 USD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "### Understanding\nI’ll convert your Word templates into one easy-to-fill Excel workbook, with tabs that mirror the original section headings. I’ll preserve the wording and instructions so users can complete the forms without needing to know Excel.\n\n### Approach\n- Make input cells easy to spot, add validation where it helps, and lock formulas and layout cells against accidental edits.\n- Follow the detailed brief for section-specific inputs and formulas. I’ll flag any differences from the general listing rather than add fields or calculations that aren’t in the templates.\n- Check every field against the Word originals and test formulas with sample entries, including entering `5` for a 5% 401(k) contribution.\n\n### Deliverables\nOne formatted, multi-sheet `.xlsx` workbook: a draft for review, followed by a final version after your feedback. Sheet protection prevents accidental edits; it does not secure sensitive data in completed forms.\n\n### Timeline\nEstimated effort: 3 hours once I receive the source documents.\n\n### Price\n**$17.50 USD fixed.**\n\n### Question for the client\nShould address and phone fields accept international formats, or are they US-only?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/Employee Onboarding Form - Draft.xlsx",
+      "outputs/NOTES.md"
+    ],
+    "script": "runs/oai/jobs/09-word-docs-to-excel-workbook/workspace/solution.py",
+    "stdout_tail": "Created Employee Onboarding Form - Draft.xlsx and NOTES.md: 8 verified tabs, 57 mapped fields, 9 optional review inputs.\n",
+    "error": null,
+    "seconds": 178.3
+  },
+  "verification": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "criterion": "Single multi-sheet .xlsx workbook submitted as a review draft",
+        "passed": true,
+        "notes": "Employee Onboarding Form - Draft.xlsx is present. NOTES.md is an allowed handover note; final revisions depend on client feedback."
+      },
+      {
+        "criterion": "Eight worksheets organized by source section and named as specified",
+        "passed": true,
+        "notes": "The eight tabs match the names and order in brief.json. HR Use Only remains within the Acknowledgments tab."
+      },
+      {
+        "criterion": "All source fields, headings, wording, and instructions are preserved",
+        "passed": true,
+        "notes": "All 57 brief-mapped fields are present. The original wording is retained on the corresponding sheets, and combined prompts are split into inputs as specified. No employee data was fabricated."
+      },
+      {
+        "criterion": "Every sheet supports text, numeric, and date entry",
+        "passed": true,
+        "notes": "The workbook supplies all three input types on each tab. Nine blank, clearly labeled optional HR fields supply types absent from the source sections without affecting calculations."
+      },
+      {
+        "criterion": "Specified dropdowns and input validation are configured correctly",
+        "passed": true,
+        "notes": "The saved rules match the specified lists and input types. The reported custom-rule errors are not supported by the expressions shown: the phone and ZIP rules test valid alternative formats, and the routing rule requires exactly nine digits while preserving leading zeros."
+      },
+      {
+        "criterion": "Specified formulas and updating subtotal, average, and date differences are correct",
+        "passed": true,
+        "notes": "The three pay rates, annual 401(k) contribution, and status formulas match the brief. The added formulas calculate the benefits subtotal, elapsed days to processing, and mean elapsed days for entered acknowledgments. The displayed formulas have valid argument structures and guard against incomplete inputs. This is a review of the saved formulas, not a live Excel test."
+      },
+      {
+        "criterion": "All sheets are protected with only designated inputs unlocked",
+        "passed": true,
+        "notes": "Protection is enabled on all eight sheets. The mapped and optional inputs are editable; formula cells and the layout are locked."
+      },
+      {
+        "criterion": "Consistent professional formatting and clear fill-in guidance",
+        "passed": true,
+        "notes": "Dark blue headers, bold left-aligned labels, bordered yellow inputs, and gray formula cells distinguish entry areas from calculated results. In-sheet hints explain what to enter."
+      }
+    ],
+    "summary": "Accept as the requested review draft. The workbook delivers the eight protected sections, preserves the source form, and includes the requested validation and calculations. Before final sign-off, test representative entries in Excel and confirm whether to retain the optional HR fields.",
+    "automated_checks": "arguments; ('Personal Phone', 'phone'): invalid arguments; ('Emergency Contact Phone', 'phone'): invalid arguments\nPASS: 2-Address: source headings, wording and instructions - matched non-placeholder wording from source section 2\nPASS: 2-Address: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: input number and identifier formats - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: header style - A1, A3\nPASS: 2-Address: protected layout with designated inputs unlocked - 6 template inputs editable; 2 other designated inputs\nFAIL: 2-Address: validations on the corresponding inputs - ('ZIP Code', 'zip'): invalid arguments\nPASS: 3-Employment: source headings, wording and instructions - matched non-placeholder wording from source section 3\nPASS: 3-Employment: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: header style - A1, A3\nPASS: 3-Employment: protected layout with designated inputs unlocked - 8 template inputs editable; 0 other designated inputs\nPASS: 3-Employment: validations on the corresponding inputs - Department@D2, Start Date@D4, Employment Type@D5, Work Location@D6, Annual Salary@D7, Pay Frequency@D8\nPASS: 4-Tax Info: source headings, wording and instructions - matched non-placeholder wording from source section 4\nPASS: 4-Tax Info: all specified fields present and ready for entry - D1, D2, D3, D4\nPASS: 4-Tax Info: bold left labels and yellow bordered input cells - D1, D2, D3, D4\nPASS: 4-Tax Info: input number and identifier formats - D1, D2, D3, D4\nPASS: 4-Tax Info: header style - A1, A3\nPASS: 4-Tax Info: protected layout with designated inputs unlocked - 4 template inputs editable; 1 other designated inputs\nPASS: 4-Tax Info: validations on the corresponding inputs - Federal Filing Status@D1, Number of Allowances@D2, Additional Withholding@D3\nPASS: 5-Direct Deposit: source headings, wording and instructions - matched non-placeholder wording from source section 5\nPASS: 5-Direct Deposit: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: input number and identifier formats - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: header style - A1, A3\nPASS: 5-Direct Deposit: protected layout with designated inputs unlocked - 6 template inputs editable; 1 other designated inputs\nFAIL: 5-Direct Deposit: validations on the corresponding inputs - ('Routing Number', 'routing'): invalid arguments\nPASS: 6-Benefits: source headings, wording and instructions - matched non-placeholder wording from source section 6\nPASS: 6-Benefits: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: header style - A1, A3\nPASS: 6-Benefits: protected layout with designated inputs unlocked - 7 template inputs editable; 1 other designated inputs\nPASS: 6-Benefits: validations on the corresponding inputs - Health Insurance@D1, Dental Insurance@D2, Vision Insurance@D3, 401(k) Enrollment@D4, 401(k) Contribution %@D5, Life Insurance@D6, HSA Contribution per Paycheck@D7\nPASS: 7-Equipment: source headings, wording and instructions - matched non-placeholder wording from source section 7\nPASS: 7-Equipment: all specified fields present and ready for entry - D1, D2, D3, D4, D5\nPASS: 7-Equipment: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5\nPASS: 7-Equipment: input number and identifier formats - D1, D2, D3, D4, D5\nPASS: 7-Equipment: header style - A1, A3\nPASS: 7-Equipment: protected layout with designated inputs unlocked - 5 template inputs editable; 2 other designated inputs\nPASS: 7-Equipment: validations on the corresponding inputs - Computer Type@D1, Operating System@D2, Building Access Card@D4, Parking Pass@D5\nPASS: 8-Acknowledgments: source headings, wording and instructions - matched non-placeholder wording from source section 8\nPASS: 8-Acknowledgments: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: header style - A1, A3\nPASS: 8-Acknowledgments: protected layout with designated inputs unlocked - 12 template inputs editable; 1 other designated inputs\nPASS: 8-Acknowledgments: validations on the corresponding inputs - Employee Handbook Received@D1, Handbook Date@D2, Code of Conduct Signed@D3, Code of Conduct Date@D4, NDA Signed@D5, NDA Date@D6, Background Check Authorized@D7, Background Check Date@D8, Processing Date@D10\nFAIL: Employment Weekly Rate - invalid arguments\nFAIL: Employment Bi-Weekly Rate - invalid arguments\nFAIL: Employment Monthly Rate - invalid arguments\nFAIL: Annual 401k Contribution - invalid arguments\nFAIL: Onboarding Status - invalid arguments\nPASS: Calculated cell style and locking - 8 locked light-gray formula cells\nPASS: Recalculation on entry - automatic recalculation not disabled\nFAIL: Updating subtotal calculation - 6-Benefits!D11: invalid arguments\nFAIL: Updating average calculation - 8-Acknowledgments!D17: invalid arguments\nFAIL: Updating date difference calculation - 8-Acknowledgments!D16: invalid arguments; 8-Acknowledgments!D17: expected two date operands\nFAIL: No broken calculations on the unfilled form - 3-Employment!D12: invalid arguments"
+  },
+  "qa_history": [
+    0.875,
+    0.875,
+    1.0
+  ],
+  "usage": {
+    "calls": 12,
+    "input_tokens": 68255,
+    "output_tokens": 39530,
+    "cost_usd": 1.763754
+  },
+  "error": null
+}

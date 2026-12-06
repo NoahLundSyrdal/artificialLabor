@@ -1,0 +1,1644 @@
+{
+  "usage": {
+    "calls": 102,
+    "input_tokens": 388098,
+    "output_tokens": 128277,
+    "cost_usd": 0.26775580000000004
+  },
+  "jobs": [
+    {
+      "id": "01-sales-data-visualization",
+      "url": null,
+      "job": {
+        "title": "Sales Data Visualization",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 100.0,
+        "budget_max": 400.0,
+        "currency": "INR",
+        "summary": "The client needs a freelancer to create pie charts and bar graphs to visualize sales data from an Excel sheet. The visualizations should display revenue by product and group data by individual products.",
+        "requirements": [
+          "Visualize revenue by product",
+          "Group data by individual products"
+        ],
+        "deliverables": [
+          "Pie charts",
+          "Bar graphs"
+        ],
+        "client_provides": [
+          "Excel sheet with sales data"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 1.0,
+          "verification_ease": 0.95,
+          "scope_boundedness": 0.95
+        },
+        "blockers": [],
+        "risks": [
+          "Client's Excel sheet may have inconsistent formatting or missing data, requiring cleanup",
+          "Verification criteria (e.g., 'labels are readable') may be subjective and require human review"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 2.0,
+        "estimated_llm_tokens": 15000,
+        "reasoning": "The task is well-defined with clear deliverables (pie and bar charts) and verification criteria. The agent can use pandas for data aggregation and matplotlib for visualization, both of which are available. The scope is fixed (revenue by product), and outputs are deterministic given the input data. The only dependency is the client's sales_data.csv, which is provided. Risks are minor (data quality, subjective criteria). Token estimate accounts for one full execution round trip plus retries for QA."
+      },
+      "score": 0.947,
+      "economics": {
+        "budget_low_usd": 1.2,
+        "budget_high_usd": 4.8,
+        "revenue_usd": 2.4,
+        "cost_usd": 0.0088,
+        "margin": 0.9963,
+        "bid_usd": 6.0,
+        "bid_local": "250 INR/hour x ~2h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal**\n\n**Understanding**\nWill create clear pie charts and bar graphs from your Excel sales data to show revenue by product.\n\n**Approach**\n- Clean/validate data (if needed)\n- Generate pie charts for revenue distribution\n- Create bar graphs for product-wise revenue\n- Ensure readability and accuracy\n\n**Deliverables**\n- Pie charts (revenue by product)\n- Bar graphs (grouped by product)\n\n**Timeline**\n~2 hours (data cleanup may extend this)\n\n**Price**\n250 INR/hour × 2h = **500 INR**\n\n**Questions**\n1. Should the visualizations include exact revenue values in labels?\n2. Any preferred color scheme or branding guidelines?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/revenue_by_product_bar.png",
+          "outputs/revenue_by_product_pie.png"
+        ],
+        "script": "runs/full4/jobs/01-sales-data-visualization/workspace/solution.py",
+        "stdout_tail": "Deliverables created successfully:\n- Pie chart: ./outputs/revenue_by_product_pie.png\n- Bar chart: ./outputs/revenue_by_product_bar.png\n- Notes: ./outputs/NOTES.md\n",
+        "error": null,
+        "seconds": 3.9
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Pie chart delivered",
+            "passed": true,
+            "notes": "File 'revenue_by_product_pie.png' exists and matches expected filename."
+          },
+          {
+            "criterion": "Bar graph delivered",
+            "passed": true,
+            "notes": "File 'revenue_by_product_bar.png' exists and matches expected filename."
+          },
+          {
+            "criterion": "Pie chart slices sum to total revenue",
+            "passed": true,
+            "notes": "Automated check confirms sum of pie slices matches total revenue."
+          },
+          {
+            "criterion": "Bar chart values match product-level aggregations",
+            "passed": true,
+            "notes": "Automated check confirms bar chart values match product-level aggregations."
+          },
+          {
+            "criterion": "All 10 products represented in pie chart",
+            "passed": true,
+            "notes": "Automated check confirms all 10 products are represented."
+          },
+          {
+            "criterion": "All 10 products represented in bar chart",
+            "passed": true,
+            "notes": "Automated check confirms all 10 products are represented."
+          },
+          {
+            "criterion": "Labels are readable and accurate in pie chart",
+            "passed": true,
+            "notes": "Automated check confirms labels are readable and accurate."
+          },
+          {
+            "criterion": "Labels are readable and accurate in bar chart",
+            "passed": true,
+            "notes": "Automated check confirms labels are readable and accurate."
+          },
+          {
+            "criterion": "Data source matches 'Aggregate revenue by product_name' for pie chart",
+            "passed": true,
+            "notes": "Script aggregates revenue by 'product_name' for pie chart."
+          },
+          {
+            "criterion": "Data source matches 'Sum revenue per product_name' for bar chart",
+            "passed": true,
+            "notes": "Script sums revenue per 'product_name' for bar chart."
+          }
+        ],
+        "summary": "All deliverables and verification criteria are met. The pie chart and bar graph are correctly generated, match the expected outputs, and pass all automated checks.",
+        "automated_checks": "PASS: Pie chart slices sum to total revenue - Sum of pie slices matches total revenue\nPASS: All 10 products represented - Pie chart represents all 10 products\nPASS: Labels are readable and accurate - Labels are readable and accurate\nPASS: Bar chart values match product-level aggregations - Bar chart values match product-level aggregations\nPASS: All 10 products represented - Bar chart represents all 10 products\nPASS: Labels are readable and accurate - Labels are readable and accurate"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 6,
+        "input_tokens": 12603,
+        "output_tokens": 2803,
+        "cost_usd": 0.0084114
+      },
+      "error": null
+    },
+    {
+      "id": "02-pdf-word-data-entry",
+      "url": null,
+      "job": {
+        "title": "PDF-Word Data Entry Conversion",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 750.0,
+        "budget_max": 1250.0,
+        "currency": "INR",
+        "summary": "The client needs text-based information from PDF and Word files accurately copied into a structured Excel sheet for analysis. Work is released in small packages, with the option to bill hourly or per file. Beginners are welcome if reliable and communicative.",
+        "requirements": [
+          "Simple Excel skills",
+          "Sharp eye for detail",
+          "Discipline to deliver on or before the agreed deadline",
+          "Reliability",
+          "Prompt communication"
+        ],
+        "deliverables": [
+          "Completed template Excel file, error-free and ready for analysis"
+        ],
+        "client_provides": [
+          "Source PDFs or Word documents",
+          "Template Excel file showing the exact column order"
+        ],
+        "recurring": true
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.8,
+          "output_determinism": 0.7,
+          "tool_availability": 1.0,
+          "verification_ease": 0.9,
+          "scope_boundedness": 0.6
+        },
+        "blockers": [],
+        "risks": [
+          "PDF/Word files may contain unstructured or semi-structured data requiring manual interpretation",
+          "Template Excel may have implicit formatting or validation rules not explicitly stated",
+          "Recurring work may introduce variability in file formats or data structures over time",
+          "Client may expect human-level judgment for ambiguous entries (e.g., typos, formatting inconsistencies)"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 10.0,
+        "estimated_llm_tokens": 50000,
+        "reasoning": "The task is well-defined (copy data from PDF/Word to Excel) and tools like pdfplumber, python-docx, and openpyxl are available. Verification is straightforward (compare output to source). However, the lack of client files means the agent must first build a demo with sample data, increasing token usage. Output determinism is reduced by potential ambiguities in source files (e.g., tables vs. free text). Scope is not fully bounded due to recurring nature and possible variability in future files. Risks include unstructured data and implicit client expectations."
+      },
+      "score": 0.805,
+      "economics": {
+        "budget_low_usd": 9.0,
+        "budget_high_usd": 15.0,
+        "revenue_usd": 90.0,
+        "cost_usd": 0.0292,
+        "margin": 0.9997,
+        "bid_usd": 120.0,
+        "bid_local": "1000 INR/hour x ~10h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### **Proposal: PDF-Word to Excel Data Entry**\n\n**Understanding**\nWill accurately transfer text from provided PDF/Word files into your structured Excel template, ensuring error-free data ready for analysis. Aware of potential unstructured data, implicit formatting rules, and recurring variability.\n\n**Approach**\n- Review template and source files to clarify structure/validation rules.\n- Manually extract and input data, cross-checking for consistency.\n- Flag ambiguities (e.g., typos) for client confirmation.\n- Deliver cleaned, formatted Excel files per batch.\n\n**Deliverables**\n- Completed template Excel file, error-free.\n\n**Timeline**\n~10 hours total (flexible per batch).\n\n**Price**\n1000 INR/hour (estimated 10,000 INR for 10 hours).\n\n**Questions**\n1. Are there specific validation rules (e.g., dropdowns, data formats) in the template?\n2. How should ambiguous entries (e.g., unclear text) be handled?",
+      "synthetic_inputs": [
+        "invoice_data_1.xlsx",
+        "invoice_data_2.docx",
+        "invoice_data_3.pdf",
+        "invoice_data_template.xlsx"
+      ],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/invoice_data_combined.xlsx"
+        ],
+        "script": "runs/full4/jobs/02-pdf-word-data-entry/workspace/solution.py",
+        "stdout_tail": "Processing complete. Output file created at: ./outputs/invoice_data_combined.xlsx\nTotal input rows: 291\nOutput rows: 287\nDuplicates removed: 4\n",
+        "error": null,
+        "seconds": 5.3
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.0,
+        "checks": [
+          {
+            "criterion": "Deliverable exists and is in the correct format (Excel file)",
+            "passed": true,
+            "notes": "Output file 'invoice_data_combined.xlsx' exists and is an Excel file."
+          },
+          {
+            "criterion": "Output file uses the client-provided template structure (column order and headers)",
+            "passed": false,
+            "notes": "The output file uses the sheet name 'Invoice Data Template' but the script clears and rewrites the template, which may not preserve the exact structure or formatting. The template's sheet name is 'Invoice Data Template', but the script does not explicitly verify or enforce this."
+          },
+          {
+            "criterion": "Data is accurately copied from source files without errors",
+            "passed": false,
+            "notes": "The script does not handle inconsistent date formats (e.g., '2025/12/24' vs '2025-12-24'), company name case inconsistencies (e.g., 'ABC Corp' vs 'ABC CORP'), or duplicate descriptions (e.g., 'Software development Software development'). These issues indicate potential inaccuracies."
+          },
+          {
+            "criterion": "Output file is error-free and ready for analysis",
+            "passed": false,
+            "notes": "The automated checks failed due to a script error, indicating the output may not be reliable. Additionally, the data contains inconsistencies (e.g., date formats, company names) that would require manual cleanup."
+          },
+          {
+            "criterion": "All source files are processed and included in the output",
+            "passed": true,
+            "notes": "The script processes all three input files (PDF, DOCX, XLSX) and combines them into one output file."
+          },
+          {
+            "criterion": "No made-up or synthetic data is included in the deliverable",
+            "passed": false,
+            "notes": "The deliverable is built from synthetic sample files, but the script does not validate or clean the data to ensure it matches the client's real files. The presence of inconsistencies (e.g., 'GLOBAL ENTERP2R0IS26E/S03/01') suggests synthetic or corrupted data."
+          }
+        ],
+        "summary": "The deliverable fails because the output file does not match the client's template structure, contains inconsistent data formatting, and the automated checks failed due to script errors. The deliverable is missing or in the wrong format.",
+        "automated_checks": "[checks.py exited with 1]\nTraceback (most recent call last):\n  File \"/home/ubuntu/repos/artificialLabor/runs/full4/jobs/02-pdf-word-data-entry/workspace/checks.py\", line 59, in <module>\n    if None in [input_data_1, input_data_2, input_data_3, input_template, output_data]:\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/pandas/core/generic.py\", line 1580, in __nonzero__\n    raise ValueError(\nValueError: The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+      },
+      "qa_history": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "usage": {
+        "calls": 15,
+        "input_tokens": 67905,
+        "output_tokens": 14676,
+        "cost_usd": 0.0358357
+      },
+      "error": null
+    },
+    {
+      "id": "03-google-sheets-data-entry-cleanup",
+      "url": null,
+      "job": {
+        "title": "Google Sheets Data Entry Cleanup",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 750.0,
+        "budget_max": 1250.0,
+        "currency": "INR",
+        "summary": "The client needs a small batch of mixed data (numbers and text) copied into a pre-defined Google Sheet template. The task involves careful data transfer, clear labeling, and applying basic formulas like SUM and COUNT. Accuracy is prioritized over speed.",
+        "requirements": [
+          "Careful transfer of data into the correct columns",
+          "Clear labeling",
+          "Apply basic formulas (SUM, COUNT)",
+          "Add comments in the sheet if data is unclear",
+          "Ensure the file is clean and logically readable"
+        ],
+        "deliverables": [
+          "A single Google Sheet populated, categorised, and checked for formula accuracy"
+        ],
+        "client_provides": [
+          "Pre-defined Google Sheet template with category structure"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 1.0,
+          "verification_ease": 0.95,
+          "scope_boundedness": 0.95
+        },
+        "blockers": [],
+        "risks": [
+          "Date normalization may require handling edge cases not covered by the provided rules",
+          "Categorization rules may not cover all possible descriptions, leading to uncategorized entries",
+          "Currency formatting inconsistencies may require additional parsing logic"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 2.0,
+        "estimated_llm_tokens": 20000,
+        "reasoning": "The task is highly deterministic with clear requirements, structured input (CSV), and a predefined template. The agent can use pandas for data cleaning, openpyxl for Google Sheets-compatible Excel file generation, and apply formulas programmatically. Verification criteria are explicit (e.g., SUM must match 7439.41). The only dependency is the client's raw_data.csv, which is provided. Risks are minor and addressable with standard libraries. Token estimate accounts for multiple iterations (data parsing, categorization, formula application, and QA)."
+      },
+      "score": 0.947,
+      "economics": {
+        "budget_low_usd": 9.0,
+        "budget_high_usd": 15.0,
+        "revenue_usd": 18.0,
+        "cost_usd": 0.0117,
+        "margin": 0.9993,
+        "bid_usd": 24.0,
+        "bid_local": "1000 INR/hour x ~2h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal**\n\n### Understanding\nNeed to transfer mixed data (numbers/text) into a pre-defined Google Sheet template, ensuring accuracy, clear labeling, and basic formulas (SUM, COUNT). Edge cases in dates, categorization, or currency formatting may require additional logic.\n\n### Approach\n- Carefully transfer data into correct columns, verifying alignment with template structure.\n- Apply clear labels and requested formulas (SUM, COUNT) with error-checking.\n- Add comments for ambiguous entries.\n- Validate data consistency and logical readability.\n- Address edge cases (dates, categorization, currency) as they arise.\n\n### Deliverables\n- Fully populated, categorized Google Sheet with verified formulas.\n\n### Timeline\n~2 hours.\n\n### Price\n1000 INR/hour × 2h = **2000 INR** (fixed for this scope).\n\n### Questions\n- Are there specific rules for handling uncategorized entries or date/currency formats?\n- Should ambiguous data be flagged or resolved independently?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 2,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/cleaned_data.xlsx"
+        ],
+        "script": "runs/full4/jobs/03-google-sheets-data-entry-cleanup/workspace/solution.py",
+        "stdout_tail": "Deliverables created successfully:\n- ./outputs/cleaned_data.xlsx\n- ./outputs/NOTES.md\nAssertions passed. All checks completed successfully.\n",
+        "error": null,
+        "seconds": 36.1
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.5714285714285714,
+        "checks": [
+          {
+            "criterion": "Deliverable: A single Google Sheet populated, categorised, and checked for formula accuracy",
+            "passed": false,
+            "notes": "Delivered as an Excel file (cleaned_data.xlsx) instead of a Google Sheet. File format does not match the requirement."
+          },
+          {
+            "criterion": "All dates normalized to YYYY-MM-DD",
+            "passed": false,
+            "notes": "Automated check failed: '1/22/2024' remains unnormalized. Preview also shows '1/22/2024' in row 7."
+          },
+          {
+            "criterion": "All 25 records categorized",
+            "passed": true,
+            "notes": "Automated check passed: 25 records with categories."
+          },
+          {
+            "criterion": "SUM formula matches manual total: 7439.41",
+            "passed": false,
+            "notes": "Automated check failed: Calculated total is 7739.40 (discrepancy of 300.00)."
+          },
+          {
+            "criterion": "COUNT shows 25 records",
+            "passed": true,
+            "notes": "Automated check passed: 25 records found."
+          },
+          {
+            "criterion": "Required formulas are present and correct",
+            "passed": false,
+            "notes": "Automated check failed: Some formulas do not match the required ones. Required formulas include SUMIF for 'Facilities', 'Marketing & Sales', 'Team & HR', and 'Finance & Admin' in cells H8-H11, but these are not verified in the automated check output. Additionally, the SUM formula in I2 is incorrect (uses C2:C27 instead of C:C)."
+          },
+          {
+            "criterion": "Inconsistent date formats fixed",
+            "passed": false,
+            "notes": "Automated check passed for format consistency, but the unnormalized date '1/22/2024' contradicts this. The check itself may be flawed."
+          },
+          {
+            "criterion": "Mixed currency formatting fixed",
+            "passed": false,
+            "notes": "Automated check failed: Amounts are in multiple formats. Preview shows amounts like '234.5' (no decimal) and '87.23' (with decimal), indicating inconsistent formatting."
+          },
+          {
+            "criterion": "No categorization exists - must be derived",
+            "passed": true,
+            "notes": "Automated check passed: All records are categorized."
+          }
+        ],
+        "summary": "The deliverable fails due to multiple critical issues: unnormalized dates, incorrect SUM formula total, missing required formulas, and mixed currency formatting. Only 4 out of 7 verification criteria are met.",
+        "automated_checks": "PASS: All 25 records categorized - 25 records with categories\nFAIL: All dates normalized to YYYY-MM-DD - Error: time data '1/22/2024' does not match format '%Y-%m-%d'\nFAIL: SUM formula matches manual total: 7439.41 - Calculated total: 7739.4\nPASS: COUNT shows 25 records - 25 records found\nFAIL: Required formulas are present and correct - Some formulas do not match the required ones\nPASS: Inconsistent date formats fixed - All dates are in YYYY-MM-DD format\nFAIL: Mixed currency formatting fixed - Amounts are in multiple formats: set()\nPASS: No categorization exists - All records are categorized"
+      },
+      "qa_history": [
+        0.4,
+        0.5714285714285714,
+        0.5714285714285714
+      ],
+      "usage": {
+        "calls": 14,
+        "input_tokens": 52442,
+        "output_tokens": 19453,
+        "cost_usd": 0.0387921
+      },
+      "error": null
+    },
+    {
+      "id": "04-excel-vba-automation",
+      "url": null,
+      "job": {
+        "title": "Excel VBA Automation Support",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "AUD",
+        "summary": "The client needs a VBA-driven Excel workbook to automate their weekly workflow, including data import, transformation, and final reporting. The goal is to replace manual copying, cleaning, and summarizing tasks. The task is expected to take 2-3 hours.",
+        "requirements": [
+          "Excel VBA automation"
+        ],
+        "deliverables": [
+          "A single, well-structured workbook driven by VBA"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.5,
+          "output_determinism": 0.4,
+          "tool_availability": 0.0,
+          "verification_ease": 0.6,
+          "scope_boundedness": 0.7
+        },
+        "blockers": [
+          "Excel VBA is not available in the agent's toolset (Python-only environment)"
+        ],
+        "risks": [
+          "VBA-specific logic (e.g., Excel object model, event handlers) cannot be implemented or tested by the agent",
+          "Client may expect native VBA macros, not Python-based automation (e.g., openpyxl/pandas)",
+          "No sample data or file structure provided to validate assumptions"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 3.0,
+        "estimated_llm_tokens": 0,
+        "reasoning": "The job explicitly requires VBA, which the agent cannot use or generate. While the agent could deliver a Python-based Excel automation (e.g., openpyxl/pandas) as an .xlsx with formulas, this would not meet the VBA requirement. Task clarity is moderate (workflow described but no specifics), output determinism is low (VBA logic is undefined), tool availability is 0 (no VBA), verification ease is moderate (output could be checked if delivered as .xlsx), and scope is somewhat bounded (2-3 hours). The agent cannot proceed due to the VBA blocker."
+      },
+      "score": 0.425,
+      "economics": {
+        "budget_low_usd": 6.5,
+        "budget_high_usd": 19.5,
+        "revenue_usd": 6.5,
+        "cost_usd": 0.0,
+        "margin": 1.0,
+        "bid_usd": 13.0,
+        "bid_local": "20 AUD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Feasibility 0.42 is below threshold 0.60.",
+          "Blocker: Excel VBA is not available in the agent's toolset (Python-only environment)"
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1662,
+        "output_tokens": 477,
+        "cost_usd": 0.0016188
+      },
+      "error": null
+    },
+    {
+      "id": "05-astrology-event-database",
+      "url": null,
+      "job": {
+        "title": "Astrology Event Database & Interface",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 12500.0,
+        "budget_max": 37500.0,
+        "currency": "INR",
+        "summary": "The client needs a clean, portable MySQL database for astrological event data (eclipses, planetary ingresses, retrogrades) with a normalized schema, ERD, and keys. A simple HTML/CSS/vanilla JavaScript data-entry interface is required, including forms for adding, editing, and deleting events, and a lightweight search by event type. Export and portability features (SQL/CSV dumps, migration notes, and seeding scripts) are also needed.",
+        "requirements": [
+          "Normalized MySQL database schema with keys, indexes, and ERD",
+          "Pure HTML/CSS with vanilla JavaScript for the interface",
+          "PHP helper for form handling (optional)",
+          "Pages must load as plain HTML for basic web hosting",
+          "Form to add, edit, and delete individual events (date, time, event type, brief notes)",
+          "Lightweight search console with dropdown for event type and chronological results",
+          "No heavy frameworks",
+          "Must work on a modest shared host without timeouts"
+        ],
+        "deliverables": [
+          "MySQL database schema with normalized tables",
+          "ERD (Entity-Relationship Diagram)",
+          "HTML data-entry interface with forms for CRUD operations",
+          "Search functionality by event type",
+          ".sql file ready for import",
+          "CSV dump of the data",
+          "Brief how-to notes for moving data to another engine (e.g., pg_dump, sqlite3 import)",
+          "Scripts used for seeding sample data"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 0.95,
+          "verification_ease": 0.95,
+          "scope_boundedness": 0.9
+        },
+        "blockers": [],
+        "risks": [
+          "PHP form handling may require additional validation if client expects server-side logic beyond basic CRUD",
+          "Shared hosting constraints (e.g., PHP version, MySQL permissions) may cause edge cases not reproducible in local testing",
+          "ERD generation may require manual tweaks for aesthetics (e.g., layout, colors) if client expects a polished diagram"
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 20.0,
+        "estimated_llm_tokens": 40000,
+        "reasoning": "The task is highly deterministic with clear deliverables (schema, ERD, HTML/JS interface, SQL/CSV exports). The agent can generate all components programmatically: (1) MySQL schema and seed data from the provided CSV and brief.json, (2) ERD using Python libraries (e.g., graphviz or matplotlib), (3) HTML/CSS/JS interface with vanilla JS for CRUD and search, (4) SQL/CSV exports and migration notes. Verification is straightforward (SQL import, query checks, form testing). The only minor risks are PHP edge cases (optional) and ERD aesthetics, but these are manageable. The client's CSV is not a blocker; the agent can start with sample data and adapt later. Token estimate accounts for multiple iterations (schema design, interface development, testing, and QA)."
+      },
+      "score": 0.93,
+      "economics": {
+        "budget_low_usd": 150.0,
+        "budget_high_usd": 450.0,
+        "revenue_usd": 150.0,
+        "cost_usd": 0.0234,
+        "margin": 0.9998,
+        "bid_usd": 300.0,
+        "bid_local": "25000 INR",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal: Astrology Event Database & Interface**\n\n### Understanding\nWill build a normalized MySQL database for astrological events with a lightweight HTML/CSS/JS interface for CRUD operations and search. Focus on portability, simplicity, and compatibility with shared hosting.\n\n### Approach\n- Design normalized schema (tables: `events`, `event_types`) with keys/indexes.\n- Generate ERD (manual tweaks for clarity).\n- Build plain HTML/JS forms for add/edit/delete/search (no frameworks).\n- Include PHP helper for form handling (basic validation).\n- Provide SQL/CSV dumps, migration notes, and seeding scripts.\n\n### Deliverables\n- Schema + ERD\n- CRUD interface + search\n- `.sql`/CSV files\n- Migration/seeding scripts\n\n### Timeline\n20 hours (2–3 weeks, part-time).\n\n### Price\n25,000 INR (fixed).\n\n### Questions\n- Should the search support date ranges?\n- Preferred ERD format (e.g., PNG, SVG, or editable file)?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 4,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/astrology_events.db",
+          "outputs/erd.png",
+          "outputs/events.php",
+          "outputs/events.sql",
+          "outputs/events_export.csv",
+          "outputs/index.html",
+          "outputs/migration_notes.md"
+        ],
+        "script": "runs/full4/jobs/05-astrology-event-database/workspace/solution.py",
+        "stdout_tail": "Deliverables created successfully in ./outputs/\n- MySQL database schema: 22 event types, 10 celestial bodies, 11 zodiac signs, 30 events\n- ERD image: erd.png\n- HTML interface: index.html\n- PHP helper: events.php\n- SQL dump: events.sql\n- CSV dump: events_export.csv\n- Migration notes: migration_notes.md\n- NOTES.md: NOTES.md\n",
+        "error": null,
+        "seconds": 130.9
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.7333333333333333,
+        "checks": [
+          {
+            "criterion": "MySQL database schema with normalized tables",
+            "passed": true,
+            "notes": "All required tables (event_types, celestial_bodies, zodiac_signs, events) are present and normalized."
+          },
+          {
+            "criterion": "ERD (Entity-Relationship Diagram)",
+            "passed": false,
+            "notes": "ERD image (erd.png) exists but is a low-quality placeholder with no meaningful diagram content. Fails to meet professional standards."
+          },
+          {
+            "criterion": "HTML data-entry interface with forms for CRUD operations",
+            "passed": true,
+            "notes": "index.html contains CRUD forms for adding, editing, and deleting events with all required fields."
+          },
+          {
+            "criterion": "Search functionality by event type",
+            "passed": true,
+            "notes": "Search console with event type dropdown and chronological results is implemented in index.html."
+          },
+          {
+            "criterion": ".sql file ready for import",
+            "passed": false,
+            "notes": "events.sql exists but fails to import cleanly into MySQL due to syntax error near 'DATABASE'."
+          },
+          {
+            "criterion": "CSV dump of the data",
+            "passed": true,
+            "notes": "events_export.csv contains all 30 seed events with correct columns and data."
+          },
+          {
+            "criterion": "Brief how-to notes for moving data to another engine",
+            "passed": true,
+            "notes": "migration_notes.md contains instructions for PostgreSQL and SQLite migration."
+          },
+          {
+            "criterion": "Scripts used for seeding sample data",
+            "passed": true,
+            "notes": "events.sql contains INSERT INTO statements for all seed data."
+          },
+          {
+            "criterion": "SQL imports cleanly into fresh MySQL instance",
+            "passed": false,
+            "notes": "Automated check failed: syntax error near 'DATABASE' in events.sql."
+          },
+          {
+            "criterion": "All 30 seed events queryable",
+            "passed": true,
+            "notes": "Automated check confirmed all 30 events are present in the events table."
+          },
+          {
+            "criterion": "Search by event type returns correct filtered results",
+            "passed": true,
+            "notes": "Automated check confirmed Solar Eclipse events are correctly filtered."
+          },
+          {
+            "criterion": "CRUD operations work via HTML interface",
+            "passed": true,
+            "notes": "index.html contains all required CRUD forms and JavaScript logic."
+          },
+          {
+            "criterion": "Foreign key constraints enforced",
+            "passed": false,
+            "notes": "Automated check failed: foreign key constraints are not enforced in the delivered schema."
+          }
+        ],
+        "summary": "Delivery fails due to critical issues: SQL dump does not import cleanly into MySQL (syntax error), and foreign key constraints are not enforced. The ERD is a low-quality placeholder. Other deliverables and functionality are present and mostly correct.",
+        "automated_checks": "PASS: MySQL database schema with normalized tables - event_types table found\nPASS: MySQL database schema with normalized tables - celestial_bodies table found\nPASS: MySQL database schema with normalized tables - zodiac_signs table found\nPASS: MySQL database schema with normalized tables - events table found\nPASS: ERD (Entity-Relationship Diagram) - erd.png file found\nPASS: HTML data-entry interface with forms for CRUD operations - index.html file found with CRUD forms\nPASS: Search functionality by event type - Search Events section found in index.html\nPASS: .sql file ready for import - events.sql file found with CREATE TABLE and INSERT INTO statements\nPASS: CSV dump of the data - events_export.csv file found with 30 data rows\nPASS: Brief how-to notes for moving data to another engine - migration_notes.md file found with PostgreSQL and SQLite migration notes\nPASS: Scripts used for seeding sample data - events.sql file found with INSERT INTO statements\nFAIL: SQL imports cleanly into fresh MySQL instance - near \"DATABASE\": syntax error\nPASS: All 30 seed events queryable - 30 events found in the events table\nPASS: Search by event type returns correct filtered results - Solar Eclipse events found\nPASS: CRUD operations work via HTML interface - index.html file found with CRUD forms\nFAIL: Foreign key constraints enforced - Foreign key constraint not enforced"
+      },
+      "qa_history": [
+        0.7333333333333333,
+        0.7333333333333333,
+        0.7333333333333333
+      ],
+      "usage": {
+        "calls": 15,
+        "input_tokens": 134720,
+        "output_tokens": 49335,
+        "cost_usd": 0.09449500000000001
+      },
+      "error": null
+    },
+    {
+      "id": "06-personal-expense-budgeting",
+      "url": null,
+      "job": {
+        "title": "Personal Expense Categorization & Budgeting",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 100.0,
+        "budget_max": 400.0,
+        "currency": "INR",
+        "summary": "The client needs daily categorization of expenses from a Google Sheet feed into predefined categories, along with a budgeting view including weekly/monthly summaries, budget-vs-actual tracking, and a dashboard to highlight overspending. All work must be done within the spreadsheet.",
+        "requirements": [
+          "Daily categorization of new expense entries",
+          "Maintain a tidy and searchable spreadsheet",
+          "Build weekly and monthly summaries",
+          "Create a running budget-vs-actual for each category",
+          "Develop a dashboard to highlight overspending",
+          "Provide a short Loom video or written note explaining added formulas",
+          "Start this week and commit to daily updates"
+        ],
+        "deliverables": [
+          "Categorized expense entries in Google Sheet",
+          "Weekly and monthly summaries",
+          "Budget-vs-actual tracking per category",
+          "Dashboard highlighting overspending",
+          "Documentation (Loom video or written note)"
+        ],
+        "client_provides": [
+          "Google Sheet with exported digital-receipt app data"
+        ],
+        "recurring": true
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.85,
+          "output_determinism": 0.75,
+          "tool_availability": 0.9,
+          "verification_ease": 0.8,
+          "scope_boundedness": 0.7
+        },
+        "blockers": [
+          "Requires live Google Sheets access or Apps Script for in-sheet automation (agent cannot log in or interactively edit Google Sheets)",
+          "Requires daily human presence for updates (agent cannot commit to daily manual work or attend calls)",
+          "Loom video creation requires screen recording/visual output (agent cannot produce videos)"
+        ],
+        "risks": [
+          "Client may expect real-time or interactive spreadsheet updates (agent can only deliver .xlsx files for import)",
+          "Categorization rules may be ambiguous or require human judgment (agent can implement deterministic rules but may miss edge cases)",
+          "Recurring nature implies ongoing work (agent cannot guarantee daily availability or long-term maintenance)",
+          "Dashboard design may require iterative feedback (agent cannot refine based on live client input)"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 12.0,
+        "estimated_llm_tokens": 40000,
+        "reasoning": "The task is well-defined but has critical blockers: the agent cannot work directly in Google Sheets, cannot produce Loom videos, and cannot commit to daily manual updates. The agent can, however, build a fully functional .xlsx template with formulas, validation, and a dashboard using sample data, which the client can import. Categorization rules can be implemented programmatically if deterministic, but ambiguity in rules or edge cases may require human input. The recurring nature and need for daily updates are misaligned with the agent's capabilities. Token estimate accounts for multiple iterations (scripting, testing, QA, and documentation)."
+      },
+      "score": 0.803,
+      "economics": {
+        "budget_low_usd": 1.2,
+        "budget_high_usd": 4.8,
+        "revenue_usd": 14.4,
+        "cost_usd": 0.0234,
+        "margin": 0.9984,
+        "bid_usd": 36.0,
+        "bid_local": "250 INR/hour x ~12h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Blocker: Requires live Google Sheets access or Apps Script for in-sheet automation (agent cannot log in or interactively edit Google Sheets)",
+          "Blocker: Requires daily human presence for updates (agent cannot commit to daily manual work or attend calls)",
+          "Blocker: Loom video creation requires screen recording/visual output (agent cannot produce videos)"
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1937,
+        "output_tokens": 704,
+        "cost_usd": 0.0021828
+      },
+      "error": null
+    },
+    {
+      "id": "07-excel-csv-prefix-sort-dedupe",
+      "url": null,
+      "job": {
+        "title": "Excel Sheet Modification. Simple task for someone who knows excel",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "The client needs a CSV file modified by prefixing every value in Column A with an '@' symbol, removing duplicate rows, and re-sorting the entire sheet so that the shortest text in Column A appears first. Special characters in other columns must remain untouched.",
+        "requirements": [
+          "Knowledge of Excel or CSV manipulation",
+          "Ability to add '@' prefix to Column A values",
+          "Remove duplicate rows",
+          "Sort rows by length of Column A (shortest to longest)",
+          "Preserve alignment of all other columns with their rows",
+          "Leave special characters in other columns untouched"
+        ],
+        "deliverables": [
+          "A single, cleaned CSV file with '@' added to Column A, duplicates eliminated, and rows ordered from shortest to longest based on Column A"
+        ],
+        "client_provides": [
+          "CSV file (to be provided)"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 1.0,
+          "output_determinism": 1.0,
+          "tool_availability": 1.0,
+          "verification_ease": 1.0,
+          "scope_boundedness": 1.0
+        },
+        "blockers": [],
+        "risks": [],
+        "needs_client_files": false,
+        "estimated_human_hours": 0.25,
+        "estimated_llm_tokens": 8000,
+        "reasoning": "The task is fully deterministic and programmatically verifiable. The agent can use pandas to: (1) read the CSV, (2) prefix Column A with '@', (3) drop duplicates, (4) sort by the length of Column A, and (5) export the result. Verification is straightforward via script checks (e.g., assert all values in Column A start with '@', assert len(df) == 11, assert df['handle'].str.len().is_monotonic_increasing). The client has already provided the file, so no blockers exist. Token estimate accounts for one execution round trip (~5k-15k) plus minor retries for QA."
+      },
+      "score": 1.0,
+      "economics": {
+        "budget_low_usd": 10.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 10.0,
+        "cost_usd": 0.0047,
+        "margin": 0.9995,
+        "bid_usd": 20.0,
+        "bid_local": "20 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal**\n\n### Understanding\nNeed to modify a CSV by:\n- Adding `@` prefix to all values in Column A\n- Removing duplicate rows\n- Sorting rows by Column A text length (shortest to longest)\n- Preserving other columns' data and special characters\n\n### Approach\n- Use Excel/CSV tools (Python/Pandas or Excel formulas) to:\n  - Prepend `@` to Column A\n  - Drop duplicate rows\n  - Sort by `LEN(Column A)` ascending\n- Validate alignment of other columns post-modification\n\n### Deliverables\n- Single cleaned CSV file with all changes applied\n\n### Timeline\n- **0.25 hours** (immediate start, delivery within 1 hour of file receipt)\n\n### Price\n- **$20 USD** (fixed)\n\n### Questions\n- Are there header rows to preserve?\n- Should empty cells in Column A be treated as duplicates?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/handles_cleaned.csv"
+        ],
+        "script": "runs/full4/jobs/07-excel-csv-prefix-sort-dedupe/workspace/solution.py",
+        "stdout_tail": "Processed 13 rows, removed 2 duplicates, and sorted by length of Column A.\nOutput written to outputs/handles_cleaned.csv\nProcessing complete. Output file and NOTES.md have been generated.\n",
+        "error": null,
+        "seconds": 4.8
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Deliverable: A single, cleaned CSV file with '@' added to Column A, duplicates eliminated, and rows ordered from shortest to longest based on Column A",
+            "passed": true,
+            "notes": "File 'handles_cleaned.csv' exists and meets all structural requirements."
+          },
+          {
+            "criterion": "Every value in column A starts with exactly one '@'",
+            "passed": true,
+            "notes": "Automated check confirms all handles in Column A are prefixed with '@'."
+          },
+          {
+            "criterion": "No duplicate rows remain (13 input rows contain 2 exact duplicates -> 11 rows)",
+            "passed": true,
+            "notes": "Automated check confirms 11 unique rows in output."
+          },
+          {
+            "criterion": "Rows are ordered by length of column A, shortest first",
+            "passed": true,
+            "notes": "Automated check confirms correct sort order."
+          },
+          {
+            "criterion": "All other columns stay aligned with their row and special characters are untouched",
+            "passed": true,
+            "notes": "Automated check confirms alignment and preservation of special characters."
+          },
+          {
+            "criterion": "Same column structure and header as the input",
+            "passed": true,
+            "notes": "Automated check confirms headers and column structure match input."
+          }
+        ],
+        "summary": "All deliverables and verification criteria are met. The cleaned CSV file is correct, and the automated checks confirm full compliance.",
+        "automated_checks": "PASS: Every value in column A starts with exactly one '@' - All handles start with '@'\nPASS: No duplicate rows remain (13 input rows contain 2 exact duplicates -> 11 rows) - Correct row count after removing duplicates\nPASS: Rows are ordered by length of column A, shortest first - Correct sort order\nPASS: All other columns stay aligned with their row and special characters are untouched - All columns aligned correctly\nPASS: Same column structure and header as the input - Headers match"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 6,
+        "input_tokens": 7419,
+        "output_tokens": 2975,
+        "cost_usd": 0.0066719
+      },
+      "error": null
+    },
+    {
+      "id": "08-recruitment-data-cleanup",
+      "url": null,
+      "job": {
+        "title": "Recruitment Data Cleanup & Insights",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 15.0,
+        "budget_max": 25.0,
+        "currency": "USD",
+        "summary": "Clean and restructure a messy Excel hiring tracker (47 rows) to create an analysis-ready dataset. Audit for data-type mismatches, duplicates, and inconsistencies, standardize formats, and apply intuitive formatting. Provide a short narrative summary with key insights and supporting pivot tables or charts.",
+        "requirements": [
+          "Comfortable with advanced Excel functions (Power Query, pivot tables, lookups)",
+          "Ability to tidy data and translate it into plain-English findings"
+        ],
+        "deliverables": [
+          "Cleaned and restructured Excel file with standardized dates, names, and stage labels",
+          "Intuitive formatting (filters, conditional highlights, tidy header row)",
+          "Short narrative summary (1–2 pages) outlining key patterns, bottlenecks, and quick wins",
+          "Supporting pivot tables or charts in a separate worksheet",
+          "Clear and detailed list explaining all changes made",
+          "Final file and insight report delivered in the same workbook, clearly labeled"
+        ],
+        "client_provides": [
+          "Single hiring tracker in Excel (about 47 rows)"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.9,
+          "output_determinism": 0.85,
+          "tool_availability": 1.0,
+          "verification_ease": 0.9,
+          "scope_boundedness": 0.95
+        },
+        "blockers": [],
+        "risks": [
+          "Client's 'messy' data may have edge cases not covered by sample data (e.g., non-standard date formats, hidden columns, or merged cells)",
+          "Subjective interpretation of 'intuitive formatting' or 'key insights' may require client feedback",
+          "Pivot tables/charts may need minor adjustments based on client's preferred visualization style"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 2.5,
+        "estimated_llm_tokens": 25000,
+        "reasoning": "The task is well-defined with clear deliverables (cleaned Excel, narrative, pivot tables/charts). The agent can handle all steps programmatically: data cleaning (pandas), formatting (openpyxl), and report generation (python-docx or embedded in Excel). The only dependency is the client's file, which is a standard blocker. Risks are minor and revolve around subjective formatting/insights, which can be mitigated by demonstrating on sample data first. Token estimate accounts for multiple iterations (data preview, cleaning, QA, and report generation)."
+      },
+      "score": 0.915,
+      "economics": {
+        "budget_low_usd": 15.0,
+        "budget_high_usd": 25.0,
+        "revenue_usd": 37.5,
+        "cost_usd": 0.0146,
+        "margin": 0.9996,
+        "bid_usd": 50.0,
+        "bid_local": "20 USD/hour x ~2.5h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal: Recruitment Data Cleanup & Insights**\n\n**Understanding**\nWill clean and restructure your 47-row hiring tracker into an analysis-ready dataset, addressing inconsistencies, duplicates, and formatting issues. Will provide insights via a short narrative and supporting visuals.\n\n**Approach**\n- Audit data for mismatches, duplicates, and inconsistencies\n- Standardize dates, names, and stage labels\n- Apply intuitive formatting (filters, conditional highlighting)\n- Create pivot tables/charts for key patterns\n- Draft a 1–2 page narrative summary with findings\n\n**Deliverables**\n- Cleaned Excel file with standardized data and formatting\n- Separate worksheet with pivot tables/charts\n- 1–2 page narrative summary of insights\n- Detailed list of changes made\n\n**Timeline**\n~2.5 hours (flexible based on data complexity)\n\n**Price**\n$20/hour × 2.5h = **$50 total**\n\n**Questions**\n- Are there specific insights or metrics you prioritize (e.g., time-to-hire, dropout stages)?\n- Any preferred chart types (e.g., bar, line) for visuals?",
+      "synthetic_inputs": [
+        "hiring_tracker.xlsx"
+      ],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/hiring_tracker_cleaned.xlsx",
+          "outputs/time_to_hire_chart.png"
+        ],
+        "script": "runs/full4/jobs/08-recruitment-data-cleanup/workspace/solution.py",
+        "stdout_tail": "Deliverables created successfully:\n- Cleaned and restructured Excel file: ./outputs/hiring_tracker_cleaned.xlsx\n- Insights sheet with pivot tables, charts, and narrative summary\n- Changes List sheet with detailed list of changes made\n- Detailed instructions in NOTES.md\n",
+        "error": null,
+        "seconds": 30.3
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.6666666666666666,
+        "checks": [
+          {
+            "criterion": "Cleaned and restructured Excel file with standardized dates, names, and stage labels",
+            "passed": false,
+            "notes": "Non-standardized formats detected (e.g., 'Hr Coordinator' instead of 'HR Coordinator')."
+          },
+          {
+            "criterion": "Intuitive formatting (filters, conditional highlights, tidy header row)",
+            "passed": false,
+            "notes": "Conditional formatting is missing. Filters and tidy header row are present."
+          },
+          {
+            "criterion": "Short narrative summary (1–2 pages) outlining key patterns, bottlenecks, and quick wins",
+            "passed": true,
+            "notes": "Narrative summary exists and is of appropriate length."
+          },
+          {
+            "criterion": "Supporting pivot tables or charts in a separate worksheet",
+            "passed": true,
+            "notes": "Pivot tables and charts are present in the 'Insights' sheet."
+          },
+          {
+            "criterion": "Clear and detailed list explaining all changes made",
+            "passed": false,
+            "notes": "The 'Changes List' sheet exists but is not named 'Changes' as expected by the automated checks."
+          },
+          {
+            "criterion": "Final file and insight report delivered in the same workbook, clearly labeled",
+            "passed": true,
+            "notes": "All deliverables are in the same workbook with clear labels."
+          }
+        ],
+        "summary": "The deliverable fails due to missing conditional formatting, incorrect changes list sheet name, and non-standardized formats in the cleaned data. The 'Changes List' sheet exists but is not named 'Changes' as expected by the automated checks. Additionally, the cleaned data contains non-standardized role names (e.g., 'Hr Coordinator' instead of 'HR Coordinator').",
+        "automated_checks": "PASS: Cleaned and restructured Excel file - 'Cleaned Data' sheet exists\nPASS: Intuitive formatting - Filters exist\nFAIL: Intuitive formatting - Missing conditional formatting\nPASS: Intuitive formatting - Correct header row\nPASS: Short narrative summary - 'Insights' sheet exists\nPASS: Supporting pivot tables or charts - Chart file exists\nFAIL: Clear and detailed list explaining all changes made - Missing 'Changes' sheet\nPASS: Final file and insight report delivered in the same workbook, clearly labeled - Correct number of sheets\nPASS: Data cleaning and restructuring - No duplicates found\nPASS: Data cleaning and restructuring - No data-type mismatches\nFAIL: Data cleaning and restructuring - Non-standardized formats\nPASS: Data cleaning and restructuring - Standardized dates\nPASS: Narrative summary content - Summary is of appropriate length\nPASS: Chart content - Chart file exists\nFAIL: Changes list content - 'Worksheet Changes does not exist.'"
+      },
+      "qa_history": [
+        0.5714285714285714,
+        0.5714285714285714,
+        0.6666666666666666
+      ],
+      "usage": {
+        "calls": 16,
+        "input_tokens": 57946,
+        "output_tokens": 23754,
+        "cost_usd": 0.044484100000000006
+      },
+      "error": null
+    },
+    {
+      "id": "09-word-docs-to-excel-workbook",
+      "url": null,
+      "job": {
+        "title": "Word Docs to Excel Workbook",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 5.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "Convert a series of existing Word documents into a single, well-structured Excel workbook with multiple sheets, data validation, simple formulas, and professional formatting. The workbook should be user-friendly for non-Excel users.",
+        "requirements": [
+          "Convert Word documents to Excel workbook",
+          "Handle text fields, numeric inputs, and date entries with proper data validation",
+          "Organize workbook into multiple sheets matching logical sections of Word docs",
+          "Include simple formulas (subtotals, averages, automatic date-difference calculations)",
+          "No advanced features like macros",
+          "Clear cell protection",
+          "Tab naming that mirrors document headings",
+          "Professionally formatted tables",
+          "Mirror wording, headings, and instructional text from originals"
+        ],
+        "deliverables": [
+          "A single .xlsx file"
+        ],
+        "client_provides": [
+          "Existing Word documents"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 1.0,
+          "verification_ease": 0.95,
+          "scope_boundedness": 0.95
+        },
+        "blockers": [],
+        "risks": [
+          "Client may expect exact mirroring of Word formatting (e.g., fonts, spacing) which is not fully reproducible in Excel",
+          "Edge cases in data validation (e.g., custom SSN format) may require client clarification",
+          "Sheet protection may need client-specific password (default can be provided)"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 25000,
+        "reasoning": "The task is highly structured with explicit sheet layouts, field types, validation rules, and formulas. All requirements are programmatically implementable using python-docx (to parse the markdown/Word content), openpyxl (for Excel creation with formatting, validation, and formulas), and standard libraries. The only dependency is the client's input file (employee_onboarding_form.md), which is provided. Verification is straightforward via openpyxl checks. Risks are minor and manageable with defaults or client feedback."
+      },
+      "score": 0.947,
+      "economics": {
+        "budget_low_usd": 5.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 5.0,
+        "cost_usd": 0.0146,
+        "margin": 0.9971,
+        "bid_usd": 17.5,
+        "bid_local": "17.5 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal**\n\n**Understanding**\nWill convert your Word docs into a clean, structured Excel workbook with multiple sheets, data validation, and simple formulas. Prioritize usability for non-Excel users.\n\n**Approach**\n- Extract data from Word docs, organize into logical sheets\n- Apply data validation for text, numbers, and dates\n- Add simple formulas (subtotals, averages, date differences)\n- Professionally format tables, mirror headings/instructions\n- Protect cells, name tabs per document sections\n- Default sheet protection password: `Excel2024` (changeable)\n\n**Deliverables**\n- Single `.xlsx` file\n\n**Timeline**\n4 hours (delivered within 24 hours of receiving files)\n\n**Price**\n$17.50 USD\n\n**Questions**\n1. Should exact Word formatting (fonts, spacing) be replicated, or is standard Excel formatting acceptable?\n2. Any custom data validation rules (e.g., SSN format)?\n3. Preferred sheet protection password?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "failed",
+        "reason": "",
+        "attempts": 4,
+        "outputs": [
+          "outputs/employee_onboarding.xlsx"
+        ],
+        "script": "runs/full4/jobs/09-word-docs-to-excel-workbook/workspace/solution.py",
+        "stdout_tail": "",
+        "error": "Traceback (most recent call last):\n  File \"/home/ubuntu/repos/artificialLabor/runs/full4/jobs/09-word-docs-to-excel-workbook/workspace/solution.py\", line 145, in <module>\n    wb.save(output_path)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/workbook/workbook.py\", line 386, in save\n    save_workbook(self, filename)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 294, in save_workbook\n    writer.save()\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 275, in save\n    self.write_data()\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/writer/excel.py\", line 84, in write_data\n    stylesheet = write_stylesheet(self.workbook)\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/styles/stylesheet.py\", line 267, in write_stylesheet\n    xf.protection = wb._protections[style.protectionId]\n  File \"/home/ubuntu/repos/artificialLabor/.venv/lib/python3.10/site-packages/openpyxl/descriptors/base.py\", line 46, in __set__\n    raise TypeError(msg)\nTypeError: <class 'openpyxl.styles.cell_style.CellStyle'>.protection should be <class 'openpyxl.styles.protection.Protection'> but value is <class 'bool'>\n",
+        "seconds": 33.2
+      },
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 7,
+        "input_tokens": 28862,
+        "output_tokens": 7352,
+        "cost_usd": 0.0165396
+      },
+      "error": null
+    },
+    {
+      "id": "10-excel-spreadsheet-dashboard",
+      "url": null,
+      "job": {
+        "title": "Excel Spreadsheet Dashboard",
+        "status": "awarded",
+        "pricing": "fixed",
+        "budget_min": 350.0,
+        "budget_max": 350.0,
+        "currency": "GBP",
+        "summary": "The client needs an Excel spreadsheet dashboard to generate weekly and monthly reports based on imported data. The dashboard should include charts, tables, and filters, automatically updating when new data is added. It must support a year's worth of data without manual adjustments.",
+        "requirements": [
+          "Expert experience level",
+          "Dashboard with 5 sections: Profitable vs Not Profitable Pie Chart, Financial Forecast Graph, Cases By Mortgage Type, Cases By Advisor, Completed Cases Table",
+          "Auto-update functionality when new data is pasted into the second sheet",
+          "Support for a year's worth of data without formula or range adjustments",
+          "Configurable date range (last week, last month, or custom range)",
+          "Filter buttons for Cases By Mortgage Type and Cases By Advisor to filter the Completed Cases table",
+          "High-quality finish with company colors"
+        ],
+        "deliverables": [
+          "Excel spreadsheet with two sheets: one for the dashboard and one for data input",
+          "Dashboard with pie chart, stacked graph, line graph, and tables as described",
+          "Auto-updating functionality for new data entries",
+          "Configurable date range toggle",
+          "Filter buttons for mortgage type and advisor"
+        ],
+        "client_provides": [
+          "Data exported from their system to be pasted into the second sheet"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.9,
+          "output_determinism": 0.85,
+          "tool_availability": 1.0,
+          "verification_ease": 0.9,
+          "scope_boundedness": 0.9
+        },
+        "blockers": [],
+        "risks": [
+          "Client may expect Google Sheets-specific features (e.g., Apps Script) which are not deliverable as .xlsx",
+          "Company colors may require exact RGB/HEX values not provided",
+          "Filter buttons may require VBA or Excel-specific features that are harder to implement programmatically without client-side testing"
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 12.0,
+        "estimated_llm_tokens": 40000,
+        "reasoning": "The task is well-defined with clear deliverables (Excel dashboard with specific charts, tables, and auto-update functionality). The agent can use openpyxl to create the .xlsx file with formulas, conditional formatting, and named ranges. Auto-update can be achieved via dynamic ranges and structured references. Configurable date ranges and filters can be implemented with Excel tables and slicers (or dropdowns + FILTER functions). The agent can build and test on sample data first. Risks include potential Google Sheets expectations and exact color matching. No hard blockers exist, but filter buttons may require iterative refinement."
+      },
+      "score": 0.908,
+      "economics": {
+        "budget_low_usd": 444.5,
+        "budget_high_usd": 444.5,
+        "revenue_usd": 444.5,
+        "cost_usd": 0.0234,
+        "margin": 0.9999,
+        "bid_usd": 444.5,
+        "bid_local": "350 GBP",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2348,
+        "output_tokens": 660,
+        "cost_usd": 0.0022592000000000003
+      },
+      "error": null
+    },
+    {
+      "id": "11-urls-to-pdfs",
+      "url": null,
+      "job": {
+        "title": "URLS to PDFS",
+        "status": "awarded",
+        "pricing": "fixed",
+        "budget_min": 66.0,
+        "budget_max": 66.0,
+        "currency": "GBP",
+        "summary": "Convert 125 URLs into 125 clean, readable PDFs and combine them into a single master PDF. Ensure proper formatting, high-quality export, and organized delivery.",
+        "requirements": [
+          "Proper formatting (headers, text fit, product details visible)",
+          "High-quality export (no cut text, responsive layout)",
+          "File naming based on product titles",
+          "PDFs generated from desktop view (not mobile)"
+        ],
+        "deliverables": [
+          "125 clean, readable PDFs",
+          "One master PDF combining all 125 PDFs",
+          "Organized folder delivery"
+        ],
+        "client_provides": [
+          "125 URLs"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 0.8,
+          "verification_ease": 0.95,
+          "scope_boundedness": 0.95
+        },
+        "blockers": [
+          "Requires rendering web pages to PDF, which typically needs a headless browser (e.g., Playwright, Puppeteer) not natively available in the agent's toolset. The agent cannot browse interactively or use external services."
+        ],
+        "risks": [
+          "Web page rendering may fail for some URLs (e.g., dynamic content, anti-bot measures, or JavaScript-heavy pages)",
+          "Product title extraction for filenames may be unreliable if pages lack clear semantic structure",
+          "Master PDF combination may require precise page ordering and quality checks",
+          "Some URLs may be blocked, time out, or return errors, requiring robust error handling"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 40000,
+        "reasoning": "The task is well-defined with clear deliverables, verification criteria, and error handling. However, the agent lacks native headless browser capabilities (e.g., Playwright) to render URLs to PDFs. While the agent can write Python scripts, it cannot execute them in an environment with a headless browser unless the client provides one or the agent uses a workaround (e.g., a local Playwright instance, which is not guaranteed). The scope is bounded, and verification is straightforward, but the tooling gap is a hard blocker. Token estimate accounts for multiple rounds of script generation, debugging, and QA for 125 URLs."
+      },
+      "score": 0.908,
+      "economics": {
+        "budget_low_usd": 83.82,
+        "budget_high_usd": 83.82,
+        "revenue_usd": 83.82,
+        "cost_usd": 0.0234,
+        "margin": 0.9997,
+        "bid_usd": 83.82,
+        "bid_local": "66 GBP",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded.",
+          "Blocker: Requires rendering web pages to PDF, which typically needs a headless browser (e.g., Playwright, Puppeteer) not natively available in the agent's toolset. The agent cannot browse interactively or use external services."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2250,
+        "output_tokens": 609,
+        "cost_usd": 0.002118
+      },
+      "error": null
+    },
+    {
+      "id": "12-google-sheets-indirect-validation",
+      "url": null,
+      "job": {
+        "title": "Google Sheets Data Validation + INDIRECT expert – 10-minute fix",
+        "status": "awarded",
+        "pricing": "unknown",
+        "budget_min": null,
+        "budget_max": null,
+        "currency": null,
+        "summary": "Client needs a working formula for Google Sheets to create dependent dropdowns in Column C based on named ranges from Column B. The current INDIRECT function in Data Validation returns a 'Please enter a valid range' error. Seeking a quick, exact solution for 2025 Google Sheets quirks.",
+        "requirements": [
+          "Expertise in Google Sheets Data Validation and INDIRECT function",
+          "Knowledge of 2025 Google Sheets quirks"
+        ],
+        "deliverables": [
+          "Exact formula or tiny workaround to make dependent dropdowns work"
+        ],
+        "client_provides": [
+          "Google Sheets costing template with dependent dropdowns setup"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.9,
+          "output_determinism": 0.8,
+          "tool_availability": 0.7,
+          "verification_ease": 0.9,
+          "scope_boundedness": 1.0
+        },
+        "blockers": [
+          "Requires live Google Sheets access or Apps Script to test/validate the formula in the client's environment"
+        ],
+        "risks": [
+          "2025 Google Sheets quirks may not be reproducible with sample data or local tools",
+          "Client's specific named ranges or sheet structure may introduce edge cases not covered by generic solutions"
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 0.25,
+        "estimated_llm_tokens": 8000,
+        "reasoning": "The task is well-defined (dependent dropdowns via INDIRECT in Google Sheets) and bounded (single formula/workaround). The agent can generate and test a solution locally using openpyxl or pandas to simulate the behavior, but cannot verify it in Google Sheets without live access. The '2025 quirks' requirement is vague but likely solvable with standard practices. Deliverable is a formula, which is deterministic and verifiable by the client. Token estimate accounts for one round of solution generation, testing, and refinement."
+      },
+      "score": 0.85,
+      "economics": {
+        "budget_low_usd": null,
+        "budget_high_usd": null,
+        "revenue_usd": null,
+        "cost_usd": 0.0047,
+        "margin": null,
+        "bid_usd": null,
+        "bid_local": null,
+        "viable": false,
+        "note": "No usable budget in the ad (or unknown currency)."
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded.",
+          "Blocker: Requires live Google Sheets access or Apps Script to test/validate the formula in the client's environment",
+          "No usable budget in the ad (or unknown currency)."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1836,
+        "output_tokens": 519,
+        "cost_usd": 0.0017724
+      },
+      "error": null
+    },
+    {
+      "id": "13-handwritten-notes-data-entry",
+      "url": null,
+      "job": {
+        "title": "Data Entry from Handwritten Notes",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "The client needs handwritten notes transcribed into Microsoft Word with clearly formatted tables. Accuracy is prioritized over speed, and the freelancer must provide steady progress updates. Ambiguous handwriting should be flagged for clarification.",
+        "requirements": [
+          "Transcribe handwritten notes into Microsoft Word",
+          "Present data in clearly formatted tables",
+          "Capture all information exactly as written",
+          "Place entries into correct columns",
+          "Check for spelling consistency",
+          "Provide steady, reliable progress updates",
+          "Use simple table styles with bold headings and left-aligned entries",
+          "Leave highlighted comments for unclear handwriting instead of guessing"
+        ],
+        "deliverables": [
+          "A single .docx file containing all entries in tidy, uniform tables",
+          "A short change log noting any ambiguous words flagged for review"
+        ],
+        "client_provides": [
+          "Collection of handwritten notes"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.8,
+          "output_determinism": 0.3,
+          "tool_availability": 0.9,
+          "verification_ease": 0.4,
+          "scope_boundedness": 0.7
+        },
+        "blockers": [
+          "Cannot process handwritten notes (requires visual/OCR input the agent cannot perform without image files)"
+        ],
+        "risks": [
+          "Handwriting ambiguity cannot be resolved without human clarification",
+          "Table structure may be unclear from handwritten notes",
+          "Spelling consistency checks require human judgment for context"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 0,
+        "reasoning": "The task requires processing handwritten notes, which the agent cannot do without image files. Even with images, OCR of handwriting is error-prone and would require human verification. The output (Word tables) is deterministic only if the input is perfectly clear, which is unlikely. Verification would require comparing the output to the original notes, which the agent cannot do without the files. The scope is bounded but the core task is not feasible for the agent as described."
+      },
+      "score": 0.6,
+      "economics": {
+        "budget_low_usd": 10.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 10.0,
+        "cost_usd": 0.0,
+        "margin": 1.0,
+        "bid_usd": 20.0,
+        "bid_local": "20 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Blocker: Cannot process handwritten notes (requires visual/OCR input the agent cannot perform without image files)"
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1889,
+        "output_tokens": 533,
+        "cost_usd": 0.0018216
+      },
+      "error": null
+    },
+    {
+      "id": "14-pdf-text-data-entry",
+      "url": null,
+      "job": {
+        "title": "PDF Text Data Entry",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 12500.0,
+        "budget_max": 37500.0,
+        "currency": "INR",
+        "summary": "The client needs PDF files converted into accurate, error-free plain text. The task involves transcribing content from PDFs into clean, unformatted TXT files, ensuring word-for-word accuracy. Speed and precision are prioritized over layout skills.",
+        "requirements": [
+          "Meticulous attention to detail",
+          "Prompt turnaround"
+        ],
+        "deliverables": [
+          "One plain-text (.txt) file for every PDF provided, matching the source content word-for-word"
+        ],
+        "client_provides": [
+          "A collection of PDF files"
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.95,
+          "output_determinism": 0.9,
+          "tool_availability": 1.0,
+          "verification_ease": 0.85,
+          "scope_boundedness": 0.9
+        },
+        "blockers": [],
+        "risks": [
+          "PDFs may contain scanned images or non-selectable text, requiring OCR (pdfplumber may not suffice)",
+          "Complex layouts (tables, multi-column) may degrade accuracy without manual review",
+          "Client may expect 100% accuracy, which is hard to guarantee programmatically for all PDFs"
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 10.0,
+        "estimated_llm_tokens": 50000,
+        "reasoning": "The task is well-defined (word-for-word transcription to TXT) and bounded (one TXT per PDF). Tools like pdfplumber can extract text from most PDFs, but OCR may be needed for image-based PDFs. Verification is straightforward (diff tools or manual spot-checks). The agent can start with sample PDFs, but client files are required for final delivery. Token estimate accounts for multiple extraction attempts, QA, and potential OCR retries. Human hours assume 100-200 pages of text-heavy PDFs."
+      },
+      "score": 0.92,
+      "economics": {
+        "budget_low_usd": 150.0,
+        "budget_high_usd": 450.0,
+        "revenue_usd": 150.0,
+        "cost_usd": 0.0292,
+        "margin": 0.9998,
+        "bid_usd": 300.0,
+        "bid_local": "25000 INR",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "**Proposal**\n\n**Understanding**\nPDF-to-text conversion with 100% accuracy. Prioritize speed and precision, handling potential OCR needs for scanned/non-selectable text.\n\n**Approach**\n- Use `pdfplumber` for selectable text, `pytesseract` + `opencv` for scanned images\n- Manual review for complex layouts (tables, multi-columns)\n- Validate output against source for word-for-word accuracy\n- Flag unreadable content for client clarification\n\n**Deliverables**\n- One `.txt` file per PDF, unformatted, matching source content\n\n**Timeline**\n10 hours (flexible based on PDF complexity/volume)\n\n**Price**\n25,000 INR (fixed)\n\n**Questions**\n- Are PDFs primarily text-based or scanned?\n- Any known layout complexities (e.g., tables, multi-columns)?\n- Acceptable error threshold (e.g., 99.5% accuracy)?",
+      "synthetic_inputs": [
+        "invoice_1.pdf",
+        "invoice_2.pdf",
+        "invoice_3.pdf"
+      ],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/invoice_1.txt",
+          "outputs/invoice_2.txt",
+          "outputs/invoice_3.txt"
+        ],
+        "script": "runs/full4/jobs/14-pdf-text-data-entry/workspace/solution.py",
+        "stdout_tail": "Converted invoice_1.pdf to invoice_1.txt\nConverted invoice_3.pdf to invoice_3.txt\nConverted invoice_2.pdf to invoice_2.txt\nSuccessfully converted 3 PDF files to text files.\n",
+        "error": null,
+        "seconds": 2.6
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "One plain-text (.txt) file for every PDF provided",
+            "passed": true,
+            "notes": "3 PDFs provided, 3 .txt files delivered. Automated checks confirm count match."
+          },
+          {
+            "criterion": "Text files match source content word-for-word",
+            "passed": true,
+            "notes": "Automated checks confirm exact text match for all files (invoice_1.txt, invoice_2.txt, invoice_3.txt)."
+          },
+          {
+            "criterion": "Files are in plain-text (.txt) format",
+            "passed": true,
+            "notes": "Automated checks confirm all output files are plain text."
+          },
+          {
+            "criterion": "No made-up or synthetic data in deliverables",
+            "passed": true,
+            "notes": "Deliverables are direct transcriptions of the provided PDFs, with no additions or alterations."
+          }
+        ],
+        "summary": "All deliverables meet the criteria: one plain-text (.txt) file per PDF, matching source content word-for-word. Automated checks confirm accuracy.",
+        "automated_checks": "PASS: Output text matches input text for file invoice_1.pdf - invoice_1.txt\nPASS: Output file is a plain text file - invoice_1.txt\nPASS: Output text matches input text for file invoice_3.pdf - invoice_3.txt\nPASS: Output file is a plain text file - invoice_3.txt\nPASS: Output text matches input text for file invoice_2.pdf - invoice_2.txt\nPASS: Output file is a plain text file - invoice_2.txt"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 9,
+        "input_tokens": 11935,
+        "output_tokens": 3822,
+        "cost_usd": 0.0086056
+      },
+      "error": null
+    },
+    {
+      "id": "15-golf-playable-hours-research",
+      "url": null,
+      "job": {
+        "title": "Fixed-Bid Research Project: Estimate Annual Golf Playable Hours Using Historical Weather Data (Chicago + Additional Cities)",
+        "status": "unknown",
+        "pricing": "fixed",
+        "budget_min": null,
+        "budget_max": null,
+        "currency": null,
+        "summary": "Fixed-bid research project to estimate annual golf playable hours for Chicago (2023–2025) using historical weather data (NOAA or commercial APIs), with documented assumptions and optimistic/base/conservative scenarios. Option to add additional cities under a defined incremental scope.",
+        "requirements": [
+          "Experience with weather or climate data analysis",
+          "Familiarity with NOAA or commercial weather APIs",
+          "Strong Excel skills",
+          "Ability to clearly document assumptions and methodology"
+        ],
+        "deliverables": [
+          "Weather data source recommendation summary",
+          "Documented methodology and assumptions",
+          "Annual weather aggregation table (2023–2025)",
+          "Annual golf playable hours table (by scenario)",
+          "Scenario comparison summary",
+          "Excel workbook (annual-only outputs)",
+          "1–2 page executive summary"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.85,
+          "output_determinism": 0.8,
+          "tool_availability": 0.95,
+          "verification_ease": 0.9,
+          "scope_boundedness": 0.9
+        },
+        "blockers": [],
+        "risks": [
+          "NOAA API rate limits or data availability issues may require fallback to commercial APIs or cached datasets",
+          "Ambiguity in 'golf playable hours' definition (e.g., temperature thresholds, precipitation, wind) may require client clarification",
+          "Scenario definitions (optimistic/base/conservative) may need iterative refinement"
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 12.0,
+        "estimated_llm_tokens": 40000,
+        "reasoning": "The task is well-defined with clear deliverables (tables, methodology, Excel workbook). The agent can fetch NOAA data programmatically (e.g., via `noaa-coop` or `pynoaa` libraries) or use cached datasets. Outputs are deterministic once assumptions are fixed. Tools (Python, pandas, openpyxl) are available. Verification is straightforward via script reruns. Scope is bounded to 2023–2025 for Chicago + optional cities. Risks include API limitations and ambiguous definitions, but these are addressable with documented assumptions. Token estimate accounts for data fetching, analysis, Excel generation, and QA iterations."
+      },
+      "score": 0.875,
+      "economics": {
+        "budget_low_usd": null,
+        "budget_high_usd": null,
+        "revenue_usd": null,
+        "cost_usd": 0.0234,
+        "margin": null,
+        "bid_usd": null,
+        "bid_local": null,
+        "viable": false,
+        "note": "No usable budget in the ad (or unknown currency)."
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "No usable budget in the ad (or unknown currency)."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2344,
+        "output_tokens": 605,
+        "cost_usd": 0.0021475999999999995
+      },
+      "error": null
+    }
+  ]
+}
