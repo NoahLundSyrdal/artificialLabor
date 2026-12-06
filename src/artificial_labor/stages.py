@@ -174,6 +174,7 @@ def _write_and_run(
     """Ask for a script, run it in `script_path.parent`, feed errors back; retry until ok."""
     cwd = script_path.parent
     result = None
+    last_error = None
     for attempt in range(1, max_attempts + 1):
         reply = llm.complete(messages, code=True, temperature=0.2, max_tokens=12000)
         script_path.write_text(extract_code(reply), encoding="utf-8")
@@ -189,6 +190,13 @@ def _write_and_run(
             if not result.ok
             else f"The script exited cleanly but wrote no files to ./{out_dir.name}/."
         )
+        error = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else None
+        if error and error == last_error:
+            problem += (
+                "\nThis is the same error as last time, so the previous fix did not work. Delete "
+                "or rewrite the code that raises it in a different, simpler way."
+            )
+        last_error = error
         if "ModuleNotFoundError" in result.stderr:
             problem += (
                 "\nThat module is not installed and cannot be installed. Use only: "

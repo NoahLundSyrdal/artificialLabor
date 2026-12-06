@@ -64,6 +64,17 @@ def test_execution_retries_after_failure(make_llm, ad_dir, tmp_path):
     assert "oops" in code_requests[1][-1]["content"]
 
 
+def test_repeated_error_gets_a_stronger_hint(make_llm, ad_dir, tmp_path):
+    bad = "```python\nraise TypeError('bad kwarg')\n```"
+    llm = make_llm(responder([bad, bad, GOOD_SCRIPT]))
+    (r,) = pipeline.run(llm, pipeline.discover(ad_dir.parent), tmp_path / "run")
+    assert r.execution.status == "succeeded" and r.execution.attempts == 3
+    code_requests = [m for model, m in llm.backend.requests if model == "codestral-latest"]
+    assert "library API" in code_requests[1][-1]["content"]
+    assert "same error" not in code_requests[1][-1]["content"]
+    assert "same error" in code_requests[2][-1]["content"]
+
+
 SAMPLE_SCRIPT = """```python
 import os
 os.makedirs("inputs", exist_ok=True)
