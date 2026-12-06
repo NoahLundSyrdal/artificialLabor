@@ -85,3 +85,27 @@ def test_backend_drops_parameters_the_model_rejects():
     # Learned per model: the next call goes straight through.
     backend.chat([{"role": "user", "content": "y"}], **kw)
     assert len(calls) == 4
+
+
+def test_backend_retries_when_another_worker_learned_the_rejection_first():
+    calls = []
+
+    class Completions:
+        def create(self, **kw):
+            calls.append(kw)
+            if "max_tokens" in kw:
+                backend._unsupported["m"].add("max_tokens")  # a parallel call got there first
+                raise _Rejected("max_tokens")
+            usage = type("U", (), {"prompt_tokens": 1, "completion_tokens": 2})()
+            msg = type("M", (), {"content": "ok"})()
+            return type("R", (), {"usage": usage, "model": kw["model"],
+                                  "choices": [type("C", (), {"message": msg})()]})()  # fmt: skip
+
+    backend = OpenAICompatibleBackend.__new__(OpenAICompatibleBackend)
+    chat = type("Chat", (), {"completions": Completions()})()
+    backend._client = type("Client", (), {"chat": chat})()
+    backend._bad_request = _Rejected
+    backend._unsupported = {}
+    kw = dict(model="m", json_mode=False, temperature=0.2, max_tokens=100)
+    assert backend.chat([{"role": "user", "content": "x"}], **kw).text == "ok"
+    assert len(calls) == 2
