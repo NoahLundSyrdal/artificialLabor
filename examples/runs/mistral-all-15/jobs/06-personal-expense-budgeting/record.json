@@ -1,0 +1,89 @@
+{
+  "id": "06-personal-expense-budgeting",
+  "url": null,
+  "job": {
+    "title": "Personal Expense Categorization & Budgeting",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 100.0,
+    "budget_max": 400.0,
+    "currency": "INR",
+    "summary": "The client needs daily categorization of expenses from a Google Sheet feed into predefined categories, along with a budgeting view including weekly/monthly summaries, budget-vs-actual tracking, and a dashboard to highlight overspending. All work must be done within the spreadsheet.",
+    "requirements": [
+      "Daily categorization of new expense entries",
+      "Maintain a tidy and searchable spreadsheet",
+      "Build weekly and monthly summaries",
+      "Create a running budget-vs-actual for each category",
+      "Develop a dashboard to highlight overspending",
+      "Provide a short Loom video or written note explaining added formulas",
+      "Start this week and commit to daily updates"
+    ],
+    "deliverables": [
+      "Categorized expense entries in Google Sheet",
+      "Weekly and monthly summaries",
+      "Budget-vs-actual tracking per category",
+      "Dashboard highlighting overspending",
+      "Documentation (Loom video or written note)"
+    ],
+    "client_provides": [
+      "Google Sheet with exported digital-receipt app data"
+    ],
+    "recurring": true
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.85,
+      "output_determinism": 0.75,
+      "tool_availability": 0.9,
+      "verification_ease": 0.8,
+      "scope_boundedness": 0.7
+    },
+    "blockers": [
+      "Requires live Google Sheets access or Apps Script for in-sheet automation (agent cannot log in or interactively edit Google Sheets)",
+      "Requires daily human presence for updates (agent cannot commit to daily manual work or attend calls)",
+      "Loom video creation requires screen recording/visual output (agent cannot produce videos)"
+    ],
+    "risks": [
+      "Client may expect real-time or interactive spreadsheet updates (agent can only deliver .xlsx files for import)",
+      "Categorization rules may be ambiguous or require human judgment (agent can implement deterministic rules but may miss edge cases)",
+      "Recurring nature implies ongoing work (agent cannot guarantee daily availability or long-term maintenance)",
+      "Dashboard design may require iterative feedback (agent cannot refine based on live client input)"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 12.0,
+    "estimated_llm_tokens": 40000,
+    "reasoning": "The task is well-defined but has critical blockers: the agent cannot work directly in Google Sheets, cannot produce Loom videos, and cannot commit to daily manual updates. The agent can, however, build a fully functional .xlsx template with formulas, validation, and a dashboard using sample data, which the client can import. Categorization rules can be implemented programmatically if deterministic, but ambiguity in rules or edge cases may require human input. The recurring nature and need for daily updates are misaligned with the agent's capabilities. Token estimate accounts for multiple iterations (scripting, testing, QA, and documentation)."
+  },
+  "score": 0.803,
+  "economics": {
+    "budget_low_usd": 1.2,
+    "budget_high_usd": 4.8,
+    "revenue_usd": 14.4,
+    "cost_usd": 0.0234,
+    "margin": 0.9984,
+    "bid_usd": 36.0,
+    "bid_local": "250 INR/hour x ~12h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Blocker: Requires live Google Sheets access or Apps Script for in-sheet automation (agent cannot log in or interactively edit Google Sheets)",
+      "Blocker: Requires daily human presence for updates (agent cannot commit to daily manual work or attend calls)",
+      "Blocker: Loom video creation requires screen recording/visual output (agent cannot produce videos)"
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1937,
+    "output_tokens": 704,
+    "cost_usd": 0.0021828
+  },
+  "error": null
+}

@@ -1,0 +1,75 @@
+{
+  "id": "04-excel-vba-automation",
+  "url": null,
+  "job": {
+    "title": "Excel VBA Automation Support",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 10.0,
+    "budget_max": 30.0,
+    "currency": "AUD",
+    "summary": "The client wants to automate a weekly spreadsheet workflow that currently involves manually copying, cleaning, and summarising data. A single VBA-driven Excel workbook should handle data import, transformation, and final reporting.",
+    "requirements": [
+      "Use Excel VBA to automate data import, transformation, and final reporting.",
+      "Keep the workflow in a single, well-structured workbook.",
+      "The client describes the task as taking 2–3 hours at most."
+    ],
+    "deliverables": [
+      "One VBA-driven Excel workbook that automates the full workflow."
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.4,
+      "output_determinism": 0.45,
+      "tool_availability": 0.35,
+      "verification_ease": 0.3,
+      "scope_boundedness": 0.45
+    },
+    "blockers": [
+      "The available environment cannot run Excel VBA. Python can generate workbook sheets and draft VBA source, but openpyxl cannot compile that source into a new VBA project or test the macros in desktop Excel. Delivering a verified, ready-to-run workbook requires an Excel-capable build and test step outside the agent's current toolset."
+    ],
+    "risks": [
+      "The input formats, cleaning rules, and expected report are unspecified. Even a working prototype could automate the wrong workflow.",
+      "Excel platform, version, and macro security settings may affect compatibility and deployment.",
+      "The AUD 10–30 budget and the client's 2–3 hour estimate leave little room for requirements discovery, compatibility fixes, or revisions."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 30000,
+    "reasoning": "Not reliably deliverable end-to-end with the current tools. The agent can start on realistic sample data, draft the VBA, and check the expected transformations independently in Python. Representative inputs, cleaning rules, and an example report are needed to match the real workflow, but their absence does not prevent a prototype. The token estimate covers prototyping, script revisions, and Python-side QA; it does not substitute for running the final workbook in Excel."
+  },
+  "score": 0.39,
+  "economics": {
+    "budget_low_usd": 6.5,
+    "budget_high_usd": 19.5,
+    "revenue_usd": 6.5,
+    "cost_usd": 0.624,
+    "margin": 0.904,
+    "bid_usd": 13.0,
+    "bid_local": "20 AUD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Feasibility 0.39 is below threshold 0.60.",
+      "Blocker: The available environment cannot run Excel VBA. Python can generate workbook sheets and draft VBA source, but openpyxl cannot compile that source into a new VBA project or test the macros in desktop Excel. Delivering a verified, ready-to-run workbook requires an Excel-capable build and test step outside the agent's current toolset."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1606,
+    "output_tokens": 542,
+    "cost_usd": 0.008632
+  },
+  "error": null
+}

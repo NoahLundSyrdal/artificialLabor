@@ -1,0 +1,14 @@
+Invoice
+Date: 2026-01-07
+Invoice Number: INV-9928
+Customer: Customer 54
+Address: 325 Main St, Anytown, USA
+DescriptionnnQuantitynUnit PricenAmount
+Item 19nn5nn$82.85nn$414.25
+Item 1nn3nn$72.83nn$218.49
+Item 11nn5nn$23.99nn$119.94999999999999
+Item 11nn2nn$18.35nn$36.7
+Item 4nn6nn$86.27nn$517.62
+Item 20nn5nn$82.64nn$413.2
+Total Amount: $1720.2100000000003
+Thank you for your business!

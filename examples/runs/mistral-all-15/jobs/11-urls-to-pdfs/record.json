@@ -1,0 +1,81 @@
+{
+  "id": "11-urls-to-pdfs",
+  "url": null,
+  "job": {
+    "title": "URLS to PDFS",
+    "status": "awarded",
+    "pricing": "fixed",
+    "budget_min": 66.0,
+    "budget_max": 66.0,
+    "currency": "GBP",
+    "summary": "Convert 125 URLs into 125 clean, readable PDFs and combine them into a single master PDF. Ensure proper formatting, high-quality export, and organized delivery.",
+    "requirements": [
+      "Proper formatting (headers, text fit, product details visible)",
+      "High-quality export (no cut text, responsive layout)",
+      "File naming based on product titles",
+      "PDFs generated from desktop view (not mobile)"
+    ],
+    "deliverables": [
+      "125 clean, readable PDFs",
+      "One master PDF combining all 125 PDFs",
+      "Organized folder delivery"
+    ],
+    "client_provides": [
+      "125 URLs"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.95,
+      "output_determinism": 0.9,
+      "tool_availability": 0.8,
+      "verification_ease": 0.95,
+      "scope_boundedness": 0.95
+    },
+    "blockers": [
+      "Requires rendering web pages to PDF, which typically needs a headless browser (e.g., Playwright, Puppeteer) not natively available in the agent's toolset. The agent cannot browse interactively or use external services."
+    ],
+    "risks": [
+      "Web page rendering may fail for some URLs (e.g., dynamic content, anti-bot measures, or JavaScript-heavy pages)",
+      "Product title extraction for filenames may be unreliable if pages lack clear semantic structure",
+      "Master PDF combination may require precise page ordering and quality checks",
+      "Some URLs may be blocked, time out, or return errors, requiring robust error handling"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 40000,
+    "reasoning": "The task is well-defined with clear deliverables, verification criteria, and error handling. However, the agent lacks native headless browser capabilities (e.g., Playwright) to render URLs to PDFs. While the agent can write Python scripts, it cannot execute them in an environment with a headless browser unless the client provides one or the agent uses a workaround (e.g., a local Playwright instance, which is not guaranteed). The scope is bounded, and verification is straightforward, but the tooling gap is a hard blocker. Token estimate accounts for multiple rounds of script generation, debugging, and QA for 125 URLs."
+  },
+  "score": 0.908,
+  "economics": {
+    "budget_low_usd": 83.82,
+    "budget_high_usd": 83.82,
+    "revenue_usd": 83.82,
+    "cost_usd": 0.0234,
+    "margin": 0.9997,
+    "bid_usd": 83.82,
+    "bid_local": "66 GBP",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded.",
+      "Blocker: Requires rendering web pages to PDF, which typically needs a headless browser (e.g., Playwright, Puppeteer) not natively available in the agent's toolset. The agent cannot browse interactively or use external services."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2250,
+    "output_tokens": 609,
+    "cost_usd": 0.002118
+  },
+  "error": null
+}

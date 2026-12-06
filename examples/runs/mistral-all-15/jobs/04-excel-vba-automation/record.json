@@ -1,0 +1,73 @@
+{
+  "id": "04-excel-vba-automation",
+  "url": null,
+  "job": {
+    "title": "Excel VBA Automation Support",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 10.0,
+    "budget_max": 30.0,
+    "currency": "AUD",
+    "summary": "The client needs a VBA-driven Excel workbook to automate their weekly workflow, including data import, transformation, and final reporting. The goal is to replace manual copying, cleaning, and summarizing tasks. The task is expected to take 2-3 hours.",
+    "requirements": [
+      "Excel VBA automation"
+    ],
+    "deliverables": [
+      "A single, well-structured workbook driven by VBA"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.5,
+      "output_determinism": 0.4,
+      "tool_availability": 0.0,
+      "verification_ease": 0.6,
+      "scope_boundedness": 0.7
+    },
+    "blockers": [
+      "Excel VBA is not available in the agent's toolset (Python-only environment)"
+    ],
+    "risks": [
+      "VBA-specific logic (e.g., Excel object model, event handlers) cannot be implemented or tested by the agent",
+      "Client may expect native VBA macros, not Python-based automation (e.g., openpyxl/pandas)",
+      "No sample data or file structure provided to validate assumptions"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 3.0,
+    "estimated_llm_tokens": 0,
+    "reasoning": "The job explicitly requires VBA, which the agent cannot use or generate. While the agent could deliver a Python-based Excel automation (e.g., openpyxl/pandas) as an .xlsx with formulas, this would not meet the VBA requirement. Task clarity is moderate (workflow described but no specifics), output determinism is low (VBA logic is undefined), tool availability is 0 (no VBA), verification ease is moderate (output could be checked if delivered as .xlsx), and scope is somewhat bounded (2-3 hours). The agent cannot proceed due to the VBA blocker."
+  },
+  "score": 0.425,
+  "economics": {
+    "budget_low_usd": 6.5,
+    "budget_high_usd": 19.5,
+    "revenue_usd": 6.5,
+    "cost_usd": 0.0,
+    "margin": 1.0,
+    "bid_usd": 13.0,
+    "bid_local": "20 AUD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Feasibility 0.42 is below threshold 0.60.",
+      "Blocker: Excel VBA is not available in the agent's toolset (Python-only environment)"
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1662,
+    "output_tokens": 477,
+    "cost_usd": 0.0016188
+  },
+  "error": null
+}

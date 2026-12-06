@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event editor · Event Atlas</title><link rel="stylesheet" href="style.css"><script src="atlas.js" defer></script></head>
+<body><header><strong>☉ &nbsp; Event Atlas</strong><nav><a href="search.html">Chronology</a><a href="index.html">Add event</a></nav></header>
+<main><small>OBSERVATION REGISTER &nbsp; / &nbsp; 01</small><h1>Event editor</h1>
+<p>Record an event below, or choose a record in the <a href="search.html">chronology</a> to revise it.</p>
+<form id="editor"><fieldset disabled><legend id="mode">New record</legend><input type="hidden" name="id">
+<div class="grid"><label>Event type (required)<select required name="event_type_id"></select></label>
+<label>Date (required)<input required type="date" min="1000-01-01" max="9999-12-31" name="event_date"></label>
+<label>Time · blank if unknown<input type="time" step="1" name="event_time"></label>
+<label>Celestial body<select name="celestial_body_id"></select></label>
+<label>Zodiac sign<select name="zodiac_sign_id"></select></label></div>
+<label>Notes<textarea rows="3" maxlength="2000" name="description"></textarea></label>
+<div class="grid"><label>Significance<textarea maxlength="2000" name="significance"></textarea></label>
+<label>Visibility<textarea maxlength="2000" name="visibility"></textarea></label></div>
+<button>Save event</button> <button type="button" id="del" hidden>Delete record</button></fieldset></form>
+<p id="msg" role="status" aria-live="polite">Connecting to database…</p><noscript>Enable JavaScript to use the database.</noscript></main></body></html>

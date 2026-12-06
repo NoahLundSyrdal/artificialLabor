@@ -1,0 +1,82 @@
+{
+  "id": "10-excel-spreadsheet-dashboard",
+  "url": null,
+  "job": {
+    "title": "Excel Spreadsheet Dashboard",
+    "status": "awarded",
+    "pricing": "fixed",
+    "budget_min": 350.0,
+    "budget_max": 350.0,
+    "currency": "GBP",
+    "summary": "The client needs an Excel spreadsheet dashboard to generate weekly and monthly reports based on imported data. The dashboard should include charts, tables, and filters, automatically updating when new data is added. It must support a year's worth of data without manual adjustments.",
+    "requirements": [
+      "Expert experience level",
+      "Dashboard with 5 sections: Profitable vs Not Profitable Pie Chart, Financial Forecast Graph, Cases By Mortgage Type, Cases By Advisor, Completed Cases Table",
+      "Auto-update functionality when new data is pasted into the second sheet",
+      "Support for a year's worth of data without formula or range adjustments",
+      "Configurable date range (last week, last month, or custom range)",
+      "Filter buttons for Cases By Mortgage Type and Cases By Advisor to filter the Completed Cases table",
+      "High-quality finish with company colors"
+    ],
+    "deliverables": [
+      "Excel spreadsheet with two sheets: one for the dashboard and one for data input",
+      "Dashboard with pie chart, stacked graph, line graph, and tables as described",
+      "Auto-updating functionality for new data entries",
+      "Configurable date range toggle",
+      "Filter buttons for mortgage type and advisor"
+    ],
+    "client_provides": [
+      "Data exported from their system to be pasted into the second sheet"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.9,
+      "output_determinism": 0.85,
+      "tool_availability": 1.0,
+      "verification_ease": 0.9,
+      "scope_boundedness": 0.9
+    },
+    "blockers": [],
+    "risks": [
+      "Client may expect Google Sheets-specific features (e.g., Apps Script) which are not deliverable as .xlsx",
+      "Company colors may require exact RGB/HEX values not provided",
+      "Filter buttons may require VBA or Excel-specific features that are harder to implement programmatically without client-side testing"
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 12.0,
+    "estimated_llm_tokens": 40000,
+    "reasoning": "The task is well-defined with clear deliverables (Excel dashboard with specific charts, tables, and auto-update functionality). The agent can use openpyxl to create the .xlsx file with formulas, conditional formatting, and named ranges. Auto-update can be achieved via dynamic ranges and structured references. Configurable date ranges and filters can be implemented with Excel tables and slicers (or dropdowns + FILTER functions). The agent can build and test on sample data first. Risks include potential Google Sheets expectations and exact color matching. No hard blockers exist, but filter buttons may require iterative refinement."
+  },
+  "score": 0.908,
+  "economics": {
+    "budget_low_usd": 444.5,
+    "budget_high_usd": 444.5,
+    "revenue_usd": 444.5,
+    "cost_usd": 0.0234,
+    "margin": 0.9999,
+    "bid_usd": 444.5,
+    "bid_local": "350 GBP",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2348,
+    "output_tokens": 660,
+    "cost_usd": 0.0022592000000000003
+  },
+  "error": null
+}

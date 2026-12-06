@@ -1,0 +1,76 @@
+{
+  "id": "12-google-sheets-indirect-validation",
+  "url": null,
+  "job": {
+    "title": "Google Sheets Data Validation + INDIRECT expert – 10-minute fix",
+    "status": "awarded",
+    "pricing": "unknown",
+    "budget_min": null,
+    "budget_max": null,
+    "currency": null,
+    "summary": "Client needs a working formula for Google Sheets to create dependent dropdowns in Column C based on named ranges from Column B. The current INDIRECT function in Data Validation returns a 'Please enter a valid range' error. Seeking a quick, exact solution for 2025 Google Sheets quirks.",
+    "requirements": [
+      "Expertise in Google Sheets Data Validation and INDIRECT function",
+      "Knowledge of 2025 Google Sheets quirks"
+    ],
+    "deliverables": [
+      "Exact formula or tiny workaround to make dependent dropdowns work"
+    ],
+    "client_provides": [
+      "Google Sheets costing template with dependent dropdowns setup"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.9,
+      "output_determinism": 0.8,
+      "tool_availability": 0.7,
+      "verification_ease": 0.9,
+      "scope_boundedness": 1.0
+    },
+    "blockers": [
+      "Requires live Google Sheets access or Apps Script to test/validate the formula in the client's environment"
+    ],
+    "risks": [
+      "2025 Google Sheets quirks may not be reproducible with sample data or local tools",
+      "Client's specific named ranges or sheet structure may introduce edge cases not covered by generic solutions"
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 0.25,
+    "estimated_llm_tokens": 8000,
+    "reasoning": "The task is well-defined (dependent dropdowns via INDIRECT in Google Sheets) and bounded (single formula/workaround). The agent can generate and test a solution locally using openpyxl or pandas to simulate the behavior, but cannot verify it in Google Sheets without live access. The '2025 quirks' requirement is vague but likely solvable with standard practices. Deliverable is a formula, which is deterministic and verifiable by the client. Token estimate accounts for one round of solution generation, testing, and refinement."
+  },
+  "score": 0.85,
+  "economics": {
+    "budget_low_usd": null,
+    "budget_high_usd": null,
+    "revenue_usd": null,
+    "cost_usd": 0.0047,
+    "margin": null,
+    "bid_usd": null,
+    "bid_local": null,
+    "viable": false,
+    "note": "No usable budget in the ad (or unknown currency)."
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded.",
+      "Blocker: Requires live Google Sheets access or Apps Script to test/validate the formula in the client's environment",
+      "No usable budget in the ad (or unknown currency)."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1836,
+    "output_tokens": 519,
+    "cost_usd": 0.0017724
+  },
+  "error": null
+}

@@ -1,0 +1,83 @@
+{
+  "id": "15-golf-playable-hours-research",
+  "url": null,
+  "job": {
+    "title": "Fixed-Bid Research Project: Estimate Annual Golf Playable Hours Using Historical Weather Data (Chicago + Additional Cities)",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": null,
+    "budget_max": null,
+    "currency": null,
+    "summary": "The client seeks an analyst or small data consultancy to estimate annual golf playable hours for Chicago, IL, for 2023–2025 using NOAA or commercial historical weather data. The analysis must document its assumptions, compare optimistic, base, and conservative scenarios, and use a methodology that can be repeated for other cities. The Chicago scope is due in two weeks, with additional cities available as separately priced add-ons after the base scope is complete.",
+    "requirements": [
+      "Aggregate historical weather data at the annual level for Chicago, IL, for 2023, 2024, and 2025.",
+      "Define optimistic, base, and conservative playability scenarios, calculate annual playable hours for each, and validate the results against known seasonality.",
+      "Use a transparent, defensible methodology suitable for benchmarking and planning and repeatable for future cities.",
+      "Complete the Chicago scope in two weeks; expected effort is 25–40 hours for Chicago and 4–6 hours per additional city.",
+      "For each optional additional city, select an appropriate weather station, extract and aggregate 2023–2025 weather data, apply the existing scenarios, calculate annual playable hours, check the results for reasonableness, and update the Excel workbook.",
+      "Preferred qualifications include weather or climate data analysis experience, familiarity with NOAA or commercial weather APIs, strong Excel skills, and the ability to document assumptions and methodology clearly.",
+      "Proposals must include relevant experience, a fixed price for Chicago, a separate incremental price per additional city, confirmation that the timeline can be met, and any assumptions that materially affect scope or cost."
+    ],
+    "deliverables": [
+      "Weather data source recommendation summary",
+      "Documented methodology and assumptions",
+      "Annual weather aggregation table for 2023–2025",
+      "Annual golf playable hours table by scenario",
+      "Scenario comparison summary",
+      "Excel workbook with annual-only outputs",
+      "One- to two-page executive summary"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.83,
+      "output_determinism": 0.66,
+      "tool_availability": 0.88,
+      "verification_ease": 0.72,
+      "scope_boundedness": 0.92
+    },
+    "blockers": [],
+    "risks": [
+      "End-to-end delivery depends on scripted access to an authoritative hourly archive with adequate Chicago station coverage for all three years. Confirm access and coverage before committing to the fixed bid; sample data can demonstrate the pipeline but cannot support the final estimates.",
+      "Station choice and rules for daylight, temperature, precipitation, wind, snow, and post-rain recovery can materially change the totals. Document the assumptions and distinguish weather-based playable hours from actual course operating hours.",
+      "Missing observations, uneven reporting intervals, and local time conversion can bias totals. Track coverage and reconcile calendar-hour counts, including leap year 2024.",
+      "Seasonality checks can flag implausible results but cannot independently validate playability without course-level records. Retain monthly diagnostics for QA while keeping workbook outputs annual-only."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 32.0,
+    "estimated_llm_tokens": 85000,
+    "reasoning": "The agent can likely deliver the Chicago scope within two weeks if it confirms public hourly data access and acceptable station coverage early. Python can handle ingestion, daylight calculations, scenario rules, and aggregation; openpyxl and document-generation tools can produce the workbook and summaries without client account access. Once the station and scenario rules are fixed, the calculation is reproducible and supports automated checks for data coverage, scenario ordering, and reconciliation to annual totals. The main judgment call is what counts as playable, not how to compute it. The estimates cover Chicago only and include multiple execution rounds for source evaluation, methodology, workbook and report generation, and QA. Additional cities are separately scoped."
+  },
+  "score": 0.789,
+  "economics": {
+    "budget_low_usd": null,
+    "budget_high_usd": null,
+    "revenue_usd": null,
+    "cost_usd": 1.768,
+    "margin": null,
+    "bid_usd": null,
+    "bid_local": null,
+    "viable": false,
+    "note": "No usable budget in the ad (or unknown currency)."
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "No usable budget in the ad (or unknown currency)."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2431,
+    "output_tokens": 905,
+    "cost_usd": 0.013912
+  },
+  "error": null
+}

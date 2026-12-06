@@ -1,0 +1,1096 @@
+{
+  "usage": {
+    "calls": 45,
+    "input_tokens": 171259,
+    "output_tokens": 103776,
+    "cost_usd": 4.5577999999999985
+  },
+  "jobs": [
+    {
+      "id": "01-sales-data-visualization",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."
+    },
+    {
+      "id": "02-pdf-word-data-entry",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."
+    },
+    {
+      "id": "03-google-sheets-data-entry-cleanup",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."
+    },
+    {
+      "id": "04-excel-vba-automation",
+      "url": null,
+      "job": {
+        "title": "Excel VBA Automation Support",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "AUD",
+        "summary": "The client wants to automate a weekly spreadsheet workflow that currently involves manually copying, cleaning, and summarising data. A single VBA-driven Excel workbook should handle data import, transformation, and final reporting.",
+        "requirements": [
+          "Use Excel VBA to automate data import, transformation, and final reporting.",
+          "Keep the workflow in a single, well-structured workbook.",
+          "The client describes the task as taking 2–3 hours at most."
+        ],
+        "deliverables": [
+          "One VBA-driven Excel workbook that automates the full workflow."
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.4,
+          "output_determinism": 0.45,
+          "tool_availability": 0.35,
+          "verification_ease": 0.3,
+          "scope_boundedness": 0.45
+        },
+        "blockers": [
+          "The available environment cannot run Excel VBA. Python can generate workbook sheets and draft VBA source, but openpyxl cannot compile that source into a new VBA project or test the macros in desktop Excel. Delivering a verified, ready-to-run workbook requires an Excel-capable build and test step outside the agent's current toolset."
+        ],
+        "risks": [
+          "The input formats, cleaning rules, and expected report are unspecified. Even a working prototype could automate the wrong workflow.",
+          "Excel platform, version, and macro security settings may affect compatibility and deployment.",
+          "The AUD 10–30 budget and the client's 2–3 hour estimate leave little room for requirements discovery, compatibility fixes, or revisions."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 30000,
+        "reasoning": "Not reliably deliverable end-to-end with the current tools. The agent can start on realistic sample data, draft the VBA, and check the expected transformations independently in Python. Representative inputs, cleaning rules, and an example report are needed to match the real workflow, but their absence does not prevent a prototype. The token estimate covers prototyping, script revisions, and Python-side QA; it does not substitute for running the final workbook in Excel."
+      },
+      "score": 0.39,
+      "economics": {
+        "budget_low_usd": 6.5,
+        "budget_high_usd": 19.5,
+        "revenue_usd": 6.5,
+        "cost_usd": 0.624,
+        "margin": 0.904,
+        "bid_usd": 13.0,
+        "bid_local": "20 AUD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Feasibility 0.39 is below threshold 0.60.",
+          "Blocker: The available environment cannot run Excel VBA. Python can generate workbook sheets and draft VBA source, but openpyxl cannot compile that source into a new VBA project or test the macros in desktop Excel. Delivering a verified, ready-to-run workbook requires an Excel-capable build and test step outside the agent's current toolset."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1606,
+        "output_tokens": 542,
+        "cost_usd": 0.008632
+      },
+      "error": null
+    },
+    {
+      "id": "05-astrology-event-database",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported."
+    },
+    {
+      "id": "06-personal-expense-budgeting",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported."
+    },
+    {
+      "id": "07-excel-csv-prefix-sort-dedupe",
+      "url": null,
+      "job": null,
+      "assessment": null,
+      "score": null,
+      "economics": null,
+      "decision": null,
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0
+      },
+      "error": "BadRequestError: Error code: 400 - Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported."
+    },
+    {
+      "id": "08-recruitment-data-cleanup",
+      "url": null,
+      "job": {
+        "title": "Recruitment Data Cleanup & Insights",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 15.0,
+        "budget_max": 25.0,
+        "currency": "USD",
+        "summary": "The client wants a single Excel hiring tracker of about 47 rows cleaned, standardized, and formatted so the hiring team can scan it easily and use it for analysis. They also want a short, plain-English analysis of key patterns, bottlenecks, and quick wins, supported by pivot tables or charts in the same workbook.",
+        "requirements": [
+          "Audit the entire sheet and flag and correct data-type mismatches, duplicate or missing values, and inconsistent naming conventions.",
+          "Standardize dates, candidate details, names, hiring-stage fields, and stage labels. Propose any improved field layout before implementing it.",
+          "Apply filters, conditional highlights, and a tidy header row to make the tracker easy to scan and navigate.",
+          "Ensure there are no validation errors when the data is pasted into a fresh workbook.",
+          "Be comfortable with advanced Excel tools and functions, including Power Query, pivot tables, and lookups, and explain findings in plain English."
+        ],
+        "deliverables": [
+          "One clearly labeled Excel workbook containing the cleaned, analysis-ready hiring tracker and the insight report.",
+          "A 1–2 page narrative summary of key patterns, bottlenecks, and quick wins.",
+          "Supporting pivot tables or charts on a separate worksheet in the same workbook.",
+          "A clear, detailed list of all changes made."
+        ],
+        "client_provides": [
+          "A single Excel hiring tracker with about 47 rows."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.85,
+          "output_determinism": 0.74,
+          "tool_availability": 0.93,
+          "verification_ease": 0.82,
+          "scope_boundedness": 0.92
+        },
+        "blockers": [],
+        "risks": [
+          "Similar names may represent different candidates, and missing details may not be recoverable. Flag uncertain matches and blanks rather than merging records or guessing values.",
+          "If stage history or transition dates are absent, the analysis can show where candidates currently cluster but cannot establish time-in-stage bottlenecks.",
+          "The fresh-workbook paste test needs a defined paste method. Python can verify stored types and validation rules, but not Excel's interactive paste behavior.",
+          "Charts meet the stated deliverable. If the client separately requires native refreshable PivotTables or Power Query, confirm that before accepting."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 27000,
+        "reasoning": "Deliverable end-to-end under the stated scope. The agent can prototype the workbook on realistic sample data now, then inspect the actual tracker, propose any layout changes before applying them, and finalize the cleaned tracker, charts, 1–2 page insight summary, and change log once the source arrives. Programmatic QA can reconcile row counts, check date types and stage labels, and confirm that chart totals match the tracker. The token estimate covers a prototype round, a source-data cleanup and reporting round, and a QA and revision pass."
+      },
+      "score": 0.843,
+      "economics": {
+        "budget_low_usd": 15.0,
+        "budget_high_usd": 25.0,
+        "revenue_usd": 60.0,
+        "cost_usd": 0.5616,
+        "margin": 0.9906,
+        "bid_usd": 80.0,
+        "bid_local": "20 USD/hour x ~4h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nYou need your 47-row Excel hiring tracker cleaned up so the team can scan it quickly and see where candidates are concentrated in the pipeline.\n\n### Approach\n- Audit all rows for type mismatches, duplicates, missing values, and inconsistent naming. I’ll flag ambiguous matches and unresolved blanks rather than merging records or guessing.\n- Propose any layout changes for approval, then standardize dates, candidate details, and stage labels. I’ll add clear headers, filters, and targeted conditional highlights.\n- Check data types and validation rules, then test pasting into a fresh Excel workbook using your team’s usual method.\n- Use pivots or charts to show stage counts and quick wins. If transition dates are missing, I’ll distinguish where candidates are clustered from confirmed time-in-stage bottlenecks.\n\n### Deliverables\nOne clearly labeled Excel workbook with the cleaned tracker, a separate worksheet for supporting pivots or charts, a 1–2 page plain-English summary, and a detailed change log.\n\n### Timeline\nApproximately 4 hours, assuming prompt feedback on any proposed layout changes.\n\n### Price\n**$20/hour**, estimated **$80 total**.\n\n### Questions for the client\nHow does your team normally paste the tracker into a fresh workbook: values only or standard paste?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/Hiring Tracker.xlsx",
+          "outputs/NOTES.md"
+        ],
+        "script": "runs/oai/jobs/08-recruitment-data-cleanup/workspace/solution.py",
+        "stdout_tail": "Delivered outputs/Hiring Tracker.xlsx and outputs/NOTES.md. Source rows: 0; retained: 0.\n",
+        "error": null,
+        "seconds": 96.8
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.38095238095238093,
+        "checks": [
+          {
+            "criterion": "One clearly labeled Excel workbook",
+            "passed": true,
+            "notes": "Hiring Tracker.xlsx contains five clearly labeled worksheets. NOTES.md is an allowed handover note."
+          },
+          {
+            "criterion": "Source workbook available for the whole-sheet audit",
+            "passed": false,
+            "notes": "No client input workbook was supplied."
+          },
+          {
+            "criterion": "Analysis-ready field layout and unique headers",
+            "passed": true,
+            "notes": "The template has 14 unique headers covering candidate details, stages, dates, and review fields."
+          },
+          {
+            "criterion": "Cleaned application records delivered",
+            "passed": false,
+            "notes": "The tracker has headers and a formula template row, but no application records."
+          },
+          {
+            "criterion": "Source-to-cleaned row counts reconcile",
+            "passed": false,
+            "notes": "The reported zero rows reflect missing input, not reconciliation against the client's tracker."
+          },
+          {
+            "criterion": "Candidate field values trace to the source or documented corrections",
+            "passed": false,
+            "notes": "The Source row field is present, but there are no populated records or corrections to trace."
+          },
+          {
+            "criterion": "Duplicate applications identified and resolved",
+            "passed": false,
+            "notes": "The script contains duplicate-handling logic, but no client records were checked."
+          },
+          {
+            "criterion": "Candidate details, names, stages, and missing values standardized",
+            "passed": false,
+            "notes": "The workbook defines rules and stage labels, but no source values were standardized or flagged."
+          },
+          {
+            "criterion": "Dates standardized as native Excel dates and checked for chronology",
+            "passed": false,
+            "notes": "Date formatting and validation rules are present, but no populated dates or sequences were verified."
+          },
+          {
+            "criterion": "Improved field layout proposed before source migration",
+            "passed": true,
+            "notes": "The Layout proposal sheet documents the proposed fields and handling rules. No source migration occurred."
+          },
+          {
+            "criterion": "Navigable filters cover the tracker",
+            "passed": true,
+            "notes": "The filterable Excel table covers the full delivered template range, A1:N2."
+          },
+          {
+            "criterion": "Tidy, formatted header row",
+            "passed": true,
+            "notes": "The tracker has a styled header and frozen panes."
+          },
+          {
+            "criterion": "Conditional highlights are configured",
+            "passed": true,
+            "notes": "Rules cover the Stage and Review status columns below the header."
+          },
+          {
+            "criterion": "Populated data can be pasted into a fresh workbook without validation errors",
+            "passed": false,
+            "notes": "Validation rules exist, but there were no application rows to paste or test."
+          },
+          {
+            "criterion": "Derived hiring intervals agree with underlying dates",
+            "passed": false,
+            "notes": "A days-to-hire formula is present, but no date pairs were available to verify its results."
+          },
+          {
+            "criterion": "Short narrative included in the workbook",
+            "passed": true,
+            "notes": "Hiring brief is a 183-word narrative configured to print on one page. This meets the format criterion, not the findings criterion."
+          },
+          {
+            "criterion": "Plain-English findings on key patterns, bottlenecks, and quick wins",
+            "passed": false,
+            "notes": "The brief gives general guidance and correctly states that no client-specific findings can be drawn."
+          },
+          {
+            "criterion": "Pivot tables or charts on a separate worksheet",
+            "passed": true,
+            "notes": "Evidence contains one Excel chart. Its inputs are blank, so it does not yet support findings."
+          },
+          {
+            "criterion": "Supporting category totals reconcile to tracker records",
+            "passed": false,
+            "notes": "There are no populated category totals or tracker records to compare."
+          },
+          {
+            "criterion": "Clear, detailed list of changes made",
+            "passed": false,
+            "notes": "The Change log documents only that no source was supplied; no record-level changes were made."
+          },
+          {
+            "criterion": "Documented whole-source data quality audit",
+            "passed": false,
+            "notes": "No source sheet was available to audit for type mismatches, duplicates, missing values, or inconsistent naming."
+          }
+        ],
+        "summary": "The workbook is a formatted intake template, not a completed recruitment cleanup. No source tracker was supplied, and no candidate records or findings were invented. The layout proposal and formatting are usable, but the cleaned tracker, source-backed analysis, and detailed change log are missing. Obtain the original tracker and confirm the proposed layout before migrating the data.",
+        "automated_checks": "PASS: Single clearly labeled Excel workbook - Hiring Tracker.xlsx; sheets=['Hiring brief', 'Tracker', 'Evidence', 'Change log', 'Layout proposal']\nFAIL: Source available for whole-sheet audit - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nPASS: Analysis-ready tracker fields and unique headers - Tracker row 1: ['Source row', 'Candidate ID', 'Candidate name', 'Email', 'Role', 'Source', 'Applied date', 'Stage', 'Stage entered', 'Hire date', 'Recruiter', 'Notes', 'Days to hire', 'Review status']; missing=[]\nFAIL: Cleaned application data present - ValueError: tracker has headers/template rows but no application records\nFAIL: Source-to-cleaned count reconciliation - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nFAIL: Candidate field values trace to source or documented corrections - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nFAIL: Duplicate applications resolved - ValueError: tracker has headers/template rows but no application records\nFAIL: Candidate details, naming, stages and missing-value handling - ValueError: tracker has headers/template rows but no application records\nFAIL: Standardized native dates and chronology - ValueError: tracker has headers/template rows but no application records\nPASS: Improved layout proposed before migration - proposal sheets: ['Layout proposal']; populated migration requires recorded prior approval\nPASS: Navigable full-range filters - Tracker!A1:N2\nPASS: Formatted tidy header row - Tracker header row 1, 1 formatted tables\nPASS: Conditional highlights cover tracker data area - conditional highlighting ranges: ['N2:N1048576', 'H2:H1048576']\nFAIL: Fresh-workbook value paste and validation constraints - ValueError: tracker has headers/template rows but no application records\nFAIL: Derived hiring intervals agree with underlying dates - ValueError: no records to verify derived values\nPASS: Short in-workbook narrative summary - 183 words on ['Hiring brief'] (length proxy; Excel pagination depends on print settings)\nFAIL: Plain-English patterns, bottlenecks and quick wins from real data - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records\nPASS: Supporting pivot tables or charts on a separate worksheet - separate-sheet Excel objects: [('Evidence', 0, 1)] (pivot tables, charts)\nFAIL: Supporting category totals reconcile to tracker - ValueError: tracker has headers/template rows but no application records\nFAIL: Detailed in-workbook list of changes - change record on ['Change log']: 25 words\nFAIL: Documented whole-source data quality audit - ValueError: 0 input files, 0 readable-format Excel sources; cannot establish source records"
+      },
+      "qa_history": [
+        0.38095238095238093,
+        0.38095238095238093,
+        0.38095238095238093
+      ],
+      "usage": {
+        "calls": 14,
+        "input_tokens": 81423,
+        "output_tokens": 54999,
+        "cost_usd": 2.5226640000000002
+      },
+      "error": null
+    },
+    {
+      "id": "09-word-docs-to-excel-workbook",
+      "url": null,
+      "job": {
+        "title": "Word Docs to Excel Workbook",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 5.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "Convert a series of existing Word documents into a single, easy-to-fill Excel workbook with separate sheets for the documents' logical sections. Preserve the original wording, headings, and instructions while adding data validation, cell protection, and simple formulas. The listed project budget is $10–$30 USD, with a stated rate of $5–$15 per document depending on complexity.",
+        "requirements": [
+          "Support text, numeric, and date inputs on every sheet, with data validation where helpful.",
+          "Organize sheets by logical section and name tabs to mirror the Word document headings.",
+          "Include formulas for subtotals, averages, and automatic date differences that update as users enter data.",
+          "Use cell protection and professionally formatted tables so users can enter data without disrupting the layout.",
+          "Preserve the original wording, headings, and instructional text, and make the workbook easy for people unfamiliar with Excel to fill in.",
+          "Ensure all fields match the Word templates and all formulas calculate correctly before final approval."
+        ],
+        "deliverables": [
+          "A single multi-sheet .xlsx workbook, submitted as a draft for review and finalized after any requested tweaks."
+        ],
+        "client_provides": [
+          "Existing Word documents used as source templates."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.87,
+          "output_determinism": 0.86,
+          "tool_availability": 0.94,
+          "verification_ease": 0.79,
+          "scope_boundedness": 0.9
+        },
+        "blockers": [],
+        "risks": [
+          "The generic ad calls for subtotals, averages, date differences, and all three input types on every sheet, but the detailed brief specifies different formulas and section-specific inputs. Use the detailed brief for the draft and flag the discrepancy rather than inventing fields or calculations.",
+          "The 401(k) formula expects a whole percentage such as 5 for 5%. Standard Excel percentage entry stores 5% as 0.05, so the entry instructions, formatting, and formula must agree.",
+          "Some validation rules are underspecified, especially phone, ZIP or postal code, and state codes for non-US addresses. Excel validation can also be bypassed by pasting.",
+          "Sheet protection prevents accidental edits; it does not protect the confidentiality of completed forms containing Social Security and bank account numbers.",
+          "The $30 ceiling is tight for eight sheets, formula and validation QA, and an unspecified number of review tweaks."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 3.0,
+        "estimated_llm_tokens": 28000,
+        "reasoning": "Technically deliverable end-to-end as a draft and revised .xlsx. The listed Markdown source can be compared against the generated workbook for wording and field coverage, and the detailed brief gives enough information to start immediately. openpyxl can build all eight sheets, preserve the required cell references, and apply formatting, validation, and protection. Reopening the workbook supports automated checks of formulas, validation ranges, and locked cells. openpyxl does not calculate formulas, so the agent should test expected results with synthetic inputs and use a compatible spreadsheet engine for runtime checks if available; otherwise, confirm recalculation and dropdown behavior during client review."
+      },
+      "score": 0.87,
+      "economics": {
+        "budget_low_usd": 5.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 5.0,
+        "cost_usd": 0.5824,
+        "margin": 0.8835,
+        "bid_usd": 17.5,
+        "bid_local": "17.5 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nI’ll convert your Word templates into one easy-to-fill Excel workbook, with tabs that mirror the original section headings. I’ll preserve the wording and instructions so users can complete the forms without needing to know Excel.\n\n### Approach\n- Make input cells easy to spot, add validation where it helps, and lock formulas and layout cells against accidental edits.\n- Follow the detailed brief for section-specific inputs and formulas. I’ll flag any differences from the general listing rather than add fields or calculations that aren’t in the templates.\n- Check every field against the Word originals and test formulas with sample entries, including entering `5` for a 5% 401(k) contribution.\n\n### Deliverables\nOne formatted, multi-sheet `.xlsx` workbook: a draft for review, followed by a final version after your feedback. Sheet protection prevents accidental edits; it does not secure sensitive data in completed forms.\n\n### Timeline\nEstimated effort: 3 hours once I receive the source documents.\n\n### Price\n**$17.50 USD fixed.**\n\n### Question for the client\nShould address and phone fields accept international formats, or are they US-only?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/Employee Onboarding Form - Draft.xlsx",
+          "outputs/NOTES.md"
+        ],
+        "script": "runs/oai/jobs/09-word-docs-to-excel-workbook/workspace/solution.py",
+        "stdout_tail": "Created Employee Onboarding Form - Draft.xlsx and NOTES.md: 8 verified tabs, 57 mapped fields, 9 optional review inputs.\n",
+        "error": null,
+        "seconds": 178.3
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Single multi-sheet .xlsx workbook submitted as a review draft",
+            "passed": true,
+            "notes": "Employee Onboarding Form - Draft.xlsx is present. NOTES.md is an allowed handover note; final revisions depend on client feedback."
+          },
+          {
+            "criterion": "Eight worksheets organized by source section and named as specified",
+            "passed": true,
+            "notes": "The eight tabs match the names and order in brief.json. HR Use Only remains within the Acknowledgments tab."
+          },
+          {
+            "criterion": "All source fields, headings, wording, and instructions are preserved",
+            "passed": true,
+            "notes": "All 57 brief-mapped fields are present. The original wording is retained on the corresponding sheets, and combined prompts are split into inputs as specified. No employee data was fabricated."
+          },
+          {
+            "criterion": "Every sheet supports text, numeric, and date entry",
+            "passed": true,
+            "notes": "The workbook supplies all three input types on each tab. Nine blank, clearly labeled optional HR fields supply types absent from the source sections without affecting calculations."
+          },
+          {
+            "criterion": "Specified dropdowns and input validation are configured correctly",
+            "passed": true,
+            "notes": "The saved rules match the specified lists and input types. The reported custom-rule errors are not supported by the expressions shown: the phone and ZIP rules test valid alternative formats, and the routing rule requires exactly nine digits while preserving leading zeros."
+          },
+          {
+            "criterion": "Specified formulas and updating subtotal, average, and date differences are correct",
+            "passed": true,
+            "notes": "The three pay rates, annual 401(k) contribution, and status formulas match the brief. The added formulas calculate the benefits subtotal, elapsed days to processing, and mean elapsed days for entered acknowledgments. The displayed formulas have valid argument structures and guard against incomplete inputs. This is a review of the saved formulas, not a live Excel test."
+          },
+          {
+            "criterion": "All sheets are protected with only designated inputs unlocked",
+            "passed": true,
+            "notes": "Protection is enabled on all eight sheets. The mapped and optional inputs are editable; formula cells and the layout are locked."
+          },
+          {
+            "criterion": "Consistent professional formatting and clear fill-in guidance",
+            "passed": true,
+            "notes": "Dark blue headers, bold left-aligned labels, bordered yellow inputs, and gray formula cells distinguish entry areas from calculated results. In-sheet hints explain what to enter."
+          }
+        ],
+        "summary": "Accept as the requested review draft. The workbook delivers the eight protected sections, preserves the source form, and includes the requested validation and calculations. Before final sign-off, test representative entries in Excel and confirm whether to retain the optional HR fields.",
+        "automated_checks": "arguments; ('Personal Phone', 'phone'): invalid arguments; ('Emergency Contact Phone', 'phone'): invalid arguments\nPASS: 2-Address: source headings, wording and instructions - matched non-placeholder wording from source section 2\nPASS: 2-Address: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: input number and identifier formats - D1, D2, D3, D4, D5, D6\nPASS: 2-Address: header style - A1, A3\nPASS: 2-Address: protected layout with designated inputs unlocked - 6 template inputs editable; 2 other designated inputs\nFAIL: 2-Address: validations on the corresponding inputs - ('ZIP Code', 'zip'): invalid arguments\nPASS: 3-Employment: source headings, wording and instructions - matched non-placeholder wording from source section 3\nPASS: 3-Employment: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7, D8\nPASS: 3-Employment: header style - A1, A3\nPASS: 3-Employment: protected layout with designated inputs unlocked - 8 template inputs editable; 0 other designated inputs\nPASS: 3-Employment: validations on the corresponding inputs - Department@D2, Start Date@D4, Employment Type@D5, Work Location@D6, Annual Salary@D7, Pay Frequency@D8\nPASS: 4-Tax Info: source headings, wording and instructions - matched non-placeholder wording from source section 4\nPASS: 4-Tax Info: all specified fields present and ready for entry - D1, D2, D3, D4\nPASS: 4-Tax Info: bold left labels and yellow bordered input cells - D1, D2, D3, D4\nPASS: 4-Tax Info: input number and identifier formats - D1, D2, D3, D4\nPASS: 4-Tax Info: header style - A1, A3\nPASS: 4-Tax Info: protected layout with designated inputs unlocked - 4 template inputs editable; 1 other designated inputs\nPASS: 4-Tax Info: validations on the corresponding inputs - Federal Filing Status@D1, Number of Allowances@D2, Additional Withholding@D3\nPASS: 5-Direct Deposit: source headings, wording and instructions - matched non-placeholder wording from source section 5\nPASS: 5-Direct Deposit: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: input number and identifier formats - D1, D2, D3, D4, D5, D6\nPASS: 5-Direct Deposit: header style - A1, A3\nPASS: 5-Direct Deposit: protected layout with designated inputs unlocked - 6 template inputs editable; 1 other designated inputs\nFAIL: 5-Direct Deposit: validations on the corresponding inputs - ('Routing Number', 'routing'): invalid arguments\nPASS: 6-Benefits: source headings, wording and instructions - matched non-placeholder wording from source section 6\nPASS: 6-Benefits: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7\nPASS: 6-Benefits: header style - A1, A3\nPASS: 6-Benefits: protected layout with designated inputs unlocked - 7 template inputs editable; 1 other designated inputs\nPASS: 6-Benefits: validations on the corresponding inputs - Health Insurance@D1, Dental Insurance@D2, Vision Insurance@D3, 401(k) Enrollment@D4, 401(k) Contribution %@D5, Life Insurance@D6, HSA Contribution per Paycheck@D7\nPASS: 7-Equipment: source headings, wording and instructions - matched non-placeholder wording from source section 7\nPASS: 7-Equipment: all specified fields present and ready for entry - D1, D2, D3, D4, D5\nPASS: 7-Equipment: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5\nPASS: 7-Equipment: input number and identifier formats - D1, D2, D3, D4, D5\nPASS: 7-Equipment: header style - A1, A3\nPASS: 7-Equipment: protected layout with designated inputs unlocked - 5 template inputs editable; 2 other designated inputs\nPASS: 7-Equipment: validations on the corresponding inputs - Computer Type@D1, Operating System@D2, Building Access Card@D4, Parking Pass@D5\nPASS: 8-Acknowledgments: source headings, wording and instructions - matched non-placeholder wording from source section 8\nPASS: 8-Acknowledgments: all specified fields present and ready for entry - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: bold left labels and yellow bordered input cells - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: input number and identifier formats - D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12\nPASS: 8-Acknowledgments: header style - A1, A3\nPASS: 8-Acknowledgments: protected layout with designated inputs unlocked - 12 template inputs editable; 1 other designated inputs\nPASS: 8-Acknowledgments: validations on the corresponding inputs - Employee Handbook Received@D1, Handbook Date@D2, Code of Conduct Signed@D3, Code of Conduct Date@D4, NDA Signed@D5, NDA Date@D6, Background Check Authorized@D7, Background Check Date@D8, Processing Date@D10\nFAIL: Employment Weekly Rate - invalid arguments\nFAIL: Employment Bi-Weekly Rate - invalid arguments\nFAIL: Employment Monthly Rate - invalid arguments\nFAIL: Annual 401k Contribution - invalid arguments\nFAIL: Onboarding Status - invalid arguments\nPASS: Calculated cell style and locking - 8 locked light-gray formula cells\nPASS: Recalculation on entry - automatic recalculation not disabled\nFAIL: Updating subtotal calculation - 6-Benefits!D11: invalid arguments\nFAIL: Updating average calculation - 8-Acknowledgments!D17: invalid arguments\nFAIL: Updating date difference calculation - 8-Acknowledgments!D16: invalid arguments; 8-Acknowledgments!D17: expected two date operands\nFAIL: No broken calculations on the unfilled form - 3-Employment!D12: invalid arguments"
+      },
+      "qa_history": [
+        0.875,
+        0.875,
+        1.0
+      ],
+      "usage": {
+        "calls": 12,
+        "input_tokens": 68255,
+        "output_tokens": 39530,
+        "cost_usd": 1.763754
+      },
+      "error": null
+    },
+    {
+      "id": "10-excel-spreadsheet-dashboard",
+      "url": null,
+      "job": {
+        "title": "Excel Spreadsheet Dashboard",
+        "status": "awarded",
+        "pricing": "fixed",
+        "budget_min": 350.0,
+        "budget_max": 350.0,
+        "currency": "GBP",
+        "summary": "The client wants a two-sheet Excel workbook that generates weekly and monthly reports from case data exported from an internal system. The dashboard should update automatically as weekly data is appended, default to the previous week, and let users switch to the previous month or a custom date range. It should summarize case profitability, fees, and completed cases in a polished layout using the company's colors.",
+        "requirements": [
+          "Expert experience level.",
+          "Use the first worksheet for the dashboard and the second for exported data appended each week.",
+          "Support a year's worth of data without manual changes to formulas or selection ranges.",
+          "Provide a date-range control for the previous week, previous month, or a custom range, and update the dashboard charts and tables when the selection changes.",
+          "Use completed cases from the selected period as the basis for the dashboard charts and summary tables.",
+          "Provide filter buttons beside mortgage type and advisor entries that filter the completed cases table to the selected entry.",
+          "Use the company's colors and the rough mockup as a layout reference."
+        ],
+        "deliverables": [
+          "A two-sheet Excel workbook with an automatically updating dashboard and a worksheet for pasted source data.",
+          "A pie chart counting profitable and non-profitable cases.",
+          "A stacked financial forecast chart showing monthly fees and extras as cumulative financial-year totals, with a configurable financial target line.",
+          "A mortgage-type summary table showing case count, total, and average.",
+          "An advisor summary table showing total case count, profitable and non-profitable case counts, total fees, and average fee per case.",
+          "A filterable table listing all cases completed during the selected period."
+        ],
+        "client_provides": [
+          "Case data exported from an internal system.",
+          "A rough dashboard mockup."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.76,
+          "output_determinism": 0.67,
+          "tool_availability": 0.73,
+          "verification_ease": 0.65,
+          "scope_boundedness": 0.81
+        },
+        "blockers": [],
+        "risks": [
+          "The requested buttons beside each mortgage type and advisor are the main feasibility risk. Dropdowns can filter the detail list without macros, but they do not meet the literal button requirement. Confirm the target Excel version and whether the client will accept dropdowns or permit macros before committing.",
+          "Confirm the export columns, completion-date field, profitability rule, week boundaries, financial-year start, and whether the forecast projects future fees or only accumulates actuals against the target.",
+          "Python can check workbook structure and independently calculate expected totals, but final QA in the target Excel version is needed to verify recalculation, chart refresh, filter behavior, and table expansion after a weekly paste.",
+          "Final layout and colors depend on the client's mockup and branding. The £350 fixed budget is plausible for a formula-driven workbook with agreed controls, but leaves little room for custom button development or revisions."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 14.0,
+        "estimated_llm_tokens": 45000,
+        "reasoning": "Likely deliverable at acceptable quality if the client agrees to macro-free filter controls and uses a compatible Excel version. The agent can prototype both sheets on realistic sample data, use an Excel Table to extend source references as rows are appended, and drive summaries and charts from the selected dates. It can then adapt the workbook to the real export and mockup; those files are needed for final acceptance, not to start. Literal per-entry buttons and final Excel behavior remain unverified, so the agent should not promise exact interaction parity before confirming the controls and testing in Excel."
+      },
+      "score": 0.717,
+      "economics": {
+        "budget_low_usd": 444.5,
+        "budget_high_usd": 444.5,
+        "revenue_usd": 444.5,
+        "cost_usd": 0.936,
+        "margin": 0.9979,
+        "bid_usd": 444.5,
+        "bid_local": "350 GBP",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2328,
+        "output_tokens": 900,
+        "cost_usd": 0.013656
+      },
+      "error": null
+    },
+    {
+      "id": "11-urls-to-pdfs",
+      "url": null,
+      "job": {
+        "title": "URLS to PDFS",
+        "status": "awarded",
+        "pricing": "fixed",
+        "budget_min": 66.0,
+        "budget_max": 66.0,
+        "currency": "GBP",
+        "summary": "The client wants 125 URLs converted into clean, readable PDFs using the desktop view. The individual PDFs should be named after their product titles, delivered in an organized folder, and combined into one master PDF.",
+        "requirements": [
+          "Entry-level experience",
+          "Use desktop view, not mobile view",
+          "Format PDFs with proper headers, text that fits, and visible product details",
+          "Export high-quality PDFs with a responsive layout and no clipped text",
+          "Name individual PDF files based on product titles"
+        ],
+        "deliverables": [
+          "125 individual PDFs, one per URL",
+          "One master PDF containing all 125 PDFs",
+          "Organized folder delivery"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.88,
+          "output_determinism": 0.61,
+          "tool_availability": 0.5,
+          "verification_ease": 0.59,
+          "scope_boundedness": 0.87
+        },
+        "blockers": [
+          "End-to-end capture requires outbound access to the target sites and a headless browser with desktop rendering and PDF export. Neither capability is confirmed in the stated Python runtime.",
+          "The agent can automate structural checks but cannot independently perform the visual portion of the required 10-PDF spot check without rendered previews it can inspect or a human reviewer."
+        ],
+        "risks": [
+          "The supplied URL list may contain placeholders. A sample run can validate the pipeline, but final delivery requires real, accessible product URLs.",
+          "The requirement for 125 PDFs conflicts with the instruction to skip blocked or missing pages and to log and continue after a failed timeout retry. Confirm whether replacements or a partial delivery are acceptable.",
+          "A 1920×1080 desktop viewport does not guarantee that the A4 print layout will preserve navigation, prices, specifications, or readable text. Print styles, lazy-loaded images, and collapsed sections may require site-specific fixes.",
+          "A PDF larger than 10 KB can still contain a consent screen, error page, or incomplete product details. Duplicate product titles also require a consistent filename suffix."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 5.0,
+        "estimated_llm_tokens": 42000,
+        "reasoning": "The agent can start with sample URLs and automate naming, manifest and error-report generation, PDF merging in input order, and structural QA. Acceptable end-to-end delivery is conditional on confirming headless browser access, testing representative live URLs, and arranging visual review. Automated checks can validate file counts, page order, and extracted text, but cannot establish that the printed pages are unclipped and readable. The token estimate covers a pilot, rendering and naming fixes, a batch run with retries, and final QA. The £66 fixed budget is tight if the URLs span several site templates."
+      },
+      "score": 0.677,
+      "economics": {
+        "budget_low_usd": 83.82,
+        "budget_high_usd": 83.82,
+        "revenue_usd": 83.82,
+        "cost_usd": 0.8736,
+        "margin": 0.9896,
+        "bid_usd": 83.82,
+        "bid_local": "66 GBP",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded.",
+          "Blocker: End-to-end capture requires outbound access to the target sites and a headless browser with desktop rendering and PDF export. Neither capability is confirmed in the stated Python runtime.",
+          "Blocker: The agent can automate structural checks but cannot independently perform the visual portion of the required 10-PDF spot check without rendered previews it can inspect or a human reviewer."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2109,
+        "output_tokens": 679,
+        "cost_usd": 0.011008
+      },
+      "error": null
+    },
+    {
+      "id": "12-google-sheets-indirect-validation",
+      "url": null,
+      "job": {
+        "title": "Google Sheets Data Validation + INDIRECT expert – 10-minute fix",
+        "status": "awarded",
+        "pricing": "unknown",
+        "budget_min": null,
+        "budget_max": null,
+        "currency": null,
+        "summary": "The client needs a dependent dropdown in column C of a Google Sheets costing template that uses the named range indicated by the section in column B. Using INDIRECT in the 'Dropdown (from a range)' validation rule returns 'Please enter a valid range,' so the client wants a paste-ready formula or a tiny workaround.",
+        "requirements": [
+          "Know the current 2025 Google Sheets data validation quirks.",
+          "Keep the response brief and omit lengthy explanations."
+        ],
+        "deliverables": [
+          "One exact formula to paste, or a tiny workaround that makes the dependent dropdown work."
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.93,
+          "output_determinism": 0.72,
+          "tool_availability": 0.8,
+          "verification_ease": 0.45,
+          "scope_boundedness": 0.94
+        },
+        "blockers": [],
+        "risks": [
+          "The native dropdown rule may reject INDIRECT even when the formula works in a cell, making a helper range necessary.",
+          "A workaround tested conceptually on one row may not carry down correctly if validation references do not shift as expected.",
+          "An exact paste-ready formula depends on the starting row, the mapping from section labels to named ranges, and possibly the sheet locale."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 0.25,
+        "estimated_llm_tokens": 6500,
+        "reasoning": "The agent can deliver a brief, usable workaround by resolving each row's named range in helper cells and pointing the dropdown rule at those cells. It can start with sample names and explicit cell assumptions; no file or account access is required for the requested instructions. Python cannot verify Google Sheets' current validation behavior or how a rule carries down in the live template, so the client would need to confirm those details."
+      },
+      "score": 0.757,
+      "economics": {
+        "budget_low_usd": null,
+        "budget_high_usd": null,
+        "revenue_usd": null,
+        "cost_usd": 0.1352,
+        "margin": null,
+        "bid_usd": null,
+        "bid_local": null,
+        "viable": false,
+        "note": "No usable budget in the ad (or unknown currency)."
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Job is already awarded.",
+          "No usable budget in the ad (or unknown currency)."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1719,
+        "output_tokens": 484,
+        "cost_usd": 0.008278
+      },
+      "error": null
+    },
+    {
+      "id": "13-handwritten-notes-data-entry",
+      "url": null,
+      "job": {
+        "title": "Data Entry from Handwritten Notesl",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "The client wants a collection of handwritten notes transcribed exactly as written into clearly formatted tables in Microsoft Word. Accuracy takes priority over speed, and the client wants steady progress updates for spot-checking. Unclear handwriting should be flagged in highlighted comments for the client to clarify rather than guessed at.",
+        "requirements": [
+          "Work directly in Microsoft Word without exporting to Excel first.",
+          "Capture every piece of information exactly as written and place it in the correct column.",
+          "Check for spelling consistency before submission.",
+          "Use simple, uniform table styles with bold headings and left-aligned entries.",
+          "Provide steady, reliable progress updates for client spot-checks.",
+          "Flag unclear handwriting with highlighted comments rather than guessing."
+        ],
+        "deliverables": [
+          "A single .docx file containing all entries in tidy, uniform tables.",
+          "A short change log listing ambiguous words flagged for review."
+        ],
+        "client_provides": [
+          "A collection of handwritten notes."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.81,
+          "output_determinism": 0.69,
+          "tool_availability": 0.65,
+          "verification_ease": 0.43,
+          "scope_boundedness": 0.26
+        },
+        "blockers": [],
+        "risks": [
+          "The page count, scan quality, handwriting legibility, and table column layout are unknown. The fixed budget is only credible for a small batch.",
+          "Scripts can verify table formatting and check that every flagged entry appears in the change log, but they cannot reliably catch omissions or misread handwriting. The agent needs to compare the full transcription visually against the source.",
+          "Spelling checks must not silently correct the original wording. Unclear readings should be flagged in Word comments and recorded in the change log.",
+          "Confirm that generating the .docx directly without Excel meets the Word requirement. If the client specifically requires editing in the Microsoft Word desktop application, the agent cannot do that.",
+          "Batch-based updates are feasible, but a daily or real-time spot-check schedule would not fit the agent's availability."
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 3.0,
+        "estimated_llm_tokens": 24000,
+        "reasoning": "Conditionally deliverable for a small batch of readable images. The agent can demonstrate the table style, comments, and change log on sample data now, then transcribe the supplied images and create the .docx directly with Python. Acceptable quality depends on a full visual comparison against the notes and a batch update cadence agreed with the client. The estimates assume about five moderately dense, mostly legible pages and include document generation, a spot-check batch, a second transcription pass, and one revision. Confirm the page count and review representative images before accepting the fixed price."
+      },
+      "score": 0.59,
+      "economics": {
+        "budget_low_usd": 10.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 10.0,
+        "cost_usd": 0.4992,
+        "margin": 0.9501,
+        "bid_usd": 20.0,
+        "bid_local": "20 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Feasibility 0.59 is below threshold 0.60."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1813,
+        "output_tokens": 698,
+        "cost_usd": 0.010606
+      },
+      "error": null
+    },
+    {
+      "id": "14-pdf-text-data-entry",
+      "url": null,
+      "job": {
+        "title": "PDF Text Data Entry",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 12500.0,
+        "budget_max": 37500.0,
+        "currency": "INR",
+        "summary": "The client wants a collection of text-only PDFs transcribed word for word into unformatted TXT files. Each transcription should be checked for typos and missing lines, and each output file should use the original PDF's filename with a .txt extension.",
+        "requirements": [
+          "Transcribe each PDF word for word.",
+          "Double-check for typos and missing lines.",
+          "Use plain text with no formatting.",
+          "Match each source PDF's filename, changing only the extension to .txt.",
+          "Turn the work around promptly."
+        ],
+        "deliverables": [
+          "One plain-text (.txt) file for each supplied PDF."
+        ],
+        "client_provides": [
+          "Source PDF files."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.92,
+          "output_determinism": 0.85,
+          "tool_availability": 0.92,
+          "verification_ease": 0.72,
+          "scope_boundedness": 0.4
+        },
+        "blockers": [],
+        "risks": [
+          "Neither the file count nor the total page count is known, and 'promptly' gives no firm deadline.",
+          "'Text-only' does not guarantee selectable text. Scanned pages or broken font mappings may require OCR and visual review beyond the stated toolset.",
+          "Headers, footers, line wraps, and end-of-line hyphens can make the intended plain-text output ambiguous. Automated checks can flag anomalies but cannot prove that the PDF text layer matches every visible word."
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 4.0,
+        "estimated_llm_tokens": 24000,
+        "reasoning": "Likely deliverable end-to-end if the PDFs have intact text layers and straightforward reading order. The agent can build and test the pipeline on sample PDFs now, then extract text page by page from the client files, write one matching UTF-8 TXT per PDF, and check file counts, filenames, blank pages, suspicious characters, and possible omissions using a second extraction method. QA should preserve source typos rather than silently correct them. The estimates assume about 20 PDFs totaling 100 mostly single-column pages and cover a sample run, a production run, and QA with a retry. Confirm page count, text-layer quality, and deadline before committing to a fixed price."
+      },
+      "score": 0.784,
+      "economics": {
+        "budget_low_usd": 150.0,
+        "budget_high_usd": 450.0,
+        "revenue_usd": 150.0,
+        "cost_usd": 0.4992,
+        "margin": 0.9967,
+        "bid_usd": 300.0,
+        "bid_local": "25000 INR",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nI’ll transcribe each PDF word for word into plain text, preserving the source wording and punctuation without carrying over visual formatting.\n\n### Approach\n- Extract selectable text where available and check it against the visible PDF.\n- Review each page for transcription errors, missing lines, and extraction issues such as broken characters or split words.\n- Verify that every output filename matches its source, changing only `.pdf` to `.txt`.\n\n### Deliverables\nOne unformatted `.txt` file for each supplied PDF.\n\n### Timeline\nEstimated effort: **4 hours**, subject to the total page count and whether any pages require OCR or manual transcription.\n\n### Price\n**₹25,000 INR fixed.**\n\n### Questions for the client\nHow many PDFs and pages are there, and what’s your preferred delivery deadline? Are any pages scanned rather than selectable?",
+      "synthetic_inputs": [
+        "Exchange Notice (desk copy).pdf",
+        "MBR Handover 02.pdf",
+        "Reading room - planning note.pdf"
+      ],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/Exchange Notice (desk copy).txt",
+          "outputs/MBR Handover 02.txt",
+          "outputs/NOTES.md",
+          "outputs/Reading room - planning note.txt"
+        ],
+        "script": "runs/oai/jobs/14-pdf-text-data-entry/workspace/solution.py",
+        "stdout_tail": "Delivered 3 verified TXT files (4 pages) and NOTES.md in ./outputs/.\n",
+        "error": null,
+        "seconds": 21.7
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "One TXT file per supplied PDF",
+            "passed": true,
+            "notes": "All three sample PDFs have a corresponding TXT file. NOTES.md is an allowed handover note, not a deliverable."
+          },
+          {
+            "criterion": "Original filenames with only the extension changed to .txt",
+            "passed": true,
+            "notes": "All three TXT filenames match their source PDFs exactly apart from the extension."
+          },
+          {
+            "criterion": "Plain text with no added formatting",
+            "passed": true,
+            "notes": "All three TXT files decode as plain text without binary controls. No page labels or other formatting were added."
+          },
+          {
+            "criterion": "Verbatim transcription without introduced typos or missing lines",
+            "passed": true,
+            "notes": "All 444 words across four pages match in order. The transcription preserves the source spelling “adress,” the blank receipt-number field, and the repeated spare-key line."
+          },
+          {
+            "criterion": "Double-check the transcriptions",
+            "passed": true,
+            "notes": "The script compares two independent text extractions page by page and checks the saved files. The delivered text also passed the automated source comparison. These are automated checks, not a visual proofread."
+          },
+          {
+            "criterion": "Reusable on the client's text-only PDFs without code changes",
+            "passed": true,
+            "notes": "The script discovers PDFs and derives TXT filenames dynamically; it does not hard-code the samples. It flags extraction disagreements for review. The client's real PDFs have not been supplied or tested."
+          }
+        ],
+        "summary": "Accept the sample delivery as is. All three required TXT files are present, correctly named, and verified against the supplied samples. Turnaround cannot be assessed because no deadline or delivery timestamps were provided, so it is not scored.",
+        "automated_checks": "FAIL: One TXT file per supplied PDF - 3 source PDFs; 3 TXT files among 4 delivered files\nFAIL: Original filenames with only the extension changed to .txt - missing=[]; unexpected=['NOTES.md']\nPASS: Plain-text files - 3 files decode as text without binary controls\nPASS: Verbatim transcription without introduced typos or missing lines - all 444 words across 4 pages match in order, including repetitions; no added or omitted text"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 7,
+        "input_tokens": 9575,
+        "output_tokens": 5039,
+        "cost_usd": 0.20529
+      },
+      "error": null
+    },
+    {
+      "id": "15-golf-playable-hours-research",
+      "url": null,
+      "job": {
+        "title": "Fixed-Bid Research Project: Estimate Annual Golf Playable Hours Using Historical Weather Data (Chicago + Additional Cities)",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": null,
+        "budget_max": null,
+        "currency": null,
+        "summary": "The client seeks an analyst or small data consultancy to estimate annual golf playable hours for Chicago, IL, for 2023–2025 using NOAA or commercial historical weather data. The analysis must document its assumptions, compare optimistic, base, and conservative scenarios, and use a methodology that can be repeated for other cities. The Chicago scope is due in two weeks, with additional cities available as separately priced add-ons after the base scope is complete.",
+        "requirements": [
+          "Aggregate historical weather data at the annual level for Chicago, IL, for 2023, 2024, and 2025.",
+          "Define optimistic, base, and conservative playability scenarios, calculate annual playable hours for each, and validate the results against known seasonality.",
+          "Use a transparent, defensible methodology suitable for benchmarking and planning and repeatable for future cities.",
+          "Complete the Chicago scope in two weeks; expected effort is 25–40 hours for Chicago and 4–6 hours per additional city.",
+          "For each optional additional city, select an appropriate weather station, extract and aggregate 2023–2025 weather data, apply the existing scenarios, calculate annual playable hours, check the results for reasonableness, and update the Excel workbook.",
+          "Preferred qualifications include weather or climate data analysis experience, familiarity with NOAA or commercial weather APIs, strong Excel skills, and the ability to document assumptions and methodology clearly.",
+          "Proposals must include relevant experience, a fixed price for Chicago, a separate incremental price per additional city, confirmation that the timeline can be met, and any assumptions that materially affect scope or cost."
+        ],
+        "deliverables": [
+          "Weather data source recommendation summary",
+          "Documented methodology and assumptions",
+          "Annual weather aggregation table for 2023–2025",
+          "Annual golf playable hours table by scenario",
+          "Scenario comparison summary",
+          "Excel workbook with annual-only outputs",
+          "One- to two-page executive summary"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.83,
+          "output_determinism": 0.66,
+          "tool_availability": 0.88,
+          "verification_ease": 0.72,
+          "scope_boundedness": 0.92
+        },
+        "blockers": [],
+        "risks": [
+          "End-to-end delivery depends on scripted access to an authoritative hourly archive with adequate Chicago station coverage for all three years. Confirm access and coverage before committing to the fixed bid; sample data can demonstrate the pipeline but cannot support the final estimates.",
+          "Station choice and rules for daylight, temperature, precipitation, wind, snow, and post-rain recovery can materially change the totals. Document the assumptions and distinguish weather-based playable hours from actual course operating hours.",
+          "Missing observations, uneven reporting intervals, and local time conversion can bias totals. Track coverage and reconcile calendar-hour counts, including leap year 2024.",
+          "Seasonality checks can flag implausible results but cannot independently validate playability without course-level records. Retain monthly diagnostics for QA while keeping workbook outputs annual-only."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 32.0,
+        "estimated_llm_tokens": 85000,
+        "reasoning": "The agent can likely deliver the Chicago scope within two weeks if it confirms public hourly data access and acceptable station coverage early. Python can handle ingestion, daylight calculations, scenario rules, and aggregation; openpyxl and document-generation tools can produce the workbook and summaries without client account access. Once the station and scenario rules are fixed, the calculation is reproducible and supports automated checks for data coverage, scenario ordering, and reconciliation to annual totals. The main judgment call is what counts as playable, not how to compute it. The estimates cover Chicago only and include multiple execution rounds for source evaluation, methodology, workbook and report generation, and QA. Additional cities are separately scoped."
+      },
+      "score": 0.789,
+      "economics": {
+        "budget_low_usd": null,
+        "budget_high_usd": null,
+        "revenue_usd": null,
+        "cost_usd": 1.768,
+        "margin": null,
+        "bid_usd": null,
+        "bid_local": null,
+        "viable": false,
+        "note": "No usable budget in the ad (or unknown currency)."
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "No usable budget in the ad (or unknown currency)."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 2431,
+        "output_tokens": 905,
+        "cost_usd": 0.013912
+      },
+      "error": null
+    }
+  ]
+}

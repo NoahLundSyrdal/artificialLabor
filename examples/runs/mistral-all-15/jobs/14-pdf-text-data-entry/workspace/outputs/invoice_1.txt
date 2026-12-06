@@ -1,0 +1,13 @@
+Invoice
+Date: 2026-01-12
+Invoice Number: INV-2824
+Customer: Customer 4
+Address: 859 Main St, Anytown, USA
+DescriptionnnQuantitynUnit PricenAmount
+Item 8nn4nn$22.56nn$90.24
+Item 4nn9nn$17.82nn$160.38
+Item 14nn1nn$12.68nn$12.68
+Item 7nn4nn$55.48nn$221.92
+Item 1nn9nn$27.9nn$251.1
+Total Amount: $736.32
+Thank you for your business!

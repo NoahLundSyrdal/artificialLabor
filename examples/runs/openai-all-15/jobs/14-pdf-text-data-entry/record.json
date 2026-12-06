@@ -1,0 +1,133 @@
+{
+  "id": "14-pdf-text-data-entry",
+  "url": null,
+  "job": {
+    "title": "PDF Text Data Entry",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 12500.0,
+    "budget_max": 37500.0,
+    "currency": "INR",
+    "summary": "The client wants a collection of text-only PDFs transcribed word for word into unformatted TXT files. Each transcription should be checked for typos and missing lines, and each output file should use the original PDF's filename with a .txt extension.",
+    "requirements": [
+      "Transcribe each PDF word for word.",
+      "Double-check for typos and missing lines.",
+      "Use plain text with no formatting.",
+      "Match each source PDF's filename, changing only the extension to .txt.",
+      "Turn the work around promptly."
+    ],
+    "deliverables": [
+      "One plain-text (.txt) file for each supplied PDF."
+    ],
+    "client_provides": [
+      "Source PDF files."
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.92,
+      "output_determinism": 0.85,
+      "tool_availability": 0.92,
+      "verification_ease": 0.72,
+      "scope_boundedness": 0.4
+    },
+    "blockers": [],
+    "risks": [
+      "Neither the file count nor the total page count is known, and 'promptly' gives no firm deadline.",
+      "'Text-only' does not guarantee selectable text. Scanned pages or broken font mappings may require OCR and visual review beyond the stated toolset.",
+      "Headers, footers, line wraps, and end-of-line hyphens can make the intended plain-text output ambiguous. Automated checks can flag anomalies but cannot prove that the PDF text layer matches every visible word."
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 24000,
+    "reasoning": "Likely deliverable end-to-end if the PDFs have intact text layers and straightforward reading order. The agent can build and test the pipeline on sample PDFs now, then extract text page by page from the client files, write one matching UTF-8 TXT per PDF, and check file counts, filenames, blank pages, suspicious characters, and possible omissions using a second extraction method. QA should preserve source typos rather than silently correct them. The estimates assume about 20 PDFs totaling 100 mostly single-column pages and cover a sample run, a production run, and QA with a retry. Confirm page count, text-layer quality, and deadline before committing to a fixed price."
+  },
+  "score": 0.784,
+  "economics": {
+    "budget_low_usd": 150.0,
+    "budget_high_usd": 450.0,
+    "revenue_usd": 150.0,
+    "cost_usd": 0.4992,
+    "margin": 0.9967,
+    "bid_usd": 300.0,
+    "bid_local": "25000 INR",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "### Understanding\nI’ll transcribe each PDF word for word into plain text, preserving the source wording and punctuation without carrying over visual formatting.\n\n### Approach\n- Extract selectable text where available and check it against the visible PDF.\n- Review each page for transcription errors, missing lines, and extraction issues such as broken characters or split words.\n- Verify that every output filename matches its source, changing only `.pdf` to `.txt`.\n\n### Deliverables\nOne unformatted `.txt` file for each supplied PDF.\n\n### Timeline\nEstimated effort: **4 hours**, subject to the total page count and whether any pages require OCR or manual transcription.\n\n### Price\n**₹25,000 INR fixed.**\n\n### Questions for the client\nHow many PDFs and pages are there, and what’s your preferred delivery deadline? Are any pages scanned rather than selectable?",
+  "synthetic_inputs": [
+    "Exchange Notice (desk copy).pdf",
+    "MBR Handover 02.pdf",
+    "Reading room - planning note.pdf"
+  ],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/Exchange Notice (desk copy).txt",
+      "outputs/MBR Handover 02.txt",
+      "outputs/NOTES.md",
+      "outputs/Reading room - planning note.txt"
+    ],
+    "script": "runs/oai/jobs/14-pdf-text-data-entry/workspace/solution.py",
+    "stdout_tail": "Delivered 3 verified TXT files (4 pages) and NOTES.md in ./outputs/.\n",
+    "error": null,
+    "seconds": 21.7
+  },
+  "verification": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "criterion": "One TXT file per supplied PDF",
+        "passed": true,
+        "notes": "All three sample PDFs have a corresponding TXT file. NOTES.md is an allowed handover note, not a deliverable."
+      },
+      {
+        "criterion": "Original filenames with only the extension changed to .txt",
+        "passed": true,
+        "notes": "All three TXT filenames match their source PDFs exactly apart from the extension."
+      },
+      {
+        "criterion": "Plain text with no added formatting",
+        "passed": true,
+        "notes": "All three TXT files decode as plain text without binary controls. No page labels or other formatting were added."
+      },
+      {
+        "criterion": "Verbatim transcription without introduced typos or missing lines",
+        "passed": true,
+        "notes": "All 444 words across four pages match in order. The transcription preserves the source spelling “adress,” the blank receipt-number field, and the repeated spare-key line."
+      },
+      {
+        "criterion": "Double-check the transcriptions",
+        "passed": true,
+        "notes": "The script compares two independent text extractions page by page and checks the saved files. The delivered text also passed the automated source comparison. These are automated checks, not a visual proofread."
+      },
+      {
+        "criterion": "Reusable on the client's text-only PDFs without code changes",
+        "passed": true,
+        "notes": "The script discovers PDFs and derives TXT filenames dynamically; it does not hard-code the samples. It flags extraction disagreements for review. The client's real PDFs have not been supplied or tested."
+      }
+    ],
+    "summary": "Accept the sample delivery as is. All three required TXT files are present, correctly named, and verified against the supplied samples. Turnaround cannot be assessed because no deadline or delivery timestamps were provided, so it is not scored.",
+    "automated_checks": "FAIL: One TXT file per supplied PDF - 3 source PDFs; 3 TXT files among 4 delivered files\nFAIL: Original filenames with only the extension changed to .txt - missing=[]; unexpected=['NOTES.md']\nPASS: Plain-text files - 3 files decode as text without binary controls\nPASS: Verbatim transcription without introduced typos or missing lines - all 444 words across 4 pages match in order, including repetitions; no added or omitted text"
+  },
+  "qa_history": [
+    1.0
+  ],
+  "usage": {
+    "calls": 7,
+    "input_tokens": 9575,
+    "output_tokens": 5039,
+    "cost_usd": 0.20529
+  },
+  "error": null
+}

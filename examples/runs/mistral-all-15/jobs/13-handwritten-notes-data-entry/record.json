@@ -1,0 +1,82 @@
+{
+  "id": "13-handwritten-notes-data-entry",
+  "url": null,
+  "job": {
+    "title": "Data Entry from Handwritten Notes",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 10.0,
+    "budget_max": 30.0,
+    "currency": "USD",
+    "summary": "The client needs handwritten notes transcribed into Microsoft Word with clearly formatted tables. Accuracy is prioritized over speed, and the freelancer must provide steady progress updates. Ambiguous handwriting should be flagged for clarification.",
+    "requirements": [
+      "Transcribe handwritten notes into Microsoft Word",
+      "Present data in clearly formatted tables",
+      "Capture all information exactly as written",
+      "Place entries into correct columns",
+      "Check for spelling consistency",
+      "Provide steady, reliable progress updates",
+      "Use simple table styles with bold headings and left-aligned entries",
+      "Leave highlighted comments for unclear handwriting instead of guessing"
+    ],
+    "deliverables": [
+      "A single .docx file containing all entries in tidy, uniform tables",
+      "A short change log noting any ambiguous words flagged for review"
+    ],
+    "client_provides": [
+      "Collection of handwritten notes"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.8,
+      "output_determinism": 0.3,
+      "tool_availability": 0.9,
+      "verification_ease": 0.4,
+      "scope_boundedness": 0.7
+    },
+    "blockers": [
+      "Cannot process handwritten notes (requires visual/OCR input the agent cannot perform without image files)"
+    ],
+    "risks": [
+      "Handwriting ambiguity cannot be resolved without human clarification",
+      "Table structure may be unclear from handwritten notes",
+      "Spelling consistency checks require human judgment for context"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 4.0,
+    "estimated_llm_tokens": 0,
+    "reasoning": "The task requires processing handwritten notes, which the agent cannot do without image files. Even with images, OCR of handwriting is error-prone and would require human verification. The output (Word tables) is deterministic only if the input is perfectly clear, which is unlikely. Verification would require comparing the output to the original notes, which the agent cannot do without the files. The scope is bounded but the core task is not feasible for the agent as described."
+  },
+  "score": 0.6,
+  "economics": {
+    "budget_low_usd": 10.0,
+    "budget_high_usd": 30.0,
+    "revenue_usd": 10.0,
+    "cost_usd": 0.0,
+    "margin": 1.0,
+    "bid_usd": 20.0,
+    "bid_local": "20 USD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Blocker: Cannot process handwritten notes (requires visual/OCR input the agent cannot perform without image files)"
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1889,
+    "output_tokens": 533,
+    "cost_usd": 0.0018216
+  },
+  "error": null
+}

@@ -1,0 +1,85 @@
+{
+  "id": "10-excel-spreadsheet-dashboard",
+  "url": null,
+  "job": {
+    "title": "Excel Spreadsheet Dashboard",
+    "status": "awarded",
+    "pricing": "fixed",
+    "budget_min": 350.0,
+    "budget_max": 350.0,
+    "currency": "GBP",
+    "summary": "The client wants a two-sheet Excel workbook that generates weekly and monthly reports from case data exported from an internal system. The dashboard should update automatically as weekly data is appended, default to the previous week, and let users switch to the previous month or a custom date range. It should summarize case profitability, fees, and completed cases in a polished layout using the company's colors.",
+    "requirements": [
+      "Expert experience level.",
+      "Use the first worksheet for the dashboard and the second for exported data appended each week.",
+      "Support a year's worth of data without manual changes to formulas or selection ranges.",
+      "Provide a date-range control for the previous week, previous month, or a custom range, and update the dashboard charts and tables when the selection changes.",
+      "Use completed cases from the selected period as the basis for the dashboard charts and summary tables.",
+      "Provide filter buttons beside mortgage type and advisor entries that filter the completed cases table to the selected entry.",
+      "Use the company's colors and the rough mockup as a layout reference."
+    ],
+    "deliverables": [
+      "A two-sheet Excel workbook with an automatically updating dashboard and a worksheet for pasted source data.",
+      "A pie chart counting profitable and non-profitable cases.",
+      "A stacked financial forecast chart showing monthly fees and extras as cumulative financial-year totals, with a configurable financial target line.",
+      "A mortgage-type summary table showing case count, total, and average.",
+      "An advisor summary table showing total case count, profitable and non-profitable case counts, total fees, and average fee per case.",
+      "A filterable table listing all cases completed during the selected period."
+    ],
+    "client_provides": [
+      "Case data exported from an internal system.",
+      "A rough dashboard mockup."
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.76,
+      "output_determinism": 0.67,
+      "tool_availability": 0.73,
+      "verification_ease": 0.65,
+      "scope_boundedness": 0.81
+    },
+    "blockers": [],
+    "risks": [
+      "The requested buttons beside each mortgage type and advisor are the main feasibility risk. Dropdowns can filter the detail list without macros, but they do not meet the literal button requirement. Confirm the target Excel version and whether the client will accept dropdowns or permit macros before committing.",
+      "Confirm the export columns, completion-date field, profitability rule, week boundaries, financial-year start, and whether the forecast projects future fees or only accumulates actuals against the target.",
+      "Python can check workbook structure and independently calculate expected totals, but final QA in the target Excel version is needed to verify recalculation, chart refresh, filter behavior, and table expansion after a weekly paste.",
+      "Final layout and colors depend on the client's mockup and branding. The £350 fixed budget is plausible for a formula-driven workbook with agreed controls, but leaves little room for custom button development or revisions."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 14.0,
+    "estimated_llm_tokens": 45000,
+    "reasoning": "Likely deliverable at acceptable quality if the client agrees to macro-free filter controls and uses a compatible Excel version. The agent can prototype both sheets on realistic sample data, use an Excel Table to extend source references as rows are appended, and drive summaries and charts from the selected dates. It can then adapt the workbook to the real export and mockup; those files are needed for final acceptance, not to start. Literal per-entry buttons and final Excel behavior remain unverified, so the agent should not promise exact interaction parity before confirming the controls and testing in Excel."
+  },
+  "score": 0.717,
+  "economics": {
+    "budget_low_usd": 444.5,
+    "budget_high_usd": 444.5,
+    "revenue_usd": 444.5,
+    "cost_usd": 0.936,
+    "margin": 0.9979,
+    "bid_usd": 444.5,
+    "bid_local": "350 GBP",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 2328,
+    "output_tokens": 900,
+    "cost_usd": 0.013656
+  },
+  "error": null
+}

@@ -1,0 +1,72 @@
+{
+  "id": "12-google-sheets-indirect-validation",
+  "url": null,
+  "job": {
+    "title": "Google Sheets Data Validation + INDIRECT expert – 10-minute fix",
+    "status": "awarded",
+    "pricing": "unknown",
+    "budget_min": null,
+    "budget_max": null,
+    "currency": null,
+    "summary": "The client needs a dependent dropdown in column C of a Google Sheets costing template that uses the named range indicated by the section in column B. Using INDIRECT in the 'Dropdown (from a range)' validation rule returns 'Please enter a valid range,' so the client wants a paste-ready formula or a tiny workaround.",
+    "requirements": [
+      "Know the current 2025 Google Sheets data validation quirks.",
+      "Keep the response brief and omit lengthy explanations."
+    ],
+    "deliverables": [
+      "One exact formula to paste, or a tiny workaround that makes the dependent dropdown work."
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.93,
+      "output_determinism": 0.72,
+      "tool_availability": 0.8,
+      "verification_ease": 0.45,
+      "scope_boundedness": 0.94
+    },
+    "blockers": [],
+    "risks": [
+      "The native dropdown rule may reject INDIRECT even when the formula works in a cell, making a helper range necessary.",
+      "A workaround tested conceptually on one row may not carry down correctly if validation references do not shift as expected.",
+      "An exact paste-ready formula depends on the starting row, the mapping from section labels to named ranges, and possibly the sheet locale."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 0.25,
+    "estimated_llm_tokens": 6500,
+    "reasoning": "The agent can deliver a brief, usable workaround by resolving each row's named range in helper cells and pointing the dropdown rule at those cells. It can start with sample names and explicit cell assumptions; no file or account access is required for the requested instructions. Python cannot verify Google Sheets' current validation behavior or how a rule carries down in the live template, so the client would need to confirm those details."
+  },
+  "score": 0.757,
+  "economics": {
+    "budget_low_usd": null,
+    "budget_high_usd": null,
+    "revenue_usd": null,
+    "cost_usd": 0.1352,
+    "margin": null,
+    "bid_usd": null,
+    "bid_local": null,
+    "viable": false,
+    "note": "No usable budget in the ad (or unknown currency)."
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Job is already awarded.",
+      "No usable budget in the ad (or unknown currency)."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1719,
+    "output_tokens": 484,
+    "cost_usd": 0.008278
+  },
+  "error": null
+}

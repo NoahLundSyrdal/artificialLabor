@@ -1,0 +1,31 @@
+id,event_type_id,event_date,event_time,celestial_body_id,zodiac_sign_id,description,significance,visibility
+1,1,2024-04-08,18:17:00,1,1,Total solar eclipse visible across North America,Major - New beginnings and transformation,North America
+2,2,2024-03-25,07:00:00,2,2,Penumbral lunar eclipse,Moderate - Relationship insights,Europe/Africa/Americas
+3,3,2024-04-01,,3,1,Mercury stations retrograde,Communication disruptions begin,Global
+4,4,2024-04-25,,3,1,Mercury stations direct,Communication clarity returns,Global
+5,5,2024-04-05,00:00:00,4,1,Venus enters Aries,Passionate romantic energy,Global
+6,6,2024-04-30,00:00:00,5,1,Mars enters home sign Aries,Heightened energy and drive,Global
+7,7,2024-05-25,00:00:00,6,3,Jupiter enters Gemini for 1 year,Expansion in communication and learning,Global
+8,8,2024-06-29,,7,4,Saturn stations retrograde,Review of boundaries and responsibilities,Global
+9,1,2024-10-02,18:45:00,1,2,Annular solar eclipse,Major - Partnership focus,South America
+10,2,2024-09-18,02:34:00,2,4,Partial lunar eclipse,Moderate - Spiritual insights,Americas/Europe/Africa
+11,3,2024-08-05,,3,5,Mercury stations retrograde in home sign,Detailed review and analysis period,Global
+12,4,2024-08-28,,3,6,Mercury stations direct,Forward momentum resumes,Global
+13,9,2024-03-01,,4,1,Venus stations retrograde,Review of values and relationships,Global
+14,10,2024-04-12,,4,4,Venus stations direct,Relationship clarity emerges,Global
+15,11,2024-12-06,,5,6,Mars stations retrograde,Action review period begins,Global
+16,12,2024-07-02,,8,4,Neptune stations retrograde,Dreams and illusions under review,Global
+17,13,2024-01-20,00:00:00,9,7,Pluto re-enters Aquarius,Generational transformation continues,Global
+18,14,2024-01-11,11:57:00,2,8,New Moon in Capricorn,Setting career intentions,Global
+19,15,2024-01-25,17:54:00,2,6,Full Moon in Leo,Creative expression peaks,Global
+20,14,2024-02-09,22:59:00,2,7,New Moon in Aquarius,Innovation and community focus,Global
+21,15,2024-02-24,12:30:00,2,5,Full Moon in Virgo,Health and routine awareness,Global
+22,16,2024-10-09,,6,3,Jupiter stations retrograde,Inward expansion of knowledge,Global
+23,17,2024-09-01,,10,9,Uranus stations retrograde,Revolutionary changes internalized,Global
+24,18,2024-03-20,03:06:00,1,1,Sun enters Aries - Vernal Equinox,Astrological New Year begins,Global
+25,19,2024-06-20,20:51:00,1,10,Sun enters Cancer - Summer Solstice,Peak of light in Northern Hemisphere,Global
+26,20,2024-09-22,12:44:00,1,2,Sun enters Libra - Autumnal Equinox,Balance of light and dark,Global
+27,21,2024-12-21,09:20:00,1,8,Sun enters Capricorn - Winter Solstice,Shortest day in Northern Hemisphere,Global
+28,3,2024-11-25,,3,11,Mercury stations retrograde,Travel and belief systems under review,Global
+29,4,2024-12-15,,3,11,Mercury stations direct,Holiday communication improves,Global
+30,22,2024-11-15,,7,4,Saturn stations direct,Responsibilities move forward,Global

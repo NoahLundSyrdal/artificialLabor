@@ -1,0 +1,178 @@
+{
+  "id": "05-astrology-event-database",
+  "url": null,
+  "job": {
+    "title": "Astrology Event Database & Interface",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 12500.0,
+    "budget_max": 37500.0,
+    "currency": "INR",
+    "summary": "The client needs a clean, portable MySQL database for astrological event data (eclipses, planetary ingresses, retrogrades) with a normalized schema, ERD, and keys. A simple HTML/CSS/vanilla JavaScript data-entry interface is required, including forms for adding, editing, and deleting events, and a lightweight search by event type. Export and portability features (SQL/CSV dumps, migration notes, and seeding scripts) are also needed.",
+    "requirements": [
+      "Normalized MySQL database schema with keys, indexes, and ERD",
+      "Pure HTML/CSS with vanilla JavaScript for the interface",
+      "PHP helper for form handling (optional)",
+      "Pages must load as plain HTML for basic web hosting",
+      "Form to add, edit, and delete individual events (date, time, event type, brief notes)",
+      "Lightweight search console with dropdown for event type and chronological results",
+      "No heavy frameworks",
+      "Must work on a modest shared host without timeouts"
+    ],
+    "deliverables": [
+      "MySQL database schema with normalized tables",
+      "ERD (Entity-Relationship Diagram)",
+      "HTML data-entry interface with forms for CRUD operations",
+      "Search functionality by event type",
+      ".sql file ready for import",
+      "CSV dump of the data",
+      "Brief how-to notes for moving data to another engine (e.g., pg_dump, sqlite3 import)",
+      "Scripts used for seeding sample data"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.95,
+      "output_determinism": 0.9,
+      "tool_availability": 0.95,
+      "verification_ease": 0.95,
+      "scope_boundedness": 0.9
+    },
+    "blockers": [],
+    "risks": [
+      "PHP form handling may require additional validation if client expects server-side logic beyond basic CRUD",
+      "Shared hosting constraints (e.g., PHP version, MySQL permissions) may cause edge cases not reproducible in local testing",
+      "ERD generation may require manual tweaks for aesthetics (e.g., layout, colors) if client expects a polished diagram"
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 20.0,
+    "estimated_llm_tokens": 40000,
+    "reasoning": "The task is highly deterministic with clear deliverables (schema, ERD, HTML/JS interface, SQL/CSV exports). The agent can generate all components programmatically: (1) MySQL schema and seed data from the provided CSV and brief.json, (2) ERD using Python libraries (e.g., graphviz or matplotlib), (3) HTML/CSS/JS interface with vanilla JS for CRUD and search, (4) SQL/CSV exports and migration notes. Verification is straightforward (SQL import, query checks, form testing). The only minor risks are PHP edge cases (optional) and ERD aesthetics, but these are manageable. The client's CSV is not a blocker; the agent can start with sample data and adapt later. Token estimate accounts for multiple iterations (schema design, interface development, testing, and QA)."
+  },
+  "score": 0.93,
+  "economics": {
+    "budget_low_usd": 150.0,
+    "budget_high_usd": 450.0,
+    "revenue_usd": 150.0,
+    "cost_usd": 0.0234,
+    "margin": 0.9998,
+    "bid_usd": 300.0,
+    "bid_local": "25000 INR",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal: Astrology Event Database & Interface**\n\n### Understanding\nWill build a normalized MySQL database for astrological events with a lightweight HTML/CSS/JS interface for CRUD operations and search. Focus on portability, simplicity, and compatibility with shared hosting.\n\n### Approach\n- Design normalized schema (tables: `events`, `event_types`) with keys/indexes.\n- Generate ERD (manual tweaks for clarity).\n- Build plain HTML/JS forms for add/edit/delete/search (no frameworks).\n- Include PHP helper for form handling (basic validation).\n- Provide SQL/CSV dumps, migration notes, and seeding scripts.\n\n### Deliverables\n- Schema + ERD\n- CRUD interface + search\n- `.sql`/CSV files\n- Migration/seeding scripts\n\n### Timeline\n20 hours (2–3 weeks, part-time).\n\n### Price\n25,000 INR (fixed).\n\n### Questions\n- Should the search support date ranges?\n- Preferred ERD format (e.g., PNG, SVG, or editable file)?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 4,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/astrology_events.db",
+      "outputs/erd.png",
+      "outputs/events.php",
+      "outputs/events.sql",
+      "outputs/events_export.csv",
+      "outputs/index.html",
+      "outputs/migration_notes.md"
+    ],
+    "script": "runs/full4/jobs/05-astrology-event-database/workspace/solution.py",
+    "stdout_tail": "Deliverables created successfully in ./outputs/\n- MySQL database schema: 22 event types, 10 celestial bodies, 11 zodiac signs, 30 events\n- ERD image: erd.png\n- HTML interface: index.html\n- PHP helper: events.php\n- SQL dump: events.sql\n- CSV dump: events_export.csv\n- Migration notes: migration_notes.md\n- NOTES.md: NOTES.md\n",
+    "error": null,
+    "seconds": 130.9
+  },
+  "verification": {
+    "passed": false,
+    "score": 0.7333333333333333,
+    "checks": [
+      {
+        "criterion": "MySQL database schema with normalized tables",
+        "passed": true,
+        "notes": "All required tables (event_types, celestial_bodies, zodiac_signs, events) are present and normalized."
+      },
+      {
+        "criterion": "ERD (Entity-Relationship Diagram)",
+        "passed": false,
+        "notes": "ERD image (erd.png) exists but is a low-quality placeholder with no meaningful diagram content. Fails to meet professional standards."
+      },
+      {
+        "criterion": "HTML data-entry interface with forms for CRUD operations",
+        "passed": true,
+        "notes": "index.html contains CRUD forms for adding, editing, and deleting events with all required fields."
+      },
+      {
+        "criterion": "Search functionality by event type",
+        "passed": true,
+        "notes": "Search console with event type dropdown and chronological results is implemented in index.html."
+      },
+      {
+        "criterion": ".sql file ready for import",
+        "passed": false,
+        "notes": "events.sql exists but fails to import cleanly into MySQL due to syntax error near 'DATABASE'."
+      },
+      {
+        "criterion": "CSV dump of the data",
+        "passed": true,
+        "notes": "events_export.csv contains all 30 seed events with correct columns and data."
+      },
+      {
+        "criterion": "Brief how-to notes for moving data to another engine",
+        "passed": true,
+        "notes": "migration_notes.md contains instructions for PostgreSQL and SQLite migration."
+      },
+      {
+        "criterion": "Scripts used for seeding sample data",
+        "passed": true,
+        "notes": "events.sql contains INSERT INTO statements for all seed data."
+      },
+      {
+        "criterion": "SQL imports cleanly into fresh MySQL instance",
+        "passed": false,
+        "notes": "Automated check failed: syntax error near 'DATABASE' in events.sql."
+      },
+      {
+        "criterion": "All 30 seed events queryable",
+        "passed": true,
+        "notes": "Automated check confirmed all 30 events are present in the events table."
+      },
+      {
+        "criterion": "Search by event type returns correct filtered results",
+        "passed": true,
+        "notes": "Automated check confirmed Solar Eclipse events are correctly filtered."
+      },
+      {
+        "criterion": "CRUD operations work via HTML interface",
+        "passed": true,
+        "notes": "index.html contains all required CRUD forms and JavaScript logic."
+      },
+      {
+        "criterion": "Foreign key constraints enforced",
+        "passed": false,
+        "notes": "Automated check failed: foreign key constraints are not enforced in the delivered schema."
+      }
+    ],
+    "summary": "Delivery fails due to critical issues: SQL dump does not import cleanly into MySQL (syntax error), and foreign key constraints are not enforced. The ERD is a low-quality placeholder. Other deliverables and functionality are present and mostly correct.",
+    "automated_checks": "PASS: MySQL database schema with normalized tables - event_types table found\nPASS: MySQL database schema with normalized tables - celestial_bodies table found\nPASS: MySQL database schema with normalized tables - zodiac_signs table found\nPASS: MySQL database schema with normalized tables - events table found\nPASS: ERD (Entity-Relationship Diagram) - erd.png file found\nPASS: HTML data-entry interface with forms for CRUD operations - index.html file found with CRUD forms\nPASS: Search functionality by event type - Search Events section found in index.html\nPASS: .sql file ready for import - events.sql file found with CREATE TABLE and INSERT INTO statements\nPASS: CSV dump of the data - events_export.csv file found with 30 data rows\nPASS: Brief how-to notes for moving data to another engine - migration_notes.md file found with PostgreSQL and SQLite migration notes\nPASS: Scripts used for seeding sample data - events.sql file found with INSERT INTO statements\nFAIL: SQL imports cleanly into fresh MySQL instance - near \"DATABASE\": syntax error\nPASS: All 30 seed events queryable - 30 events found in the events table\nPASS: Search by event type returns correct filtered results - Solar Eclipse events found\nPASS: CRUD operations work via HTML interface - index.html file found with CRUD forms\nFAIL: Foreign key constraints enforced - Foreign key constraint not enforced"
+  },
+  "qa_history": [
+    0.7333333333333333,
+    0.7333333333333333,
+    0.7333333333333333
+  ],
+  "usage": {
+    "calls": 15,
+    "input_tokens": 134720,
+    "output_tokens": 49335,
+    "cost_usd": 0.09449500000000001
+  },
+  "error": null
+}

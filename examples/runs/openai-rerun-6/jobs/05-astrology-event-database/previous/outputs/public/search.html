@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event chronology · Event Atlas</title><link rel="stylesheet" href="style.css"><script src="atlas.js" defer></script></head>
+<body><header><strong>☉ &nbsp; Event Atlas</strong><nav><a href="search.html">Chronology</a><a href="index.html">Add event</a></nav></header>
+<main><small>OBSERVATION REGISTER &nbsp; / &nbsp; 02</small><h1>Event chronology</h1>
+<p>Filter the register by category or inclusive date range. Select an ID to open the editor.</p>
+<form id="filters"><fieldset class="grid"><legend>Search register</legend>
+<label>Category<select name="type"></select></label><label>From<input type="date" name="from"></label>
+<label>Through<input type="date" name="to"></label></fieldset></form>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Category</th><th>Body</th><th>Sign</th><th>Notes</th><th>Significance</th><th>Visibility</th>
+</tr></thead><tbody id="results"></tbody></table></div><button id="more" hidden>Next 50 →</button>
+<p id="msg" role="status" aria-live="polite">Connecting to database…</p><noscript>Enable JavaScript to use the database.</noscript></main></body></html>

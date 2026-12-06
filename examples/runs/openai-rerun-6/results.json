@@ -1,0 +1,962 @@
+{
+  "usage": {
+    "calls": 45,
+    "input_tokens": 194623,
+    "output_tokens": 100136,
+    "cost_usd": 4.375437999999999
+  },
+  "jobs": [
+    {
+      "id": "01-sales-data-visualization",
+      "url": null,
+      "job": {
+        "title": "Sales Data Visualization",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 100.0,
+        "budget_max": 400.0,
+        "currency": "INR",
+        "summary": "The client wants a freelancer to create pie charts and bar graphs using sales data from an Excel sheet. The data should be grouped by individual product so the charts show revenue by product.",
+        "requirements": [
+          "Visualize revenue by product",
+          "Group data by individual products"
+        ],
+        "deliverables": [
+          "Pie charts",
+          "Bar graphs"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.98,
+          "output_determinism": 0.94,
+          "tool_availability": 1.0,
+          "verification_ease": 0.94,
+          "scope_boundedness": 0.99
+        },
+        "blockers": [],
+        "risks": [
+          "The CSV contents have not been inspected. Missing or nonnumeric revenue, inconsistent product names, or a product count other than 10 would need to be flagged rather than silently corrected.",
+          "Negative product-level totals or a nonpositive grand total would make the requested pie chart invalid.",
+          "Label readability can be checked with rendered text bounds and overlap tests, but those checks do not fully replace visual review."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 0.75,
+        "estimated_llm_tokens": 14000,
+        "reasoning": "The agent can deliver both named PNGs end-to-end with pandas and matplotlib, provided the supplied CSV supports the requested aggregation and pie chart. The brief resolves the ad's Excel-versus-CSV ambiguity and fixes the grouping, metric, output formats, and filenames. Both charts can use the same product-level totals, with QA checks for 10 products, reconciliation to the source revenue total, and agreement between the plotted values and the aggregation. A pie legend and horizontal bars reduce label crowding. The token estimate covers file preview, a complete script, one execution round trip, QA, and a minor revision."
+      },
+      "score": 0.967,
+      "economics": {
+        "budget_low_usd": 1.2,
+        "budget_high_usd": 4.8,
+        "revenue_usd": 0.9,
+        "cost_usd": 0.2912,
+        "margin": 0.6764,
+        "bid_usd": 2.25,
+        "bid_local": "250 INR/hour x ~0.75h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nYou need pie charts and bar graphs that show revenue by product. I’ll sum revenue across all sales rows for each product so both chart types use the same totals.\n\n### Approach\n- Check for missing or nonnumeric revenue, inconsistent product names, and a product count other than the expected 10. I’ll flag discrepancies rather than silently correcting them.\n- Use bar graphs to compare product totals and pie charts to show each product’s share of total revenue. If any product total is negative or the grand total is zero or negative, I’ll flag why a pie chart wouldn’t be valid.\n- Visually review the finished charts for readable labels and overlap.\n\n### Deliverables\nRevenue-by-product bar graphs and, if the totals support them, pie charts.\n\n### Timeline\nApproximately 45 minutes after receiving the sales file, assuming no data issues need clarification.\n\n### Price\n₹250/hour × 0.75 hours = **₹187.50 estimated**.",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/revenue_by_product_bar.png",
+          "outputs/revenue_by_product_pie.png"
+        ],
+        "script": "runs/oai2/jobs/01-sales-data-visualization/workspace/solution.py",
+        "stdout_tail": "Wrote two charts and NOTES.md to outputs/ | 10 products | Total revenue: 120,822.94\n",
+        "error": null,
+        "seconds": 26.9
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Pie chart delivered as revenue_by_product_pie.png",
+            "passed": true,
+            "notes": "The file decodes as a 2160 × 1260 PNG and shows revenue share by product in a doughnut-style pie chart."
+          },
+          {
+            "criterion": "Bar graph delivered as revenue_by_product_bar.png",
+            "passed": true,
+            "notes": "The file decodes as a 2160 × 1260 PNG and shows horizontal bars ranked by product revenue."
+          },
+          {
+            "criterion": "Pie chart slices sum to total revenue",
+            "passed": true,
+            "notes": "The ten legend amounts sum to 120,822.94, matching the source total shown at the center. The script checks each wedge angle against its product's share. Displayed percentages sum to 99.9% because they are rounded to one decimal place."
+          },
+          {
+            "criterion": "Bar chart values match product-level revenue aggregations",
+            "passed": true,
+            "notes": "All ten displayed bar values match the sums of the CSV revenue field grouped by product_name."
+          },
+          {
+            "criterion": "All 10 products are represented in both charts",
+            "passed": true,
+            "notes": "The pie chart has ten distinct slices with matching legend entries, and the bar chart has ten distinct bars."
+          },
+          {
+            "criterion": "Labels are readable and accurate",
+            "passed": true,
+            "notes": "Product names match the CSV and are legible in the pie legend and on the bar chart. Revenue annotations are also legible."
+          }
+        ],
+        "summary": "Accept as delivered. Both required PNGs show revenue grouped by individual product, include all 10 products, and reconcile to 120,822.94.",
+        "automated_checks": "PASS: Required pie PNG - revenue_by_product_pie.png decoded at 2160x1260\nPASS: Required bar PNG - revenue_by_product_bar.png decoded at 2160x1260\nFAIL: Pie chart represents ten products - could not measure a coherent set of filled pie sectors\nPASS: Bar graph represents ten products - measured 10 distinct bars\nFAIL: Readable and accurate pie product labels - Tesseract OCR unavailable; visible labels cannot be verified\nFAIL: Readable and accurate bar product labels - Tesseract OCR unavailable; visible labels cannot be verified\nFAIL: Pie slices distribute the total revenue by product - could not measure a coherent set of filled pie sectors\nFAIL: Bar values match revenue summed per product - Tesseract OCR unavailable; visible labels cannot be verified"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 6,
+        "input_tokens": 16208,
+        "output_tokens": 8207,
+        "cost_usd": 0.332568
+      },
+      "error": null
+    },
+    {
+      "id": "02-pdf-word-data-entry",
+      "url": null,
+      "job": {
+        "title": "PDF-Word Data Entry Conversion",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 750.0,
+        "budget_max": 1250.0,
+        "currency": "INR",
+        "summary": "The client needs text from PDF and Word files copied accurately into an Excel template for analysis. Each batch must be checked for typos, correct column placement, consistent formatting, and overall accuracy. Work arrives in small batches, and the freelancer can bill hourly or per file.",
+        "requirements": [
+          "Basic Excel skills; advanced formulas are not required",
+          "Accurate text entry and attention to detail",
+          "Follow the template's exact column order",
+          "Check for typos, consistency, and basic formatting",
+          "Deliver on or before the agreed deadline",
+          "Communicate promptly and reliably"
+        ],
+        "deliverables": [
+          "A completed, error-free Excel template for each assignment, ready for analysis"
+        ],
+        "client_provides": [
+          "Source PDF or Word documents",
+          "An Excel template showing the exact column order"
+        ],
+        "recurring": true
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.84,
+          "output_determinism": 0.79,
+          "tool_availability": 0.87,
+          "verification_ease": 0.75,
+          "scope_boundedness": 0.58
+        },
+        "blockers": [],
+        "risks": [
+          "Scanned or low-quality PDFs may require OCR and visual review that the available tools cannot reliably provide. Complex layouts can also scramble text order.",
+          "The template establishes column order, but examples may be needed to resolve ambiguous field mappings and distinguish source typos to preserve from typos to correct.",
+          "Batch size, document mix, turnaround expectations, and recurrence cadence are unspecified. The agent can handle agreed batches but cannot guarantee daily availability."
+        ],
+        "needs_client_files": true,
+        "estimated_human_hours": 2.0,
+        "estimated_llm_tokens": 24000,
+        "reasoning": "The agent can deliver a typical small batch end-to-end if the PDFs contain extractable text, the Word files are .docx, and the source-to-column mapping is clear. It can demonstrate the workflow on sample data now; actual delivery requires the source files and Excel template. It can populate the template without changing its column order or existing formatting, then reconcile row counts and field values against the source and flag ambiguous entries rather than guessing. Automated checks can catch many transcription and formatting errors but cannot guarantee an error-free result on poorly extracted documents. The estimates cover one initial small batch, including sample setup, a run on client files, and QA with one retry; they do not cover the open-ended recurring engagement."
+      },
+      "score": 0.777,
+      "economics": {
+        "budget_low_usd": 9.0,
+        "budget_high_usd": 15.0,
+        "revenue_usd": 18.0,
+        "cost_usd": 0.4992,
+        "margin": 0.9723,
+        "bid_usd": 24.0,
+        "bid_local": "1000 INR/hour x ~2h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nI’ll transfer text from your PDF and Word files into your Excel template, keeping the exact column order and formatting so each batch is ready for analysis.\n\n### Approach\n- Map the source text to the template fields and flag any unclear matches rather than guessing.\n- Compare the completed sheet against the source to catch omissions, transcription errors, and misplaced entries.\n- Check formatting consistency and flag unreadable text in scanned PDFs or apparent typos in the source.\n\n### Deliverables\nOne completed, quality-checked Excel workbook per batch, with a brief note on any items that need clarification.\n\n### Timeline\nI estimate **2 hours for the first batch**, subject to file count and readability. I’ll confirm the deadline before starting and flag any issues that could affect it.\n\n### Price\n**₹1,000/hour**, estimated at **₹2,000 for the first batch**.\n\n### Questions for the client\n- Could you share the Excel template, one representative source file, and the first batch’s file count and deadline?\n- Should apparent typos in the source be preserved as written or corrected and noted?",
+      "synthetic_inputs": [
+        "06A_Counter_Vouchers.pdf",
+        "06A_Desk_Addendum.docx",
+        "Branch_Expense_Entry_Template.xlsx"
+      ],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/Branch_Expense_Entry_Template_Completed.xlsx",
+          "outputs/NOTES.md"
+        ],
+        "script": "runs/oai2/jobs/02-pdf-word-data-entry/workspace/solution.py",
+        "stdout_tail": "Delivered 15 vouchers; 1 repeat(s) removed. See outputs/Branch_Expense_Entry_Template_Completed.xlsx.\n",
+        "error": null,
+        "seconds": 36.8
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Completed Excel workbook",
+            "passed": true,
+            "notes": "The delivered .xlsx opened successfully. NOTES.md is supplementary."
+          },
+          {
+            "criterion": "Template sheet and exact column order",
+            "passed": true,
+            "notes": "The 'Expense Register' sheet retains all nine template headers in their original order."
+          },
+          {
+            "criterion": "Source-to-register row count",
+            "passed": true,
+            "notes": "Nine PDF entries plus seven DOCX entries minus one identical repeat yield 15 data rows. The workbook reports 16 rows including the header."
+          },
+          {
+            "criterion": "Voucher coverage and uniqueness",
+            "passed": true,
+            "notes": "The batch covers BV-26-0317 through BV-26-0331. BV-26-0325 matches across both sources and is counted once. BV-26-0331 is beyond the displayed preview, not missing from the reported row count."
+          },
+          {
+            "criterion": "Source fidelity: Voucher ID",
+            "passed": true,
+            "notes": "Visible IDs match the sources; the script writes IDs directly and checks them after reopening the workbook."
+          },
+          {
+            "criterion": "Source fidelity: Expense Date",
+            "passed": true,
+            "notes": "Mixed date formats are converted to Excel dates; slash dates are interpreted as day/month/year."
+          },
+          {
+            "criterion": "Source fidelity: Branch",
+            "passed": true,
+            "notes": "The case-only variant 'copper square' is standardized to 'Copper Square', as spelled elsewhere in the source."
+          },
+          {
+            "criterion": "Source fidelity: Supplier",
+            "passed": true,
+            "notes": "Visible supplier names match the sources, with no supplier correction reported."
+          },
+          {
+            "criterion": "Source fidelity: Description",
+            "passed": true,
+            "notes": "Visible descriptions match the sources, including punctuation and quantities."
+          },
+          {
+            "criterion": "Source fidelity: Category",
+            "passed": true,
+            "notes": "'Stationrey' is corrected to 'Stationery', the category used elsewhere for the same item."
+          },
+          {
+            "criterion": "Source fidelity: Amount (INR)",
+            "passed": true,
+            "notes": "Currency prefixes and grouping separators are removed without changing the amounts; Excel stores the values as numbers."
+          },
+          {
+            "criterion": "Source fidelity: Payment Mode",
+            "passed": true,
+            "notes": "'Bank transfer' is standardized to 'Bank Transfer' without changing the payment method."
+          },
+          {
+            "criterion": "Source fidelity: Remarks",
+            "passed": true,
+            "notes": "Visible remarks match the sources, and empty remarks are left blank."
+          },
+          {
+            "criterion": "Batch expense total",
+            "passed": true,
+            "notes": "The 15 distinct source vouchers sum to INR 19,063.50, matching the reconciliation note."
+          },
+          {
+            "criterion": "Typo correction and categorical consistency",
+            "passed": true,
+            "notes": "The consistency check passed, and the handover note documents the spelling and case changes."
+          },
+          {
+            "criterion": "Analysis-ready cell formatting",
+            "passed": true,
+            "notes": "The automated check confirmed uniform Excel date and INR number formats and retained template formatting."
+          },
+          {
+            "criterion": "Formula and cell error integrity",
+            "passed": true,
+            "notes": "The template requires no formulas, and the automated check found no formulas or errors in the entered data."
+          },
+          {
+            "criterion": "Unchanged rerun on sample-compatible batches",
+            "passed": true,
+            "notes": "The script discovers input files and maps columns from the template headers rather than hard-coding sample filenames or voucher rows. It requires extractable PDF text or DOCX files in the supported labelled structure and a blank matching .xlsx template."
+          }
+        ],
+        "summary": "Accept the sample delivery as is. The completed Excel template reconciles to 15 distinct vouchers totaling INR 19,063.50 after one identical repeat was removed. The script can be rerun without edits for batches that use the same source structure. Compatibility with unseen layouts, deadline performance, and communication responsiveness cannot be verified from this sample and were not scored.",
+        "automated_checks": "PASS: Completed Excel workbook - opened Branch_Expense_Entry_Template_Completed.xlsx\nPASS: Template sheets and column placement - 'Expense Register', row 1, template columns in exact order\nFAIL: Source-to-register row count - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Voucher coverage and uniqueness - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Voucher ID - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Expense Date - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Branch - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Supplier - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Description - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Category - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Amount (INR) - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Payment Mode - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Source fidelity: Remarks - 06A_Counter_Vouchers.pdf: Branch before ID\nFAIL: Batch expense total - 06A_Counter_Vouchers.pdf: Branch before ID\nPASS: Categorical text consistency - repeated branch, supplier, category and payment labels are consistent\nPASS: Analysis-ready cell formatting - uniform Excel date and INR number formats; template formats retained\nPASS: Formula integrity - 0 template formulas required; no formulas/errors in entered data"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 7,
+        "input_tokens": 13898,
+        "output_tokens": 9545,
+        "cost_usd": 0.37747800000000004
+      },
+      "error": null
+    },
+    {
+      "id": "03-google-sheets-data-entry-cleanup",
+      "url": null,
+      "job": {
+        "title": "Google Sheets Data Entry Cleanup",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 750.0,
+        "budget_max": 1250.0,
+        "currency": "INR",
+        "summary": "The client wants a small batch of numbers and text entered into the correct columns of an existing Google Sheets template. The work includes clear labelling, SUM totals for most rows, and occasional COUNT formulas to track record volume. Accuracy takes priority over speed, and unclear entries should be flagged with a comment rather than guessed.",
+        "requirements": [
+          "Use the predefined category structure and place each entry in the correct column.",
+          "Label the data clearly and keep the sheet organised so it reads logically from left to right.",
+          "Use SUM for most row totals and COUNT where needed to track record volume.",
+          "Check formula accuracy and prioritise accuracy over speed.",
+          "Leave a comment in the sheet when an entry is unclear.",
+          "Leave the sheet ready to use without further reformatting."
+        ],
+        "deliverables": [
+          "One Google Sheet populated, categorised, and checked for formula accuracy."
+        ],
+        "client_provides": [
+          "A small batch of mixed numeric and text data.",
+          "A predefined Google Sheets template with the category structure already laid out."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.85,
+          "output_determinism": 0.79,
+          "tool_availability": 0.88,
+          "verification_ease": 0.91,
+          "scope_boundedness": 0.98
+        },
+        "blockers": [],
+        "risks": [
+          "The specified =COUNT(A:A)-1 returns 24 for 25 numeric IDs and a text header. Use =COUNT(A:A) for that layout and document the deviation; first check whether the original template contains an extra numeric cell in column A.",
+          "Ambiguous dates and descriptions that match multiple categories or none may require client clarification. Flag them rather than guessing; unresolved categories could prevent meeting the all-25-categorized criterion.",
+          "Only the CSV is listed as supplied. The brief is enough to build a workbook, but exact preservation of the existing template requires an export. Verify after import that ambiguity notes are retained and satisfy the client's comment requirement."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 1.25,
+        "estimated_llm_tokens": 14000,
+        "reasoning": "The agent can deliver an import-ready .xlsx using standard Python tools and independently verify the 25-record count, normalized dates, category subtotals, and 7439.41 grand total against the CSV. The scope is small and fixed, but date interpretation, keyword conflicts, and the count formula discrepancy require judgment. No live editing requirement is explicit. If the client requires direct edits or native comments in the existing Google Sheet rather than an import-ready workbook, the agent cannot complete that part without account access."
+      },
+      "score": 0.873,
+      "economics": {
+        "budget_low_usd": 9.0,
+        "budget_high_usd": 15.0,
+        "revenue_usd": 11.25,
+        "cost_usd": 0.2912,
+        "margin": 0.9741,
+        "bid_usd": 15.0,
+        "bid_local": "1000 INR/hour x ~1.25h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nI’ll enter your 25 records into the existing Google Sheets template, using its predefined categories and keeping the sheet ready to use without reformatting. Accuracy comes first.\n\n### Approach\n- Place each entry in the correct column and use clear labels so the sheet reads logically from left to right.\n- Check the entered values against the source data and verify the `SUM` ranges for row totals.\n- Check column A before setting up `COUNT`. If it contains 25 numeric IDs and a text header, I’ll use `=COUNT(A:A)` and note the change: `COUNT` already ignores the text header.\n- Flag unclear dates or category matches with cell comments rather than guessing.\n\n### Deliverables\nOne populated Google Sheet with verified totals and record counts, plus comments on any entries that need clarification.\n\n### Timeline\nApproximately 1.25 hours of work once I have the data and template. Any flagged entries can be finalized after your clarification.\n\n### Price\n₹1,000/hour × 1.25 hours = **₹1,250 estimated**.\n\n### Question for the client\nCan you share the source data and give me edit access to the existing Google Sheet so I can preserve the layout and leave comments directly in it?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/Expense Register.xlsx",
+          "outputs/NOTES.md",
+          "outputs/PopulateTemplate.gs"
+        ],
+        "script": "runs/oai2/jobs/03-google-sheets-data-entry-cleanup/workspace/solution.py",
+        "stdout_tail": "Verified 25 records | CSV 7,739.40 | variance +299.99 | offline register and native template builder in outputs/\n",
+        "error": null,
+        "seconds": 138.5
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.8461538461538461,
+        "checks": [
+          {
+            "criterion": "Deliver one populated native Google Sheet using the client's template",
+            "passed": false,
+            "notes": "An XLSX workbook and a script were delivered, but there is no verifiable populated Google Sheet or evidence that the client's template was used. No accessible template was supplied with the CSV."
+          },
+          {
+            "criterion": "Provide one inspectable expense register",
+            "passed": true,
+            "notes": "Expense Register.xlsx contains one expense-register worksheet. It is inspectable but does not replace the requested Google Sheet."
+          },
+          {
+            "criterion": "Use the predefined columns in the specified left-to-right order",
+            "passed": true,
+            "notes": "A1:F1 contains ID, Description, Amount, Date, Category, and Notes in order."
+          },
+          {
+            "criterion": "Populate all 25 records",
+            "passed": true,
+            "notes": "The workbook contains 25 populated record rows."
+          },
+          {
+            "criterion": "Preserve each source ID exactly once as an integer",
+            "passed": true,
+            "notes": "All 25 source IDs are present and unique."
+          },
+          {
+            "criterion": "Preserve source descriptions",
+            "passed": true,
+            "notes": "All descriptions match the CSV by ID."
+          },
+          {
+            "criterion": "Preserve source amounts as numeric values",
+            "passed": true,
+            "notes": "All amounts match the CSV by ID; none were changed to force the benchmark."
+          },
+          {
+            "criterion": "Preserve source dates during normalization",
+            "passed": true,
+            "notes": "All 25 normalized dates match their source entries."
+          },
+          {
+            "criterion": "Preserve source notes",
+            "passed": true,
+            "notes": "All notes match the CSV by ID."
+          },
+          {
+            "criterion": "Display amounts in a consistent two-decimal currency format",
+            "passed": false,
+            "notes": "The workbook uses a consistent two-decimal numeric format, but not a currency format. The source does not identify the transaction currency."
+          },
+          {
+            "criterion": "Display all dates as YYYY-MM-DD",
+            "passed": true,
+            "notes": "All 25 date cells use the yyyy-mm-dd display format."
+          },
+          {
+            "criterion": "Categorize all 25 records using the predefined rules",
+            "passed": true,
+            "notes": "All records were assigned to predefined categories that match the rules."
+          },
+          {
+            "criterion": "Flag unclear entries with cell comments",
+            "passed": true,
+            "notes": "The Excel workbook comments flag the overlapping category matches for IDs 5, 7, and 20. The Apps Script would create cell notes rather than Google Sheets discussion comments."
+          },
+          {
+            "criterion": "Label the five summary values clearly",
+            "passed": true,
+            "notes": "All five formulas have the specified adjacent labels."
+          },
+          {
+            "criterion": "Use the specified SUM formula in H2",
+            "passed": true,
+            "notes": "H2 contains =SUM(C:C)."
+          },
+          {
+            "criterion": "Use the exact prescribed record-count formula in H3",
+            "passed": false,
+            "notes": "H3 uses =COUNT(A:A) instead of =COUNT(A:A)-1. The change is documented and avoids subtracting a text header that COUNT already excludes."
+          },
+          {
+            "criterion": "Use the specified Office Supplies SUMIF in H5",
+            "passed": true,
+            "notes": ""
+          },
+          {
+            "criterion": "Use the specified Travel & Transport SUMIF in H6",
+            "passed": true,
+            "notes": ""
+          },
+          {
+            "criterion": "Use the specified Technology SUMIF in H7",
+            "passed": true,
+            "notes": ""
+          },
+          {
+            "criterion": "Verify that the SUM agrees with the supplied amounts",
+            "passed": true,
+            "notes": "H2 recalculates to 7,739.40, matching the CSV."
+          },
+          {
+            "criterion": "Meet the stated manual total of 7,439.41",
+            "passed": false,
+            "notes": "The source total is 299.99 higher than the benchmark. The discrepancy is documented and requires client confirmation or corrected source data."
+          },
+          {
+            "criterion": "Show a record count of 25",
+            "passed": true,
+            "notes": "H3 recalculates to 25. The exact formula in the brief would return 24."
+          },
+          {
+            "criterion": "Verify the Office Supplies subtotal against the categorized source rows",
+            "passed": true,
+            "notes": "H5 recalculates to 302.39."
+          },
+          {
+            "criterion": "Verify the Travel & Transport subtotal against the categorized source rows",
+            "passed": true,
+            "notes": "H6 recalculates to 122.67."
+          },
+          {
+            "criterion": "Verify the Technology subtotal against the categorized source rows",
+            "passed": true,
+            "notes": "H7 recalculates to 984.96."
+          },
+          {
+            "criterion": "Provide an organized register layout requiring no reformatting",
+            "passed": true,
+            "notes": "The Excel register has a visible, continuous data block with no merged data fields or literal cell errors. This verifies the workbook layout only, not a native Google Sheet."
+          }
+        ],
+        "summary": "22 of 26 criteria met. The Excel register preserves all 25 source records and its totals recalculate correctly, but no populated Google Sheet was delivered. The client would still need to supply an accessible template and run the script or import the workbook. The brief also contains two conflicts: the CSV totals 7,739.40 rather than 7,439.41, and the prescribed COUNT formula returns 24 rather than 25.",
+        "automated_checks": "FAIL: One populated Google Sheet delivered - no verifiable native Google Sheet in local delivery; an XLSX or Apps Script alone is not a hosted sheet\nPASS: One inspectable expense register - Expense Register.xlsx, worksheet 'Expense Register'\nPASS: Template columns in specified left-to-right order - A1:F1 = ('ID', 'Description', 'Amount', 'Date', 'Category', 'Notes')\nPASS: Record volume - 25 populated record rows in A:F\nPASS: Integer IDs cover the source exactly once - 25 matched unique IDs\nPASS: Description values traced to input - all 25 description values match raw_data.csv by ID\nPASS: Amount values traced to input - all 25 amount values match raw_data.csv by ID\nPASS: Date values traced to input - all 25 date_raw values match raw_data.csv by ID\nPASS: Notes values traced to input - all 25 notes values match raw_data.csv by ID\nFAIL: Consistent two-decimal currency display - C2: format '#,##0.00;[Red](#,##0.00);0.00'; C3: format '#,##0.00;[Red](#,##0.00);0.00'; C4: format '#,##0.00;[Red](#,##0.00);0.00'; C5: format '#,##0.00;[Red](#,##0.00);0.00'; C6: format '#,##0.00;[Red](#,##0.00);0.00'; C7: format '#,##0.00;[Red](#,##0.00);0.00'; C8: format '#,##0.00;[Red](#,##0.00);0.00'; C9: format '#,##0.00;[Red](#,##0.00);0.00'; 17 more\nPASS: Dates displayed as YYYY-MM-DD - 25 cells; formats ['yyyy-mm-dd']\nPASS: All records categorized by predefined rules - all 25 assigned to matching categories: {'Office Supplies': 2, 'Marketing & Sales': 4, 'Technology': 4, 'Travel & Transport': 3, 'Facilities': 3, 'Team & HR': 4, 'Finance & Admin': 2, 'Professional Services': 3}\nPASS: Ambiguous entries flagged with sheet comments - checked row comments for unresolved keyword choices at IDs [5, 7, 20]\nPASS: Summary labels - all five summary formulas have the specified adjacent labels\nPASS: Specified Total Amount formula at H2 - H2 contains =SUM(C:C)\nFAIL: Specified Record Count formula at H3 - H3 contains '=COUNT(A:A)'; specified =COUNT(A:A)-1\nPASS: Specified Office Supplies Total formula at H5 - H5 contains =SUMIF(E:E,\"Office Supplies\",C:C)\nPASS: Specified Travel Total formula at H6 - H6 contains =SUMIF(E:E,\"Travel & Transport\",C:C)\nPASS: Specified Technology Total formula at H7 - H7 contains =SUMIF(E:E,\"Technology\",C:C)\nPASS: SUM agrees with source amounts - H2 recalculates to 7739.40; CSV total = 7739.40\nFAIL: SUM meets stated manual benchmark - H2 recalculates to 7739.40; brief benchmark (CSV sums to 7739.40) = 7439.41\nPASS: COUNT shows 25 actual records - H3 recalculates to 25; source record count = 25\nPASS: Office Supplies Total agrees with source amounts - H5 recalculates to 302.39; CSV subtotal for records assigned to Office Supplies = 302.39\nPASS: Travel Total agrees with source amounts - H6 recalculates to 122.67; CSV subtotal for records assigned to Travel & Transport = 122.67\nPASS: Technology Total agrees with source amounts - H7 recalculates to 984.96; CSV subtotal for records assigned to Technology = 984.96\nPASS: Ready-to-use register layout - visible continuous record block, no merged data fields or literal cell errors"
+      },
+      "qa_history": [
+        0.8,
+        0.8,
+        0.8461538461538461
+      ],
+      "usage": {
+        "calls": 12,
+        "input_tokens": 42657,
+        "output_tokens": 26254,
+        "cost_usd": 1.102678
+      },
+      "error": null
+    },
+    {
+      "id": "05-astrology-event-database",
+      "url": null,
+      "job": {
+        "title": "Astrology Event Database & Interface",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 12500.0,
+        "budget_max": 37500.0,
+        "currency": "INR",
+        "summary": "The client wants a normalized, portable MySQL database for astrological events such as eclipses, planetary ingresses, and retrogrades. They also want a lightweight HTML interface for adding, editing, deleting, and searching events by type, with results in chronological order. The project includes database exports and instructions for moving the data to another database engine.",
+        "requirements": [
+          "Use a normalized schema with keys and indexes that imports cleanly into MySQL.",
+          "Serve the interface as plain HTML compatible with basic shared hosting. CSS and vanilla JavaScript are acceptable, as is a small PHP helper for form handling; avoid heavy frameworks.",
+          "Allow users to add, edit, and delete events with a date, time, event type, and brief notes.",
+          "Filter events by type using a drop-down and display matching rows in chronological order.",
+          "Return accurate search results without timeouts on a modest shared host."
+        ],
+        "deliverables": [
+          "Normalized database schema and a clear entity-relationship diagram",
+          "Plain HTML data-entry and search pages connected to the database",
+          "Import-ready .sql file",
+          "CSV dump",
+          "Brief notes on moving the data to another database engine",
+          "Any scripts used to seed sample data"
+        ],
+        "client_provides": [],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.89,
+          "output_determinism": 0.83,
+          "tool_availability": 0.74,
+          "verification_ease": 0.78,
+          "scope_boundedness": 0.88
+        },
+        "blockers": [],
+        "risks": [
+          "Static HTML cannot connect directly to MySQL. The proposed vanilla JavaScript interface needs a small PHP backend and shared hosting with a supported PHP version and PDO MySQL enabled.",
+          "The advertised Python environment does not guarantee a PHP runtime or a MySQL server. SQLite can support preliminary checks, but it cannot verify MySQL import behavior or the full PHP-to-MySQL CRUD path.",
+          "The supplied CSV still needs inspection for date and time formats, missing lookup values, and whether it contains all 30 expected seed events. Time-zone handling and the meaning of blank event times are unspecified.",
+          "Authentication and hosting performance targets are unspecified. Write endpoints should not be exposed publicly without access controls, and a 30-row seed test cannot establish a no-timeout guarantee for larger datasets."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 18.0,
+        "estimated_llm_tokens": 65000,
+        "reasoning": "Yes for a handoff-ready package, provided acceptance testing can run against an actual PHP and MySQL stack. The brief defines the schema, pages, exports, and acceptance checks well enough to start with sample data and rerun the import on the supplied CSV. The agent can produce the SQL, HTML and JavaScript pages, small PHP backend, ER diagram, seed script, CSV export, and migration notes. End-to-end QA should verify a fresh MySQL import, all 30 seed events, foreign-key enforcement, CRUD over HTTP, and combined filters with stable chronological ordering. Deployment to the client's host is not specified; if required, the client must perform it or provide an appropriate test environment. The token estimate includes separate implementation, data-validation, and integration rounds plus retries and final QA."
+      },
+      "score": 0.822,
+      "economics": {
+        "budget_low_usd": 150.0,
+        "budget_high_usd": 450.0,
+        "revenue_usd": 150.0,
+        "cost_usd": 1.352,
+        "margin": 0.991,
+        "bid_usd": 300.0,
+        "bid_local": "25000 INR",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "## Understanding\nYou need a portable MySQL database for eclipses, planetary ingresses, and retrogrades, with a lightweight interface to add, edit, delete, and filter events by type. Results will appear in chronological order.\n\n## Approach\n- Use separate event and event-type tables, with foreign keys and a composite index for type-filtered chronological queries.\n- Build plain HTML forms with a small PHP/PDO backend for validation and database access. No heavy frameworks.\n- Inspect the seed CSV for date and time formats, missing event types, and all 30 expected records.\n- Verify the SQL import, editing workflow, and search results in MySQL, and check that filtered searches use the intended index.\n\n## Deliverables\nNormalized schema and ER diagram; data-entry and search pages; import-ready `.sql` file; CSV export; seed scripts; and brief instructions for migrating to another database engine.\n\n## Timeline\nEstimated effort: **18 hours**, with scheduling dependent on CSV and hosting access.\n\n## Price\n**₹25,000 fixed**\n\n## Questions for the client\n- Does your shared host support PHP with PDO MySQL, and is there an existing login or hosting-level protection for the editing pages?\n- What time zone should events use, and should a blank time mean “unknown” or “all day”?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/db-config.example.php",
+          "outputs/erd.svg",
+          "outputs/events.pg.sql",
+          "outputs/events.sql",
+          "outputs/events.sqlite.sql",
+          "outputs/events_export.csv",
+          "outputs/migration_notes.md",
+          "outputs/public/api.php",
+          "outputs/public/atlas.js",
+          "outputs/public/index.html",
+          "outputs/public/search.html",
+          "outputs/public/style.css",
+          "outputs/seed.py"
+        ],
+        "script": "runs/oai2/jobs/05-astrology-event-database/workspace/solution.py",
+        "stdout_tail": "Built Event Atlas in outputs/: 30 events, 22 categories; data checks passed.\n",
+        "error": null,
+        "seconds": 115.6
+      },
+      "verification": {
+        "passed": false,
+        "score": 0.4666666667,
+        "checks": [
+          {
+            "criterion": "Normalized MySQL schema, keys, and indexes",
+            "passed": true,
+            "notes": "The DDL contains all four required tables and columns, four primary keys, the three event foreign keys plus the ruling-planet foreign key, and indexes led by each required column."
+          },
+          {
+            "criterion": "Entity-relationship diagram",
+            "passed": true,
+            "notes": "The delivered SVG is parseable and shows all four entities, their keys, and the four relationships."
+          },
+          {
+            "criterion": "CSV dump format and source fidelity",
+            "passed": true,
+            "notes": "The export has 30 unique event IDs and matches all 270 source field values. Unknown times are represented as blanks and remain distinct from midnight."
+          },
+          {
+            "criterion": "Reproducible seed script",
+            "passed": true,
+            "notes": "Running seed.py regenerated a matching MySQL snapshot and a source-equivalent CSV."
+          },
+          {
+            "criterion": "PostgreSQL and SQLite migration instructions",
+            "passed": true,
+            "notes": "The notes provide import commands, reference both delivered SQL snapshots, and explain how to preserve IDs, handle NULLs, and check integrity."
+          },
+          {
+            "criterion": "SQLite migration snapshot preserves source events",
+            "passed": true,
+            "notes": "The SQLite snapshot was executed and matched all 30 source events and all 270 field values."
+          },
+          {
+            "criterion": "Plain HTML pages and shared-host-compatible assets",
+            "passed": true,
+            "notes": "Both requested HTML pages are present with the specified form fields and filters, local CSS, vanilla JavaScript, and a configurable PHP/PDO MySQL helper. This verifies the delivery format, not live operation."
+          },
+          {
+            "criterion": "events.sql imports cleanly into a fresh MySQL database",
+            "passed": false,
+            "notes": "The requested file is present with MySQL DDL and seed statements, but a fresh native import was not verified because mysqld was unavailable."
+          },
+          {
+            "criterion": "All 30 seed events are queryable in MySQL with correct values",
+            "passed": false,
+            "notes": "The CSV and SQLite checks confirm data fidelity, but no native MySQL query results were obtained."
+          },
+          {
+            "criterion": "All 22 required event categories are available from the MySQL lookup",
+            "passed": false,
+            "notes": "The seed SQL lists all 22 categories, but the live MySQL lookup was not verified."
+          },
+          {
+            "criterion": "MySQL enforces the foreign-key constraints",
+            "passed": false,
+            "notes": "The constraints are declared in the InnoDB DDL. SQLite enforcement evidence does not establish MySQL enforcement."
+          },
+          {
+            "criterion": "Search returns without timeouts on a modest shared-host stack",
+            "passed": false,
+            "notes": "The code uses indexes and caps each query at 51 rows, but no response-time measurement was obtained on a representative PHP/MySQL stack."
+          },
+          {
+            "criterion": "The HTML category dropdown returns correctly filtered rows in chronological order",
+            "passed": false,
+            "notes": "The client and query code are present, but the connected HTML-to-MySQL search was not exercised."
+          },
+          {
+            "criterion": "The HTML date-range filter includes both endpoints and combines correctly with category",
+            "passed": false,
+            "notes": "The query implements inclusive bounds and combines the filters, but no end-to-end results verified that behavior."
+          },
+          {
+            "criterion": "The connected HTML interface supports creating, reading, editing, and deleting events",
+            "passed": false,
+            "notes": "The form and API handlers are present, but no live create, read, edit, or delete operation was verified against MySQL."
+          }
+        ],
+        "summary": "Not accepted as delivered: 7 of 15 criteria are verified. The requested artifacts are present, and the data fidelity and SQLite checks passed. The required native MySQL import and connected interface behavior remain unverified.",
+        "automated_checks": "PASS: Normalized MySQL schema, keys and indexes - all specified columns, four ID primary keys, four foreign keys and three required leading index columns in MySQL DDL\nPASS: Entity-relationship diagram - parseable SVG with four named entities, event FK labels and 4 connector/line elements\nPASS: CSV dump fidelity and format - 30 unique IDs, all 270 field values match the client CSV (unknown times distinct from midnight)\nPASS: Reproducible sample-data seed script - seed.py regenerated matching MySQL snapshot and source-equivalent CSV in scratch directory\nPASS: PostgreSQL and SQLite migration instructions - PostgreSQL and SQLite commands, referenced snapshots, NULL/CSV and integrity guidance present\nPASS: SQLite migration snapshot preserves source events - 30 unique IDs, all 270 field values match the client CSV (unknown times distinct from midnight)\nPASS: Plain HTML and shared-host-compatible assets - two standalone HTML pages, local assets, vanilla client and configurable PHP/PDO helper\nFAIL: Import-ready SQL in fresh native MySQL - runtime unavailable: mysqld\nFAIL: All MySQL seed events queryable with correct values - runtime unavailable: mysqld\nFAIL: Seed category lookup - runtime unavailable: mysqld\nFAIL: Foreign key constraints enforced - runtime unavailable: mysqld\nFAIL: Bounded search response on a local shared-host stack equivalent - runtime unavailable: mysqld\nFAIL: HTML category dropdown and chronological results - runtime unavailable: mysqld\nFAIL: Inclusive date range and category intersection - runtime unavailable: mysqld\nFAIL: Connected HTML create, read, edit and delete - runtime unavailable: mysqld\n\n[checks.py exited with 1]"
+      },
+      "qa_history": [
+        0.4666666667,
+        0.4666666667,
+        0.4666666667
+      ],
+      "usage": {
+        "calls": 12,
+        "input_tokens": 112842,
+        "output_tokens": 52525,
+        "cost_usd": 2.443786
+      },
+      "error": null
+    },
+    {
+      "id": "06-personal-expense-budgeting",
+      "url": null,
+      "job": {
+        "title": "Personal Expense Categorization & Budgeting",
+        "status": "open",
+        "pricing": "hourly",
+        "budget_min": 100.0,
+        "budget_max": 400.0,
+        "currency": "INR",
+        "summary": "The client wants someone to categorize new expenses in a Google Sheet every day and keep the sheet tidy and searchable. They also want weekly and monthly summaries, a running budget-vs-actual view by category, and a dashboard that flags overspending as it happens. All work should stay in the spreadsheet, with a short Loom video or written note explaining any added formulas.",
+        "requirements": [
+          "Start this week and update the Google Sheet once per day.",
+          "Tag each new entry as Food & Groceries, Transportation, Entertainment, or the catch-all All Expenses.",
+          "Keep the sheet tidy and searchable.",
+          "Do all work in the spreadsheet without third-party accounting software.",
+          "Describe your approach and any similar work you have done."
+        ],
+        "deliverables": [
+          "A Google Sheet with new expense entries categorized daily.",
+          "Weekly and monthly expense summaries.",
+          "A running budget-vs-actual view for each category.",
+          "A dashboard that highlights overspending as it happens.",
+          "A short Loom video or written note explaining any formulas added."
+        ],
+        "client_provides": [
+          "An existing Google Sheet populated with expense entries exported from the client's digital-receipt app."
+        ],
+        "recurring": true
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.82,
+          "output_determinism": 0.63,
+          "tool_availability": 0.38,
+          "verification_ease": 0.72,
+          "scope_boundedness": 0.24
+        },
+        "blockers": [
+          "The agent cannot access or edit the client's live Google Sheet.",
+          "The agent cannot reliably perform the required daily categorization and upkeep. A client-imported workbook can demonstrate the reporting but does not fulfill the recurring service."
+        ],
+        "risks": [
+          "Ambiguous receipt descriptions and mixed purchases may require client-approved categorization rules. Confirm whether 'All Expenses' is a fallback label, a grand total, or both.",
+          "Budget amounts, reporting period boundaries, and the treatment of refunds or duplicates need confirmation.",
+          "Overspending flags can recalculate when new rows are added and categorized, but daily categorization may delay when a flag appears.",
+          "Formulas, formatting, and dashboard behavior should be checked after import into Google Sheets; local workbook QA does not verify live behavior."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 5.0,
+        "estimated_llm_tokens": 27000,
+        "reasoning": "Not deliverable end-to-end as posted. The agent can start on realistic sample data and build an importable workbook with category rules, weekly and monthly summaries, budget comparisons, overspending flags, and a written formula guide. A client export is needed later to validate the layout and classification rules against real receipts, but it is not needed to start. Totals and alert thresholds are readily testable; ambiguous categories require review. The estimates cover initial setup and QA only, including an execution retry. A human operator would also need roughly 5–15 minutes per day at low transaction volume, with no defined end date."
+      },
+      "score": 0.578,
+      "economics": {
+        "budget_low_usd": 1.2,
+        "budget_high_usd": 4.8,
+        "revenue_usd": 6.0,
+        "cost_usd": 0.5616,
+        "margin": 0.9064,
+        "bid_usd": 15.0,
+        "bid_local": "250 INR/hour x ~5h",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": false,
+        "reasons": [
+          "Feasibility 0.58 is below threshold 0.60.",
+          "Blocker: The agent cannot access or edit the client's live Google Sheet.",
+          "Blocker: The agent cannot reliably perform the required daily categorization and upkeep. A client-imported workbook can demonstrate the reporting but does not fulfill the recurring service."
+        ]
+      },
+      "proposal": null,
+      "synthetic_inputs": [],
+      "execution": null,
+      "verification": null,
+      "qa_history": [],
+      "usage": {
+        "calls": 2,
+        "input_tokens": 1868,
+        "output_tokens": 726,
+        "cost_usd": 0.010996
+      },
+      "error": null
+    },
+    {
+      "id": "07-excel-csv-prefix-sort-dedupe",
+      "url": null,
+      "job": {
+        "title": "Excel Sheet Modification. Simple task for someone who knows excel",
+        "status": "open",
+        "pricing": "fixed",
+        "budget_min": 10.0,
+        "budget_max": 30.0,
+        "currency": "USD",
+        "summary": "The client wants an “@” added to the start of every value in Column A of a CSV, then any duplicate rows removed. The remaining rows should be sorted from shortest to longest by the text in Column A, keeping all other columns aligned and their special characters unchanged.",
+        "requirements": [
+          "Prefix every value in Column A with “@”.",
+          "Remove duplicate rows after adding the prefix.",
+          "Sort entire rows by the length of the text in Column A, shortest first.",
+          "Keep all accompanying columns aligned with their original rows and leave special characters untouched.",
+          "Completion in less than a day is preferred, with a tip offered."
+        ],
+        "deliverables": [
+          "One cleaned CSV in the original structure, with Column A values prefixed, duplicate rows removed, and rows sorted by Column A text length."
+        ],
+        "client_provides": [
+          "A source CSV with Column A and three to five accompanying columns; the client says it was not attached to the ad."
+        ],
+        "recurring": false
+      },
+      "assessment": {
+        "factors": {
+          "task_clarity": 0.98,
+          "output_determinism": 0.96,
+          "tool_availability": 1.0,
+          "verification_ease": 0.99,
+          "scope_boundedness": 1.0
+        },
+        "blockers": [],
+        "risks": [
+          "Equal-length handles have no specified tie-breaker; preserve their original relative order with a stable sort.",
+          "If the file contains handles that differ only in their existing leading @ signs, normalizing to exactly one @ could create additional duplicate rows. Check the result against the expected 11 data rows.",
+          "Inspect the CSV encoding and dialect before writing so special characters, embedded delimiters, and quoted fields are preserved."
+        ],
+        "needs_client_files": false,
+        "estimated_human_hours": 0.25,
+        "estimated_llm_tokens": 8000,
+        "reasoning": "The agent can deliver this end-to-end with Python's standard CSV tools. The source file is listed as attached, and the scope is one 13-row input and one output, handles_cleaned.csv. Read all fields as text, normalize the handle prefix to exactly one @, remove exact full-row duplicates, and stably sort whole rows by handle length. Re-read the output to verify the unchanged header and column order, the expected 11 data rows, prefix and sort rules, and exact preservation of all non-handle field values. The token estimate covers one execution round trip with file inspection, a complete script, and QA."
+      },
+      "score": 0.984,
+      "economics": {
+        "budget_low_usd": 10.0,
+        "budget_high_usd": 30.0,
+        "revenue_usd": 10.0,
+        "cost_usd": 0.1664,
+        "margin": 0.9834,
+        "bid_usd": 20.0,
+        "bid_local": "20 USD",
+        "viable": true,
+        "note": ""
+      },
+      "decision": {
+        "proceed": true,
+        "reasons": [
+          "Feasible and profitable."
+        ]
+      },
+      "proposal": "### Understanding\nI’ll add an `@` to the start of every value in Column A, remove duplicate rows, and sort the remaining rows from shortest to longest by the updated Column A text.\n\n### Approach\n- Check the CSV’s encoding, delimiter, and quoting before editing so special characters and embedded delimiters are preserved.\n- Add the prefix, then remove only exact full-row duplicates.\n- Sort whole rows so the other columns stay aligned. For equal-length values, keep the original order.\n\n### Deliverables\nOne cleaned CSV with the original column layout, ready to use.\n\n### Timeline\nAbout 15 minutes of work, with same-day delivery after I receive the file.\n\n### Price\n**$20 fixed.**\n\n### Questions for the client\nPlease send the source CSV. If any values already start with `@`, should I add another or keep exactly one?",
+      "synthetic_inputs": [],
+      "execution": {
+        "status": "succeeded",
+        "reason": "",
+        "attempts": 1,
+        "outputs": [
+          "outputs/NOTES.md",
+          "outputs/handles_cleaned.csv"
+        ],
+        "script": "runs/oai2/jobs/07-excel-csv-prefix-sort-dedupe/workspace/solution.py",
+        "stdout_tail": "Processed 13 data rows; removed 2 duplicate rows; saved 11 rows to outputs/handles_cleaned.csv.\n",
+        "error": null,
+        "seconds": 13.1
+      },
+      "verification": {
+        "passed": true,
+        "score": 1.0,
+        "checks": [
+          {
+            "criterion": "Deliver one cleaned CSV named handles_cleaned.csv",
+            "passed": true,
+            "notes": "The requested CSV is present. NOTES.md is an allowed handover note, not an additional deliverable."
+          },
+          {
+            "criterion": "Every handle starts with exactly one @",
+            "passed": true,
+            "notes": "All 11 handles have exactly one leading @."
+          },
+          {
+            "criterion": "Remove duplicate rows after prefixing",
+            "passed": true,
+            "notes": "Two duplicate rows were removed from 13 input rows, leaving 11 unique rows."
+          },
+          {
+            "criterion": "Sort entire rows by handle length, shortest first",
+            "passed": true,
+            "notes": "Handle lengths are nondecreasing: 3, 4, 4, 4, 9, 11, 12, 12, 14, 14, 20."
+          },
+          {
+            "criterion": "Keep accompanying fields aligned and preserve special characters",
+            "passed": true,
+            "notes": "All 11 complete records match the corresponding prefixed source records field-for-field, including punctuation and Unicode characters."
+          },
+          {
+            "criterion": "Preserve the input header and column structure",
+            "passed": true,
+            "notes": "The five-column header is unchanged, and every data row has five fields."
+          }
+        ],
+        "summary": "Accept as delivered. The cleaned CSV meets all six acceptance criteria.",
+        "automated_checks": "FAIL: One cleaned CSV named handles_cleaned.csv - output files=[\"NOTES.md\", \"handles_cleaned.csv\"]\nPASS: CSV header and column structure preserved - source header=('handle', 'platform', 'followers', 'niche', 'contact'); output header=('handle', 'platform', 'followers', 'niche', 'contact'); wrong-width records (record, width)=[]\nPASS: Exactly one leading @ on every handle - 11/11 handles have exactly one leading @; first offending records=[]\nPASS: Two duplicate rows removed and 11 unique rows retained - 13 source records, 2 repeated after prefixing; 11 output records, 0 repeated\nPASS: Rows sorted shortest to longest by handle - Column A character lengths=[3, 4, 4, 4, 9, 11, 12, 12, 14, 14, 20]\nPASS: Prefixed values and aligned accompanying fields match the source - all 11 complete CSV records match distinct prefixed source records field-for-field, including punctuation and Unicode"
+      },
+      "qa_history": [
+        1.0
+      ],
+      "usage": {
+        "calls": 6,
+        "input_tokens": 7150,
+        "output_tokens": 2879,
+        "cost_usd": 0.107932
+      },
+      "error": null
+    }
+  ]
+}

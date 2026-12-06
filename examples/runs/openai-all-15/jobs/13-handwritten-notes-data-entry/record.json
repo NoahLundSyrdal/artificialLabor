@@ -1,0 +1,80 @@
+{
+  "id": "13-handwritten-notes-data-entry",
+  "url": null,
+  "job": {
+    "title": "Data Entry from Handwritten Notesl",
+    "status": "open",
+    "pricing": "fixed",
+    "budget_min": 10.0,
+    "budget_max": 30.0,
+    "currency": "USD",
+    "summary": "The client wants a collection of handwritten notes transcribed exactly as written into clearly formatted tables in Microsoft Word. Accuracy takes priority over speed, and the client wants steady progress updates for spot-checking. Unclear handwriting should be flagged in highlighted comments for the client to clarify rather than guessed at.",
+    "requirements": [
+      "Work directly in Microsoft Word without exporting to Excel first.",
+      "Capture every piece of information exactly as written and place it in the correct column.",
+      "Check for spelling consistency before submission.",
+      "Use simple, uniform table styles with bold headings and left-aligned entries.",
+      "Provide steady, reliable progress updates for client spot-checks.",
+      "Flag unclear handwriting with highlighted comments rather than guessing."
+    ],
+    "deliverables": [
+      "A single .docx file containing all entries in tidy, uniform tables.",
+      "A short change log listing ambiguous words flagged for review."
+    ],
+    "client_provides": [
+      "A collection of handwritten notes."
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.81,
+      "output_determinism": 0.69,
+      "tool_availability": 0.65,
+      "verification_ease": 0.43,
+      "scope_boundedness": 0.26
+    },
+    "blockers": [],
+    "risks": [
+      "The page count, scan quality, handwriting legibility, and table column layout are unknown. The fixed budget is only credible for a small batch.",
+      "Scripts can verify table formatting and check that every flagged entry appears in the change log, but they cannot reliably catch omissions or misread handwriting. The agent needs to compare the full transcription visually against the source.",
+      "Spelling checks must not silently correct the original wording. Unclear readings should be flagged in Word comments and recorded in the change log.",
+      "Confirm that generating the .docx directly without Excel meets the Word requirement. If the client specifically requires editing in the Microsoft Word desktop application, the agent cannot do that.",
+      "Batch-based updates are feasible, but a daily or real-time spot-check schedule would not fit the agent's availability."
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 3.0,
+    "estimated_llm_tokens": 24000,
+    "reasoning": "Conditionally deliverable for a small batch of readable images. The agent can demonstrate the table style, comments, and change log on sample data now, then transcribe the supplied images and create the .docx directly with Python. Acceptable quality depends on a full visual comparison against the notes and a batch update cadence agreed with the client. The estimates assume about five moderately dense, mostly legible pages and include document generation, a spot-check batch, a second transcription pass, and one revision. Confirm the page count and review representative images before accepting the fixed price."
+  },
+  "score": 0.59,
+  "economics": {
+    "budget_low_usd": 10.0,
+    "budget_high_usd": 30.0,
+    "revenue_usd": 10.0,
+    "cost_usd": 0.4992,
+    "margin": 0.9501,
+    "bid_usd": 20.0,
+    "bid_local": "20 USD",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": false,
+    "reasons": [
+      "Feasibility 0.59 is below threshold 0.60."
+    ]
+  },
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 1813,
+    "output_tokens": 698,
+    "cost_usd": 0.010606
+  },
+  "error": null
+}

@@ -29,6 +29,7 @@ class RunResult:
 
 
 def run_python(script: Path, *, cwd: Path, timeout: int) -> RunResult:
+    cwd = cwd.resolve()
     env = {k: os.environ[k] for k in _PASSTHROUGH_ENV if k in os.environ}
     env.update(
         HOME=str(cwd),

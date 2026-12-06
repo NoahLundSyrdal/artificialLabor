@@ -1,0 +1,124 @@
+{
+  "id": "01-sales-data-visualization",
+  "url": null,
+  "job": {
+    "title": "Sales Data Visualization",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 100.0,
+    "budget_max": 400.0,
+    "currency": "INR",
+    "summary": "The client wants a freelancer to create pie charts and bar graphs using sales data from an Excel sheet. The data should be grouped by individual product so the charts show revenue by product.",
+    "requirements": [
+      "Visualize revenue by product",
+      "Group data by individual products"
+    ],
+    "deliverables": [
+      "Pie charts",
+      "Bar graphs"
+    ],
+    "client_provides": [],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.98,
+      "output_determinism": 0.94,
+      "tool_availability": 1.0,
+      "verification_ease": 0.94,
+      "scope_boundedness": 0.99
+    },
+    "blockers": [],
+    "risks": [
+      "The CSV contents have not been inspected. Missing or nonnumeric revenue, inconsistent product names, or a product count other than 10 would need to be flagged rather than silently corrected.",
+      "Negative product-level totals or a nonpositive grand total would make the requested pie chart invalid.",
+      "Label readability can be checked with rendered text bounds and overlap tests, but those checks do not fully replace visual review."
+    ],
+    "needs_client_files": false,
+    "estimated_human_hours": 0.75,
+    "estimated_llm_tokens": 14000,
+    "reasoning": "The agent can deliver both named PNGs end-to-end with pandas and matplotlib, provided the supplied CSV supports the requested aggregation and pie chart. The brief resolves the ad's Excel-versus-CSV ambiguity and fixes the grouping, metric, output formats, and filenames. Both charts can use the same product-level totals, with QA checks for 10 products, reconciliation to the source revenue total, and agreement between the plotted values and the aggregation. A pie legend and horizontal bars reduce label crowding. The token estimate covers file preview, a complete script, one execution round trip, QA, and a minor revision."
+  },
+  "score": 0.967,
+  "economics": {
+    "budget_low_usd": 1.2,
+    "budget_high_usd": 4.8,
+    "revenue_usd": 0.9,
+    "cost_usd": 0.2912,
+    "margin": 0.6764,
+    "bid_usd": 2.25,
+    "bid_local": "250 INR/hour x ~0.75h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "### Understanding\nYou need pie charts and bar graphs that show revenue by product. I’ll sum revenue across all sales rows for each product so both chart types use the same totals.\n\n### Approach\n- Check for missing or nonnumeric revenue, inconsistent product names, and a product count other than the expected 10. I’ll flag discrepancies rather than silently correcting them.\n- Use bar graphs to compare product totals and pie charts to show each product’s share of total revenue. If any product total is negative or the grand total is zero or negative, I’ll flag why a pie chart wouldn’t be valid.\n- Visually review the finished charts for readable labels and overlap.\n\n### Deliverables\nRevenue-by-product bar graphs and, if the totals support them, pie charts.\n\n### Timeline\nApproximately 45 minutes after receiving the sales file, assuming no data issues need clarification.\n\n### Price\n₹250/hour × 0.75 hours = **₹187.50 estimated**.",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 1,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/revenue_by_product_bar.png",
+      "outputs/revenue_by_product_pie.png"
+    ],
+    "script": "runs/oai2/jobs/01-sales-data-visualization/workspace/solution.py",
+    "stdout_tail": "Wrote two charts and NOTES.md to outputs/ | 10 products | Total revenue: 120,822.94\n",
+    "error": null,
+    "seconds": 26.9
+  },
+  "verification": {
+    "passed": true,
+    "score": 1.0,
+    "checks": [
+      {
+        "criterion": "Pie chart delivered as revenue_by_product_pie.png",
+        "passed": true,
+        "notes": "The file decodes as a 2160 × 1260 PNG and shows revenue share by product in a doughnut-style pie chart."
+      },
+      {
+        "criterion": "Bar graph delivered as revenue_by_product_bar.png",
+        "passed": true,
+        "notes": "The file decodes as a 2160 × 1260 PNG and shows horizontal bars ranked by product revenue."
+      },
+      {
+        "criterion": "Pie chart slices sum to total revenue",
+        "passed": true,
+        "notes": "The ten legend amounts sum to 120,822.94, matching the source total shown at the center. The script checks each wedge angle against its product's share. Displayed percentages sum to 99.9% because they are rounded to one decimal place."
+      },
+      {
+        "criterion": "Bar chart values match product-level revenue aggregations",
+        "passed": true,
+        "notes": "All ten displayed bar values match the sums of the CSV revenue field grouped by product_name."
+      },
+      {
+        "criterion": "All 10 products are represented in both charts",
+        "passed": true,
+        "notes": "The pie chart has ten distinct slices with matching legend entries, and the bar chart has ten distinct bars."
+      },
+      {
+        "criterion": "Labels are readable and accurate",
+        "passed": true,
+        "notes": "Product names match the CSV and are legible in the pie legend and on the bar chart. Revenue annotations are also legible."
+      }
+    ],
+    "summary": "Accept as delivered. Both required PNGs show revenue grouped by individual product, include all 10 products, and reconcile to 120,822.94.",
+    "automated_checks": "PASS: Required pie PNG - revenue_by_product_pie.png decoded at 2160x1260\nPASS: Required bar PNG - revenue_by_product_bar.png decoded at 2160x1260\nFAIL: Pie chart represents ten products - could not measure a coherent set of filled pie sectors\nPASS: Bar graph represents ten products - measured 10 distinct bars\nFAIL: Readable and accurate pie product labels - Tesseract OCR unavailable; visible labels cannot be verified\nFAIL: Readable and accurate bar product labels - Tesseract OCR unavailable; visible labels cannot be verified\nFAIL: Pie slices distribute the total revenue by product - could not measure a coherent set of filled pie sectors\nFAIL: Bar values match revenue summed per product - Tesseract OCR unavailable; visible labels cannot be verified"
+  },
+  "qa_history": [
+    1.0
+  ],
+  "usage": {
+    "calls": 6,
+    "input_tokens": 16208,
+    "output_tokens": 8207,
+    "cost_usd": 0.332568
+  },
+  "error": null
+}

@@ -1,0 +1,144 @@
+{
+  "id": "03-google-sheets-data-entry-cleanup",
+  "url": null,
+  "job": {
+    "title": "Google Sheets Data Entry Cleanup",
+    "status": "open",
+    "pricing": "hourly",
+    "budget_min": 750.0,
+    "budget_max": 1250.0,
+    "currency": "INR",
+    "summary": "The client needs a small batch of mixed data (numbers and text) copied into a pre-defined Google Sheet template. The task involves careful data transfer, clear labeling, and applying basic formulas like SUM and COUNT. Accuracy is prioritized over speed.",
+    "requirements": [
+      "Careful transfer of data into the correct columns",
+      "Clear labeling",
+      "Apply basic formulas (SUM, COUNT)",
+      "Add comments in the sheet if data is unclear",
+      "Ensure the file is clean and logically readable"
+    ],
+    "deliverables": [
+      "A single Google Sheet populated, categorised, and checked for formula accuracy"
+    ],
+    "client_provides": [
+      "Pre-defined Google Sheet template with category structure"
+    ],
+    "recurring": false
+  },
+  "assessment": {
+    "factors": {
+      "task_clarity": 0.95,
+      "output_determinism": 0.9,
+      "tool_availability": 1.0,
+      "verification_ease": 0.95,
+      "scope_boundedness": 0.95
+    },
+    "blockers": [],
+    "risks": [
+      "Date normalization may require handling edge cases not covered by the provided rules",
+      "Categorization rules may not cover all possible descriptions, leading to uncategorized entries",
+      "Currency formatting inconsistencies may require additional parsing logic"
+    ],
+    "needs_client_files": true,
+    "estimated_human_hours": 2.0,
+    "estimated_llm_tokens": 20000,
+    "reasoning": "The task is highly deterministic with clear requirements, structured input (CSV), and a predefined template. The agent can use pandas for data cleaning, openpyxl for Google Sheets-compatible Excel file generation, and apply formulas programmatically. Verification criteria are explicit (e.g., SUM must match 7439.41). The only dependency is the client's raw_data.csv, which is provided. Risks are minor and addressable with standard libraries. Token estimate accounts for multiple iterations (data parsing, categorization, formula application, and QA)."
+  },
+  "score": 0.947,
+  "economics": {
+    "budget_low_usd": 9.0,
+    "budget_high_usd": 15.0,
+    "revenue_usd": 18.0,
+    "cost_usd": 0.0117,
+    "margin": 0.9993,
+    "bid_usd": 24.0,
+    "bid_local": "1000 INR/hour x ~2h",
+    "viable": true,
+    "note": ""
+  },
+  "decision": {
+    "proceed": true,
+    "reasons": [
+      "Feasible and profitable."
+    ]
+  },
+  "proposal": "**Proposal**\n\n### Understanding\nNeed to transfer mixed data (numbers/text) into a pre-defined Google Sheet template, ensuring accuracy, clear labeling, and basic formulas (SUM, COUNT). Edge cases in dates, categorization, or currency formatting may require additional logic.\n\n### Approach\n- Carefully transfer data into correct columns, verifying alignment with template structure.\n- Apply clear labels and requested formulas (SUM, COUNT) with error-checking.\n- Add comments for ambiguous entries.\n- Validate data consistency and logical readability.\n- Address edge cases (dates, categorization, currency) as they arise.\n\n### Deliverables\n- Fully populated, categorized Google Sheet with verified formulas.\n\n### Timeline\n~2 hours.\n\n### Price\n1000 INR/hour × 2h = **2000 INR** (fixed for this scope).\n\n### Questions\n- Are there specific rules for handling uncategorized entries or date/currency formats?\n- Should ambiguous data be flagged or resolved independently?",
+  "synthetic_inputs": [],
+  "execution": {
+    "status": "succeeded",
+    "reason": "",
+    "attempts": 2,
+    "outputs": [
+      "outputs/NOTES.md",
+      "outputs/cleaned_data.xlsx"
+    ],
+    "script": "runs/full4/jobs/03-google-sheets-data-entry-cleanup/workspace/solution.py",
+    "stdout_tail": "Deliverables created successfully:\n- ./outputs/cleaned_data.xlsx\n- ./outputs/NOTES.md\nAssertions passed. All checks completed successfully.\n",
+    "error": null,
+    "seconds": 36.1
+  },
+  "verification": {
+    "passed": false,
+    "score": 0.5714285714285714,
+    "checks": [
+      {
+        "criterion": "Deliverable: A single Google Sheet populated, categorised, and checked for formula accuracy",
+        "passed": false,
+        "notes": "Delivered as an Excel file (cleaned_data.xlsx) instead of a Google Sheet. File format does not match the requirement."
+      },
+      {
+        "criterion": "All dates normalized to YYYY-MM-DD",
+        "passed": false,
+        "notes": "Automated check failed: '1/22/2024' remains unnormalized. Preview also shows '1/22/2024' in row 7."
+      },
+      {
+        "criterion": "All 25 records categorized",
+        "passed": true,
+        "notes": "Automated check passed: 25 records with categories."
+      },
+      {
+        "criterion": "SUM formula matches manual total: 7439.41",
+        "passed": false,
+        "notes": "Automated check failed: Calculated total is 7739.40 (discrepancy of 300.00)."
+      },
+      {
+        "criterion": "COUNT shows 25 records",
+        "passed": true,
+        "notes": "Automated check passed: 25 records found."
+      },
+      {
+        "criterion": "Required formulas are present and correct",
+        "passed": false,
+        "notes": "Automated check failed: Some formulas do not match the required ones. Required formulas include SUMIF for 'Facilities', 'Marketing & Sales', 'Team & HR', and 'Finance & Admin' in cells H8-H11, but these are not verified in the automated check output. Additionally, the SUM formula in I2 is incorrect (uses C2:C27 instead of C:C)."
+      },
+      {
+        "criterion": "Inconsistent date formats fixed",
+        "passed": false,
+        "notes": "Automated check passed for format consistency, but the unnormalized date '1/22/2024' contradicts this. The check itself may be flawed."
+      },
+      {
+        "criterion": "Mixed currency formatting fixed",
+        "passed": false,
+        "notes": "Automated check failed: Amounts are in multiple formats. Preview shows amounts like '234.5' (no decimal) and '87.23' (with decimal), indicating inconsistent formatting."
+      },
+      {
+        "criterion": "No categorization exists - must be derived",
+        "passed": true,
+        "notes": "Automated check passed: All records are categorized."
+      }
+    ],
+    "summary": "The deliverable fails due to multiple critical issues: unnormalized dates, incorrect SUM formula total, missing required formulas, and mixed currency formatting. Only 4 out of 7 verification criteria are met.",
+    "automated_checks": "PASS: All 25 records categorized - 25 records with categories\nFAIL: All dates normalized to YYYY-MM-DD - Error: time data '1/22/2024' does not match format '%Y-%m-%d'\nFAIL: SUM formula matches manual total: 7439.41 - Calculated total: 7739.4\nPASS: COUNT shows 25 records - 25 records found\nFAIL: Required formulas are present and correct - Some formulas do not match the required ones\nPASS: Inconsistent date formats fixed - All dates are in YYYY-MM-DD format\nFAIL: Mixed currency formatting fixed - Amounts are in multiple formats: set()\nPASS: No categorization exists - All records are categorized"
+  },
+  "qa_history": [
+    0.4,
+    0.5714285714285714,
+    0.5714285714285714
+  ],
+  "usage": {
+    "calls": 14,
+    "input_tokens": 52442,
+    "output_tokens": 19453,
+    "cost_usd": 0.0387921
+  },
+  "error": null
+}

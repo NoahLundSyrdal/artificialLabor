@@ -1,0 +1,21 @@
+{
+  "id": "05-astrology-event-database",
+  "url": null,
+  "job": null,
+  "assessment": null,
+  "score": null,
+  "economics": null,
+  "decision": null,
+  "proposal": null,
+  "synthetic_inputs": [],
+  "execution": null,
+  "verification": null,
+  "qa_history": [],
+  "usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "error": "BadRequestError: Error code: 400 - Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported."
+}
