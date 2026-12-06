@@ -181,11 +181,27 @@ def extract_json(text: str) -> dict:
 
 
 def extract_code(text: str, lang: str = "python") -> str:
-    """Return the largest fenced code block, or the raw text if there is none.
+    """Return the longest fenced block that is valid Python, else the largest fenced block.
 
-    The closing fence must start a line, so scripts that write ``` into Markdown survive, and an
-    unclosed block (a reply cut off at the token limit) is returned as-is.
+    Scripts often write Markdown with ``` lines of their own, so for each opening fence every
+    later closing fence (and an unclosed end, from a reply cut off at the token limit) is tried.
     """
-    pattern = rf"^```(?:{lang}|py)?[ \t]*\n(.*?)(?:^```[ \t]*$|\Z)"
-    blocks = re.findall(pattern, text, re.DOTALL | re.MULTILINE)
-    return max(blocks, key=len).strip() + "\n" if blocks else text.strip() + "\n"
+    blocks = re.findall(
+        rf"^```(?:{lang}|py)?[ \t]*\n(.*?)(?:^```[ \t]*$|\Z)", text, re.DOTALL | re.MULTILINE
+    )
+    if not blocks:
+        return text.strip() + "\n"
+    if lang in ("python", "py"):
+        opens = [m.end() for m in re.finditer(rf"^```(?:{lang}|py)?[ \t]*\n", text, re.M)]
+        closes = [m.start() for m in re.finditer(r"^```[ \t]*$", text, re.M)] + [len(text)]
+        candidates = sorted(
+            {text[o:c] for o in opens for c in closes if c >= o}, key=len, reverse=True
+        )
+        for code in candidates:
+            try:
+                compile(code, "<reply>", "exec")
+            except (SyntaxError, ValueError):
+                continue
+            if code.strip():
+                return code.strip() + "\n"
+    return max(blocks, key=len).strip() + "\n"

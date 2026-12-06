@@ -47,6 +47,26 @@ USD_PER_UNIT: dict[str, float] = {
     "CAD": 0.73,
     "NZD": 0.6,
     "INR": 0.012,
+    # Other currencies Freelancer.com lists budgets in.
+    "HKD": 0.128,
+    "SGD": 0.74,
+    "CHF": 1.13,
+    "SEK": 0.095,
+    "NOK": 0.092,
+    "DKK": 0.145,
+    "PLN": 0.25,
+    "JPY": 0.0067,
+    "MYR": 0.22,
+    "PHP": 0.017,
+    "IDR": 0.000063,
+    "PKR": 0.0036,
+    "BDT": 0.0083,
+    "ZAR": 0.055,
+    "MXN": 0.055,
+    "BRL": 0.18,
+    "CLP": 0.00105,
+    "AED": 0.27,
+    "JMD": 0.0064,
 }
 
 
@@ -69,10 +89,10 @@ class Settings:
     cost_overhead: float = 1.3
 
     # Execution
-    max_attempts: int = 3
+    max_attempts: int = 4
     script_timeout: int = 180
     synthetic_inputs: bool = True
-    fix_rounds: int = 1
+    fix_rounds: int = 2
     extra: dict[str, str] = field(default_factory=dict)
 
     def price(self, model: str) -> tuple[float, float]:
