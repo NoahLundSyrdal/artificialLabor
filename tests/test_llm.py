@@ -45,3 +45,9 @@ def test_extract_code_keeps_inner_fences_and_unclosed_blocks():
     reply = "Here:\n```python\nf.write('```sql\\n')\nprint(1)\n```\nDone."
     assert extract_code(reply) == "f.write('```sql\\n')\nprint(1)\n"
     assert extract_code("```python\nprint(1)\nprint(2") == "print(1)\nprint(2\n"
+
+
+def test_extract_code_survives_bare_fences_inside_the_script():
+    script = 'notes = """# Notes\n```sql\nSELECT 1;\n```\nend"""\nprint(notes)'
+    reply = f"Here:\n```python\n{script}\n```\nDone."
+    assert extract_code(reply) == script + "\n"

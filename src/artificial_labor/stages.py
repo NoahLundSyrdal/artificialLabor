@@ -67,7 +67,10 @@ SYSTEM_ANALYST = (
     "python-docx, pdfplumber, reportlab, sqlite3). It cannot browse interactively, see images "
     "unless they are provided, log into client accounts, attend calls, or be present daily. "
     "Missing client files are not a blocker: the agent builds and demonstrates the work on "
-    "realistic sample data first, then reruns it on the real files. Be calibrated and skeptical."
+    "realistic sample data first, then reruns it on the real files. Spreadsheet work for "
+    "Google Sheets can be delivered as an .xlsx (formulas, validation, formatting) the client "
+    "imports; that is only a blocker if live sheet access or Apps Script is required. "
+    "Be calibrated and skeptical."
 )
 
 
@@ -148,7 +151,12 @@ EXECUTOR_RULES = """Rules for the script:
   .png, .sql, .html). Use formulas, validation and formatting where the client expects them.
 - Do not fabricate client data. If something is ambiguous, make a reasonable assumption.
 - Also write ./outputs/NOTES.md: what was delivered, assumptions made, how to use it.
-- Check your own work with assertions where possible (row counts, totals, file exists).
+- Check your own work with assertions computed from the data you processed (e.g. output rows ==
+  input rows - duplicates removed, files exist). Never assert against a guessed constant.
+- openpyxl does not compute formulas: a formula cell's value is its formula string, so check
+  formulas by their text, not their result.
+- Use plain, well-known library APIs. Drop an optional extra (sheet protection, diagrams,
+  styling flourishes) rather than guess at an API you are unsure of.
 - Print a short summary at the end. Exit non-zero on failure.
 Reply with one complete Python script in a single ```python code block."""
 
@@ -166,6 +174,7 @@ def _write_and_run(
     """Ask for a script, run it in `script_path.parent`, feed errors back; retry until ok."""
     cwd = script_path.parent
     result = None
+    last_error = None
     for attempt in range(1, max_attempts + 1):
         reply = llm.complete(messages, code=True, temperature=0.2, max_tokens=12000)
         script_path.write_text(extract_code(reply), encoding="utf-8")
@@ -181,10 +190,27 @@ def _write_and_run(
             if not result.ok
             else f"The script exited cleanly but wrote no files to ./{out_dir.name}/."
         )
+        error = result.stderr.strip().splitlines()[-1] if result.stderr.strip() else None
+        if error and error == last_error:
+            problem += (
+                "\nThis is the same error as last time, so the previous fix did not work. Delete "
+                "or rewrite the code that raises it in a different, simpler way."
+            )
+        last_error = error
         if "ModuleNotFoundError" in result.stderr:
             problem += (
                 "\nThat module is not installed and cannot be installed. Use only: "
                 f"{', '.join(available_libraries())}."
+            )
+        elif "AssertionError" in result.stderr:
+            problem += (
+                "\nOne of your own assertions failed. If the expected value was a guess, derive it "
+                "from the data instead; otherwise fix the processing."
+            )
+        elif any(e in result.stderr for e in ("TypeError", "AttributeError", "ImportError")):
+            problem += (
+                "\nThis looks like a wrong guess at a library API. Use a simpler approach you are "
+                "sure of, or drop that optional feature."
             )
         messages += [
             {"role": "assistant", "content": reply},

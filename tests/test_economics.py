@@ -55,3 +55,9 @@ def test_unprofitable_job_is_rejected(settings):
     e = economics.evaluate(job, a, settings)
     assert not e.viable
     assert not economics.decide(job, a, e, settings).proceed
+
+
+def test_freelancer_currencies_are_known(settings):
+    job, a = make({"budget_min": 2000, "budget_max": 6000, "currency": "HKD"}, {})
+    e = economics.evaluate(job, a, settings)
+    assert e.revenue_usd == pytest.approx(2000 * 0.128)
