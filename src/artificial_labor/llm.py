@@ -47,7 +47,7 @@ class OpenAICompatibleBackend:
 
     def _create(self, model: str, kwargs: dict):
         unsupported = self._unsupported.setdefault(model, set())
-        while True:
+        for _ in range(4):
             args = dict(kwargs)
             if "max_tokens" in unsupported:
                 # Reasoning models count hidden reasoning against this limit; leave room for it.
@@ -66,9 +66,11 @@ class OpenAICompatibleBackend:
                     # Some OpenAI-compatible servers reject JSON mode without saying which
                     # parameter; prompts still ask for JSON.
                     param = "response_format"
-                if param not in args or param in unsupported or param == "max_completion_tokens":
+                # Another worker may have learned this already; retry if we sent it.
+                if param not in args or param == "max_completion_tokens":
                     raise
                 unsupported.add(param)
+        return self._client.chat.completions.create(**args)
 
     def chat(self, messages, *, model, json_mode, temperature, max_tokens) -> Completion:
         kwargs = dict(
