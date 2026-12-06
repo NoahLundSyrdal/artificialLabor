@@ -15,6 +15,10 @@ MODEL_PRICES: dict[str, tuple[float, float]] = {
     "gpt-4.1": (2.0, 8.0),
     "gpt-4o-mini": (0.15, 0.6),
     "gpt-4o": (2.5, 10.0),
+    "gpt-6.2-astra": (8.0, 40.0),
+    "gpt-6.2-sol": (2.0, 10.0),
+    "gpt-6.1-terra": (0.5, 2.5),
+    "gpt-6-luna": (0.05, 0.25),
 }
 
 PROVIDERS: dict[str, dict[str, str | None]] = {
@@ -27,8 +31,8 @@ PROVIDERS: dict[str, dict[str, str | None]] = {
     "openai": {
         "base_url": None,
         "key_env": "OPENAI_API_KEY",
-        "model": "gpt-4.1-mini",
-        "code_model": "gpt-4.1",
+        "model": "gpt-6.2-sol",
+        "code_model": "gpt-6.2-astra",
     },
     "openrouter": {
         "base_url": "https://openrouter.ai/api/v1",

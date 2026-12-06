@@ -42,23 +42,41 @@ class OpenAICompatibleBackend:
 
         self._client = OpenAI(api_key=api_key, base_url=base_url, max_retries=4, timeout=180)
         self._bad_request = BadRequestError
-        self._json_mode_supported = True
+        # Parameters a model rejected, so later calls skip them: {model: {param, ...}}.
+        self._unsupported: dict[str, set[str]] = {}
+
+    def _create(self, model: str, kwargs: dict):
+        unsupported = self._unsupported.setdefault(model, set())
+        while True:
+            args = dict(kwargs)
+            if "max_tokens" in unsupported:
+                # Reasoning models count hidden reasoning against this limit; leave room for it.
+                args["max_completion_tokens"] = args.pop("max_tokens") + 16000
+            for param in ("temperature", "response_format"):
+                if param in unsupported:
+                    args.pop(param, None)
+            try:
+                return self._client.chat.completions.create(**args)
+            except self._bad_request as e:
+                body = getattr(e, "body", None)
+                param = getattr(e, "param", None) or (
+                    body.get("param") if isinstance(body, dict) else None
+                )
+                if param is None and "response_format" in args:
+                    # Some OpenAI-compatible servers reject JSON mode without saying which
+                    # parameter; prompts still ask for JSON.
+                    param = "response_format"
+                if param not in args or param in unsupported or param == "max_completion_tokens":
+                    raise
+                unsupported.add(param)
 
     def chat(self, messages, *, model, json_mode, temperature, max_tokens) -> Completion:
         kwargs = dict(
             model=model, messages=messages, temperature=temperature, max_tokens=max_tokens
         )
-        if json_mode and self._json_mode_supported:
+        if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
-        try:
-            resp = self._client.chat.completions.create(**kwargs)
-        except self._bad_request:
-            if "response_format" not in kwargs:
-                raise
-            # Some OpenAI-compatible servers reject response_format; prompts still ask for JSON.
-            self._json_mode_supported = False
-            kwargs.pop("response_format")
-            resp = self._client.chat.completions.create(**kwargs)
+        resp = self._create(model, kwargs)
         usage = resp.usage
         return Completion(
             text=resp.choices[0].message.content or "",

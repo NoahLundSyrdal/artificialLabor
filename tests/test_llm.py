@@ -1,7 +1,7 @@
 import pytest
 from pydantic import BaseModel
 
-from artificial_labor.llm import extract_code, extract_json
+from artificial_labor.llm import OpenAICompatibleBackend, extract_code, extract_json
 
 
 class Point(BaseModel):
@@ -51,3 +51,37 @@ def test_extract_code_survives_bare_fences_inside_the_script():
     script = 'notes = """# Notes\n```sql\nSELECT 1;\n```\nend"""\nprint(notes)'
     reply = f"Here:\n```python\n{script}\n```\nDone."
     assert extract_code(reply) == script + "\n"
+
+
+class _Rejected(Exception):
+    def __init__(self, param):
+        self.param = param
+
+
+def test_backend_drops_parameters_the_model_rejects():
+    calls = []
+
+    class Completions:
+        def create(self, **kw):
+            calls.append(kw)
+            for param in ("max_tokens", "temperature"):
+                if param in kw:
+                    raise _Rejected(param)
+            usage = type("U", (), {"prompt_tokens": 1, "completion_tokens": 2})()
+            msg = type("M", (), {"content": "ok"})()
+            return type("R", (), {"usage": usage, "model": kw["model"],
+                                  "choices": [type("C", (), {"message": msg})()]})()  # fmt: skip
+
+    backend = OpenAICompatibleBackend.__new__(OpenAICompatibleBackend)
+    chat = type("Chat", (), {"completions": Completions()})()
+    backend._client = type("Client", (), {"chat": chat})()
+    backend._bad_request = _Rejected
+    backend._unsupported = {}
+    kw = dict(model="m", json_mode=True, temperature=0.2, max_tokens=100)
+    assert backend.chat([{"role": "user", "content": "x"}], **kw).text == "ok"
+    assert len(calls) == 3
+    assert calls[-1]["max_completion_tokens"] == 16100 and "temperature" not in calls[-1]
+    assert calls[-1]["response_format"] == {"type": "json_object"}
+    # Learned per model: the next call goes straight through.
+    backend.chat([{"role": "user", "content": "y"}], **kw)
+    assert len(calls) == 4

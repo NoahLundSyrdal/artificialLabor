@@ -66,7 +66,7 @@ Useful flags: `--no-execute` (stop after proposals), `--force` (run no-go jobs a
 `--workers N`, `--max-attempts N`, `--timeout SECONDS`, `--min-score`, `--min-margin`.
 
 Any OpenAI-compatible API works. Presets exist for `mistral` (default: `mistral-medium-latest`
-for analysis, `codestral-latest` for code), `openai` and `openrouter`; or set `LLM_BASE_URL`,
+for analysis, `codestral-latest` for code), `openai` (`gpt-6.2-sol` for analysis, `gpt-6.2-astra` for code) and `openrouter`; or set `LLM_BASE_URL`,
 `LLM_API_KEY`, `LLM_MODEL` and `LLM_CODE_MODEL`. See [.env.example](.env.example).
 
 ## Adding jobs
