@@ -67,12 +67,15 @@ def test_execution_retries_after_failure(make_llm, ad_dir, tmp_path):
 def test_repeated_error_gets_a_stronger_hint(make_llm, ad_dir, tmp_path):
     bad = "```python\nraise TypeError('bad kwarg')\n```"
     llm = make_llm(responder([bad, bad, GOOD_SCRIPT]))
+    llm.settings.max_attempts = 3
     (r,) = pipeline.run(llm, pipeline.discover(ad_dir.parent), tmp_path / "run")
     assert r.execution.status == "succeeded" and r.execution.attempts == 3
-    code_requests = [m for model, m in llm.backend.requests if model == "codestral-latest"]
-    assert "library API" in code_requests[1][-1]["content"]
-    assert "same error" not in code_requests[1][-1]["content"]
-    assert "same error" in code_requests[2][-1]["content"]
+    (solution,) = {
+        id(m): m for _, m in llm.backend.requests if "Python 3 script" in m[0]["content"]
+    }.values()
+    first, second = [m["content"] for m in solution if m["role"] == "user"][-2:]
+    assert "library API" in first and "same error" not in first
+    assert "same error" in second
 
 
 SAMPLE_SCRIPT = """```python
